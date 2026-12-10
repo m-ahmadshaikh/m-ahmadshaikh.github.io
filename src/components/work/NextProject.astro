@@ -1,0 +1,43 @@
+---
+import CoverIllustration from '@/components/covers/CoverIllustration.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { projectHref, type Project } from '@/lib/work';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { title, coverId, tint } = project.data;
+---
+
+<aside class="shell mt-24 sm:mt-32" aria-labelledby="next-project">
+  <div class="next-card relative grid overflow-hidden rounded-card border border-line bg-surface md:grid-cols-2">
+    <div class="flex flex-col justify-between gap-10 p-7 sm:p-10">
+      <p id="next-project" class="eyebrow">
+        Next case study
+      </p>
+      <div>
+        <p class="mt-2 text-title">
+          <a href={projectHref(project)} class="after:absolute after:inset-0 focus-visible:outline-none">
+            {title}
+          </a>
+        </p>
+        <span class="btn btn-primary btn-sm mt-8" aria-hidden="true">
+          Read case study
+          <Icon name="arrow-right" class="icon-nudge size-4" />
+        </span>
+      </div>
+    </div>
+    <div class="tint-panel relative min-h-64 overflow-hidden p-6" style={`--tint: ${tint}`}>
+      <CoverIllustration id={coverId} />
+    </div>
+  </div>
+</aside>
+
+<style>
+  .next-card:has(a:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 6px;
+  }
+</style>

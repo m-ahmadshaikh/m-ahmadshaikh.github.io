@@ -1,0 +1,39 @@
+---
+import ContactSection from '@/components/home/ContactSection.astro';
+import Hero from '@/components/home/Hero.astro';
+import SectionHead from '@/components/ui/SectionHead.astro';
+import ProjectCard from '@/components/work/ProjectCard.astro';
+import { work } from '@/config/home';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getProjects } from '@/lib/work';
+
+const projects = await getProjects();
+const sorted = projects.toSorted((a, b) => a.data.order - b.data.order);
+const featured = sorted.find((p) => p.data.featured) ?? sorted[0];
+const rest = sorted.filter((p) => p.id !== featured?.id);
+---
+
+<BaseLayout closing={false}>
+  <Hero />
+
+  <section id="work" class="shell pb-12 sm:pb-16" aria-labelledby="work-title">
+    {featured && (
+      <div class="mb-12 sm:mb-16">
+        <ProjectCard project={featured} headingLevel="h2" large />
+      </div>
+    )}
+
+    {rest.length > 0 && (
+      <>
+        <SectionHead id="work-title" eyebrow={work.eyebrow} title={work.title} text={work.text} />
+        <div class="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
+          {rest.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      </>
+    )}
+  </section>
+
+  <ContactSection />
+</BaseLayout>

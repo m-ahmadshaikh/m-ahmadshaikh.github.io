@@ -1,0 +1,38 @@
+---
+import B2BPricingCover from '@/components/covers/B2BPricingCover.astro';
+import FragranceShippingCover from '@/components/covers/FragranceShippingCover.astro';
+import ProductNavCover from '@/components/covers/ProductNavCover.astro';
+
+interface Props {
+  id: 'b2b-pricing' | 'product-nav' | 'fragrance-shipping';
+  label?: string;
+  large?: boolean;
+}
+
+const { id, label, large = false } = Astro.props;
+const Tag = id === 'b2b-pricing' ? B2BPricingCover : id === 'product-nav' ? ProductNavCover : FragranceShippingCover;
+---
+
+<div class:list={['cover-wrap', large && 'cover-wrap--large']}>
+  {label && <p class="cover-label">{label}</p>}
+  <Tag />
+</div>
+
+<style>
+  .cover-wrap {
+    width: 100%;
+  }
+
+  .cover-label {
+    margin: 0 0 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .cover-wrap--large .cover-label {
+    margin-bottom: 1rem;
+  }
+</style>

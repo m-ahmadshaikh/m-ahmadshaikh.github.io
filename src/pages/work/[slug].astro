@@ -1,0 +1,98 @@
+---
+import { render } from 'astro:content';
+import CoverIllustration from '@/components/covers/CoverIllustration.astro';
+import { mdxComponents } from '@/components/mdx';
+import Icon from '@/components/ui/Icon.astro';
+import NextProject from '@/components/work/NextProject.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getProjects, type Project } from '@/lib/work';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(index + 1) % projects.length] },
+  }));
+}
+
+interface Props {
+  project: Project;
+  next: Project;
+}
+
+const { project, next } = Astro.props;
+const { title, summary, role, context, coverId, tint, walkthroughUrl, codeUrl } = project.data;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={`${title} — Muhammad Ahmad Bilal`} description={summary} type="article">
+  <article style={`--tint: ${tint}`}>
+    <header class="shell pt-12 sm:pt-16">
+      <nav aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 text-sm text-muted">
+          <li><a class="hover:text-ink" href="/work/">Work</a></li>
+          <li aria-hidden="true">/</li>
+          <li><span aria-current="page" class="text-ink">{title}</span></li>
+        </ol>
+      </nav>
+      <h1 class="mt-8 max-w-[24ch] text-headline">{title}</h1>
+      <p class="mt-6 max-w-2xl text-lead text-body">{summary}</p>
+
+      <dl class="mt-10 grid gap-6 border-t border-line pt-8 sm:grid-cols-2">
+        <div>
+          <dt class="text-sm text-muted">Role</dt>
+          <dd class="mt-1 font-medium">{role}</dd>
+        </div>
+        <div>
+          <dt class="text-sm text-muted">Context</dt>
+          <dd class="mt-1 font-medium">{context}</dd>
+        </div>
+      </dl>
+
+      {(walkthroughUrl || codeUrl) && (
+        <ul class="mt-8 flex flex-wrap gap-3">
+          {walkthroughUrl && (
+            <li>
+              <a class="btn btn-ghost btn-sm" href={walkthroughUrl} rel="noopener noreferrer" target="_blank">
+                Walkthrough
+                <Icon name="arrow-up-right" class="icon-nudge-diagonal size-4" />
+              </a>
+            </li>
+          )}
+          {codeUrl && (
+            <li>
+              <a class="btn btn-ghost btn-sm" href={codeUrl} rel="noopener noreferrer" target="_blank">
+                Code
+                <Icon name="arrow-up-right" class="icon-nudge-diagonal size-4" />
+              </a>
+            </li>
+          )}
+        </ul>
+      )}
+    </header>
+
+    <div class="shell mt-12 sm:mt-16">
+      <div class="tint-panel overflow-hidden rounded-card p-[4%] sm:p-[6%]">
+        <CoverIllustration
+          id={coverId}
+          label={coverId === 'b2b-pricing' ? 'Illustrative recreation' : undefined}
+          large
+        />
+      </div>
+    </div>
+
+    <div class="shell mt-16 sm:mt-24">
+      <div class="prose case-prose">
+        <Content components={mdxComponents} />
+      </div>
+    </div>
+  </article>
+
+  {next.id !== project.id && <NextProject project={next} />}
+</BaseLayout>
+
+<style>
+  .case-prose > :global(*) {
+    margin-inline: auto;
+  }
+</style>
