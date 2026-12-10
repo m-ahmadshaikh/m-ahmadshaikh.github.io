@@ -78,7 +78,12 @@ export const brandDirectory: BrandDirectoryEntry[] = [
     caseStudyPath: '/work/halcyon/',
     verified: true,
   },
-  { name: 'HEIREST', category: 'operations', verified: false },
+  {
+    name: 'HEIREST',
+    category: 'operations',
+    caseStudyPath: '/work/heirest/',
+    verified: false,
+  },
   {
     name: 'Acorn Furniture',
     category: 'operations',

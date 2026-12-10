@@ -11,6 +11,7 @@ const routes = [
   '/work/woodwrights/',
   '/work/windsor-hardware/',
   '/work/halcyon/',
+  '/work/heirest/',
   '/work/blunt-umbrellas/',
   '/work/baya-furtex-b2b/',
   '/privacy/',

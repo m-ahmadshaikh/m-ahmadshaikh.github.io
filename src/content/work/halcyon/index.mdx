@@ -1,27 +1,40 @@
 ---
-title: Halcyon — storefront & accounts
-summary: Finish selection on product templates and customer-account migration work with Studio Almond.
-cardLine: Finish picker flows and structured updates for new customer accounts.
-involvementType: substantial-feature
-homeTier: selected
+title: Halcyon — Custom wishlist, project quotation and Shopify storefront functionality
+summary: Gadget-powered wishlist application (storefront extensions and membership events), plus finish selection and quotation-oriented storefront templates — separate from later customer-account migration work.
+cardLine: Gadget wishlist app, storefront extensions, finish selection, and project quotation flows.
+involvementType: custom-app
+homeTier: featured
 verifiedStaging: true
 deploymentStatus: staging
 role: Shopify developer
-context: Halcyon — Studio Almond delivery
+context: Halcyon · Studio Almond
 coverPhoto: /assets/images/projects/halcyon/hero.webp
+coverAlt: Halcyon — Studio Almond portfolio imagery
 tint: '#e4e8ec'
-order: 9
+order: 8
 featured: true
 homepageFeatured: true
 ---
 
 ## Context
 
-Halcyon’s product templates need finish selection that stays in sync with merchandising settings as account experiences evolve.
+Halcyon’s linen catalog mixes finish-driven product templates with membership and wishlist behaviour that does not ship in stock Shopify alone. Ahmad built a Gadget application and theme integration in collaboration with Studio Almond — distinct from follow-on customer-account migration work handled elsewhere on the program.
+
+## Gadget wishlist application
+
+- **`halcyon-wishlist`** Gadget app: wishlist data model, Admin API access, and deployment configuration.
+- **Storefront extensions** under `extensions/wishlists-storefront` for add/remove/list flows on the live theme.
+- **Membership events** and quotation-oriented hooks so wishlist state can feed project follow-up without exposing private customer records on the portfolio site.
+
+## Storefront integration & finish selection
+
+- Finish picker on product templates tied to merchandising settings.
+- Theme sections that surface wishlist UI from the app proxy / extension layer.
+- Regression passes on finish and wishlist flows before releases — not a homepage-only refresh.
 
 ## My role
 
 Developed in collaboration with Studio Almond.
 
-- Finish picker on product templates.
-- Regression passes for customer-account migration alongside legacy checkout flows.
+- Built and maintained the Gadget app and extension bundle on Studio Almond repos (`apps/halcyon-wishlist`).
+- Integrated finish selection templates with wishlist surfaces on the Halcyon storefront theme.

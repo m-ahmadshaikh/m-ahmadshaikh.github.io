@@ -1,0 +1,38 @@
+---
+title: HEIREST — Jewellery provenance and ownership-transfer application
+summary: Gadget application for jewellery provenance — Admin GraphQL, Airtable-backed records, customer account UI extensions, and ownership-transfer workflows. Public portfolio describes architecture only; no customer names or private integration data.
+cardLine: Gadget provenance app — Admin GraphQL, Airtable sync, customer account extensions.
+involvementType: custom-app
+homeTier: featured
+verifiedStaging: false
+deploymentStatus: staging
+role: Shopify developer
+context: HEIREST · Studio Almond
+tint: '#e8e6e4'
+order: 11
+featured: true
+homepageFeatured: false
+---
+
+## Context
+
+HEIREST needed a provenance and ownership-transfer experience beyond stock Shopify admin — linking catalogue items to lineage data and buyer-facing account UI without publishing proprietary Airtable bases or customer identities in this portfolio.
+
+## Application architecture
+
+- **Gadget app** for provenance records, ownership history, and transfer requests.
+- **Admin GraphQL** mutations and queries for merchandising and operations staff inside Shopify admin.
+- **Airtable integration** as the operations source of truth — field mappings and sync jobs described internally; no base IDs, tokens, or row-level data in the public repo.
+- **Customer account UI extensions** so buyers can view provenance and initiate transfers within the new customer accounts experience.
+
+## Production vs in progress
+
+- Core Gadget models and Admin GraphQL paths were built and tested in collaboration with Studio Almond on staging and operations sandboxes.
+- Some customer-account extension surfaces and transfer automation remain **not deployed to production** as of this portfolio update — the case study does not present undeployed flows as live merchant features.
+
+## My role
+
+Developed in collaboration with Studio Almond.
+
+- Implemented provenance and transfer logic in Gadget with guarded Airtable access patterns.
+- Built customer account extension scaffolds and admin workflows without copying proprietary theme or app source into this public site repository.

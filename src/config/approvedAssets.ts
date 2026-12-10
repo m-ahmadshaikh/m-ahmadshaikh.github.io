@@ -74,12 +74,12 @@ export const homeVisuals: ApprovedVisual[] = [
   {
     slug: 'woodwrights',
     title: 'Woodwrights',
-    label: 'Custom Shopify app',
+    label: 'Bespoke PDPs · Materials · RRP admin',
     href: '/work/woodwrights/',
     imageWebp: `${base}/woodwrights/hero.webp`,
     imageAvif: `${base}/woodwrights/hero.avif`,
     alt: 'Woodwrights — Studio Almond portfolio imagery',
-    caption: 'Recommended retail pricing admin work — cover uses storefront brand imagery.',
+    caption: 'Product experiences and RRP admin — cover uses storefront brand imagery, not app UI.',
     tier: 'featured',
     imageFit: 'contain',
     imageAspect: '16 / 11',
@@ -127,12 +127,23 @@ export const homeVisuals: ApprovedVisual[] = [
   {
     slug: 'halcyon',
     title: 'Halcyon',
-    label: 'Storefront & accounts',
+    label: 'Gadget wishlist · Storefront',
     href: '/work/halcyon/',
     imageWebp: `${base}/halcyon/hero.webp`,
     imageAvif: `${base}/halcyon/hero.avif`,
     alt: 'Halcyon — Studio Almond portfolio imagery',
+    caption: 'Custom wishlist app, finish selection, and quotation-oriented theme work.',
+    tier: 'featured',
+  },
+  {
+    slug: 'heirest',
+    title: 'HEIREST',
+    label: 'Provenance · Ownership transfer',
+    href: '/work/heirest/',
+    alt: 'HEIREST — text-led custom app case (no public storefront capture)',
+    caption: 'Gadget provenance app — Admin GraphQL, Airtable, customer account extensions.',
     tier: 'selected',
+    textOnly: true,
   },
 ];
 
@@ -146,6 +157,7 @@ const idToVisualSlug: Record<string, string> = {
   woodwrights: 'woodwrights',
   'windsor-hardware': 'windsor-hardware',
   halcyon: 'halcyon',
+  heirest: 'heirest',
   'blunt-umbrellas': 'blunt-umbrellas',
 };
 

@@ -30,7 +30,7 @@ export const resume = {
   linkedIn: 'https://www.linkedin.com/in/ahmadshaikhk',
   portfolio: siteConfig.siteUrl,
   summary:
-    'Shopify developer at Studio Almond since 2023 — complete storefront deliveries (Abel, Flooring Xtra, Acorn), custom theme surfaces including a flooring calculator and bespoke PDPs, plus scoped B2B commerce engineering. Liquid, JavaScript, and theme settings for merchandising teams.',
+    'Shopify developer at Studio Almond since 2023 — complete storefronts (Abel, Flooring Xtra, Acorn), bespoke PDPs and a flooring calculator, scoped B2B commerce, and custom Gadget/admin apps (wishlist, provenance, RRP tooling).',
   experience: [
     {
       role: 'Shopify Developer',
@@ -38,24 +38,24 @@ export const resume = {
       period: '2023 – Present',
       bullets: [
         {
-          text: 'Abel Fragrance (Shopify Plus): complete Shopify storefront development with Studio Almond — international browse, product templates, collections, and theme settings on the live Plus storefront.',
+          text: 'Complete storefronts: Abel Fragrance (Plus), Flooring Xtra (custom flooring calculator), and Acorn Furniture — templates, collections, and merchandising settings with Studio Almond.',
           href: '/work/abel-fragrance/',
         },
         {
-          text: 'Flooring Xtra: complete storefront development including a custom flooring calculator, collection/PDP architecture, and multi-location store-directory templates.',
-          href: '/work/flooring-xtra/',
-        },
-        {
-          text: 'Acorn Furniture: complete Shopify storefront development — catalog templates and merchandising settings on a furniture catalog.',
-          href: '/work/acorn-furniture/',
-        },
-        {
-          text: 'BLUNT Umbrellas: Neo PDP and other bespoke product-page templates, plus regional theme updates and follow-on Shopify work.',
+          text: 'BLUNT Umbrellas: Neo PDP and other bespoke product-page templates; regional theme updates on shared branches.',
           href: '/work/blunt-umbrellas/',
         },
         {
-          text: 'Baya & Furtex: complex ad hoc commerce — trade/B2B pricing and native search migration support, not full storefront builds.',
-          href: '/work/baya-furtex-b2b/',
+          text: 'Woodwrights: bespoke PDPs, Materials page (metaobjects/material picker), and RRP admin app; Baya & Furtex: scoped B2B/trade pricing and search migration — not full storefront builds.',
+          href: '/work/woodwrights/',
+        },
+        {
+          text: 'Halcyon: Gadget wishlist app (storefront extensions, membership events) plus finish selection and quotation flows on the storefront theme.',
+          href: '/work/halcyon/',
+        },
+        {
+          text: 'HEIREST: Gadget jewellery provenance app — Admin GraphQL, Airtable-backed sync, customer account UI extensions, ownership transfer (staging; some surfaces not production-deployed).',
+          href: '/work/heirest/',
         },
       ],
     },
@@ -63,10 +63,7 @@ export const resume = {
       role: 'Frontend Developer',
       company: 'Authornate',
       period: 'August 2022 – January 2023',
-      bullets: [
-        { text: 'Built and maintained web applications with React and CSS modules.' },
-        { text: 'Implemented responsive UI layouts for production releases.' },
-      ],
+      bullets: [{ text: 'Built and maintained React web applications and responsive CSS-module layouts for production releases.' }],
     },
   ] satisfies ResumeJob[],
   education: [
@@ -79,15 +76,15 @@ export const resume = {
   skills: [
     {
       label: 'Shopify',
-      items: 'Liquid, theme architecture, Shopify Plus templates, international markets, bespoke PDPs, admin extensions',
+      items: 'Liquid, Shopify Plus, bespoke PDPs, Gadget apps, admin extensions, customer account UI extensions',
     },
     {
-      label: 'Frontend',
-      items: 'JavaScript, HTML/CSS, responsive layouts, accessibility-minded markup',
+      label: 'Integrations',
+      items: 'Admin GraphQL, app proxy / storefront extensions, Airtable sync patterns, metaobjects',
     },
     {
       label: 'Engineering',
-      items: 'Custom calculators in theme, B2B pricing surfaces, catalog QA, native search migrations',
+      items: 'Theme calculators, B2B pricing surfaces, catalog QA, async commerce workflows',
     },
   ] satisfies ResumeSkillGroup[],
 };
