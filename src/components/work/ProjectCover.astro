@@ -31,7 +31,7 @@ if (!webp) {
         'project-cover',
         large && 'project-cover--large',
         imageFocus === 'top' && 'project-cover--focus-top',
-        imageFit === 'contain' && 'project-cover--fit-contain',
+        imageFit === 'contain' && fit !== 'contain' && 'project-cover--fit-contain',
         fit === 'contain' && 'project-cover--frame-contain',
       ]}
       style={imageAspect && fit !== 'contain' ? `--cover-aspect: ${imageAspect}` : undefined}

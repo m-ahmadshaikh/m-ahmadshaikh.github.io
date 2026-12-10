@@ -18,7 +18,7 @@ const hasImage = Boolean(project.data.coverPhoto) || (visual ? visualHasImage(vi
   <div
     class:list={[
       'next-card relative grid overflow-hidden rounded-card border border-line bg-surface',
-      hasImage && 'md:grid-cols-2',
+      hasImage && 'next-card--split md:grid-cols-2',
     ]}
   >
     <div class="flex flex-col justify-between gap-8 p-7 sm:p-10">
@@ -53,16 +53,23 @@ const hasImage = Boolean(project.data.coverPhoto) || (visual ? visualHasImage(vi
     outline-offset: 6px;
   }
 
+  .next-card--split {
+    align-items: stretch;
+  }
+
   .next-card__visual {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 22rem;
+    box-sizing: border-box;
+    padding-bottom: 1.75rem;
+    min-height: 26rem;
   }
 
   @media (min-width: 768px) {
     .next-card__visual {
-      min-height: 24rem;
+      min-height: 34rem;
+      padding-bottom: 2rem;
     }
   }
 
