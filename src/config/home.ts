@@ -7,8 +7,7 @@ export const hero = {
 
 export const work = {
   eyebrow: 'More featured work',
-  title: 'Pointer & Hound and Abel Fragrance',
-  text: 'Additional case studies with full write-ups.',
+  title: 'More Shopify work',
   limit: 3,
 };
 

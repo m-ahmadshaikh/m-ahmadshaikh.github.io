@@ -6,9 +6,11 @@ import { projectHref, type Project } from '@/lib/work';
 interface Props {
   project: Project;
   headingLevel?: 'h2' | 'h3';
+  /** When false, omit cover image/illustration (homepage text-led cards). */
+  showCover?: boolean;
 }
 
-const { project, headingLevel: Heading = 'h3' } = Astro.props;
+const { project, headingLevel: Heading = 'h3', showCover = true } = Astro.props;
 const {
   title,
   cardLine,
@@ -22,18 +24,20 @@ const {
 const href = projectHref(project);
 ---
 
-<article class="project-card" style={`--tint: ${tint}`}>
-  <div class="tint-panel overflow-hidden rounded-card p-3 sm:p-4">
-    <CoverIllustration
-      id={coverId}
-      photo={coverPhoto}
-      caption={coverPhoto ? coverCaption : undefined}
-      alt={coverAlt}
-      label={coverId === 'b2b-pricing' ? 'Illustrative recreation' : undefined}
-      priority={Boolean(coverPhoto)}
-    />
-  </div>
-  <Heading class="mt-5 text-title">{title}</Heading>
+<article class:list={['project-card', !showCover && 'project-card--text']} style={`--tint: ${tint}`}>
+  {showCover && (
+    <div class="tint-panel overflow-hidden rounded-card p-3 sm:p-4">
+      <CoverIllustration
+        id={coverId}
+        photo={coverPhoto}
+        caption={coverPhoto ? coverCaption : undefined}
+        alt={coverAlt}
+        label={coverId === 'b2b-pricing' ? 'Illustrative recreation' : undefined}
+        priority={Boolean(coverPhoto)}
+      />
+    </div>
+  )}
+  <Heading class:list={['text-title', showCover ? 'mt-5' : 'mt-0']}>{title}</Heading>
   <p class="mt-2 max-w-prose text-sm text-body">{cardLine}</p>
   {verifiedStaging && <p class="mt-2 text-xs font-medium text-muted">Verified on staging</p>}
   <a class="btn btn-ghost btn-sm mt-4" href={href}>
@@ -41,3 +45,13 @@ const href = projectHref(project);
     <Icon name="arrow-right" class="icon-nudge size-4" />
   </a>
 </article>
+
+<style>
+  .project-card--text {
+    padding: 1.25rem 1.25rem 1.25rem 1rem;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--tint);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+</style>

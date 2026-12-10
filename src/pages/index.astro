@@ -31,10 +31,13 @@ const rest = sorted.filter((p) => p.id !== featured?.id);
 
     {rest.length > 0 && (
       <>
-        <SectionHead id="more-work-title" eyebrow={work.eyebrow} title={work.title} text={work.text} />
+        <SectionHead id="more-work-title" eyebrow={work.eyebrow} title={work.title} />
         <div class="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-2">
           {rest.map((project) => (
-            <ProjectCard project={project} />
+            <ProjectCard
+              project={project}
+              showCover={project.id !== 'abel-fragrance'}
+            />
           ))}
         </div>
       </>
