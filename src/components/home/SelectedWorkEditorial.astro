@@ -6,6 +6,7 @@ import { selectedWork } from '@/config/home';
 
 const primary = homeVisuals.find((v) => v.tier === 'primary')!;
 const secondary = homeVisuals.find((v) => v.tier === 'secondary')!;
+const tertiary = homeVisuals.find((v) => v.tier === 'tertiary')!;
 const featured = homeVisuals.filter((v) => v.tier === 'featured');
 const selected = homeVisuals.filter((v) => v.tier === 'selected');
 
@@ -27,6 +28,10 @@ const selectedImages = selected.filter((v) => visualHasImage(v));
     <div class="flagship-duo__secondary">
       <EditorialImage visual={secondary} priority eager sizes="(min-width: 1024px) 38vw, 100vw" />
     </div>
+  </div>
+
+  <div class="flagship-solo mt-6 sm:mt-8">
+    <EditorialImage visual={tertiary} priority eager sizes="(min-width: 1024px) 70vw, 100vw" />
   </div>
 
   {
@@ -85,6 +90,15 @@ const selectedImages = selected.filter((v) => visualHasImage(v));
       display: grid;
       gap: 2rem;
     }
+  }
+
+  .flagship-solo {
+    max-width: min(52rem, 100%);
+  }
+
+  .flagship-solo :global(.editorial-image--fit-contain .editorial-image__img) {
+    aspect-ratio: 16 / 11;
+    min-height: 14rem;
   }
 
   .featured-images {

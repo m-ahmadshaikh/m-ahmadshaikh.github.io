@@ -27,7 +27,10 @@ const { title, summary, role, context, involvementType, walkthroughUrl, codeUrl 
 const { Content } = await render(project);
 const socialImage = project.data.coverPhoto || undefined;
 const involvementLabel = involvementTypeLabel[involvementType];
-const flagshipCase = project.id === 'abel-fragrance' || project.id === 'flooring-xtra';
+const flagshipCase =
+  project.id === 'abel-fragrance' ||
+  project.id === 'flooring-xtra' ||
+  project.id === 'acorn-furniture';
 const storefrontUrl = storefrontUrlForProject(project.id);
 ---
 

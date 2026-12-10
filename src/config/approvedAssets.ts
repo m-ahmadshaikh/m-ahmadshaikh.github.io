@@ -1,5 +1,5 @@
 /** Visual evidence for portfolio — tier reflects ownership, not technical difficulty. */
-export type VisualTier = 'primary' | 'secondary' | 'featured' | 'selected';
+export type VisualTier = 'primary' | 'secondary' | 'tertiary' | 'featured' | 'selected';
 
 export type ApprovedVisual = {
   slug: string;
@@ -37,25 +37,39 @@ export const homeVisuals: ApprovedVisual[] = [
   {
     slug: 'flooring-xtra',
     title: 'Flooring Xtra',
-    label: 'Catalog architecture · Store directories',
+    label: 'Storefront development · Flooring calculator',
     href: '/work/flooring-xtra/',
     imageWebp: `${base}/flooring-xtra/storefront-desktop.webp`,
     imageAvif: `${base}/flooring-xtra/storefront-desktop.avif`,
     alt: 'Flooring Xtra — Studio Almond portfolio imagery',
-    caption: 'Complex collections and store-directory theme support.',
+    caption: 'Complete storefront — custom flooring calculator, collections, and store directories.',
     tier: 'secondary',
     imageFit: 'contain',
     imageAspect: '16 / 11',
   },
   {
-    slug: 'pointer-hound',
-    title: 'Pointer & Hound',
-    label: 'Product experience',
-    href: '/work/pointer-hound/',
-    alt: 'Pointer & Hound — case study',
-    caption: 'Breadcrumbs, related products, and collection browse.',
+    slug: 'acorn-furniture',
+    title: 'Acorn Furniture',
+    label: 'Storefront development · Shopify',
+    href: '/work/acorn-furniture/',
+    imageWebp: `${base}/acorn-furniture/storefront-desktop.webp`,
+    imageAvif: `${base}/acorn-furniture/storefront-desktop.avif`,
+    alt: 'Acorn Furniture storefront reference',
+    caption: 'Complete Shopify storefront development for a furniture catalog.',
+    tier: 'tertiary',
+    imageFit: 'contain',
+    imageAspect: '16 / 11',
+  },
+  {
+    slug: 'blunt-umbrellas',
+    title: 'BLUNT Umbrellas',
+    label: 'Neo PDP · Bespoke product pages',
+    href: '/work/blunt-umbrellas/',
+    imageWebp: `${base}/blunt-umbrellas/collection.webp`,
+    imageAvif: `${base}/blunt-umbrellas/collection.avif`,
+    alt: 'BLUNT Umbrellas — Studio Almond portfolio imagery',
+    caption: 'Neo PDP and bespoke PDP templates on regional storefronts.',
     tier: 'featured',
-    textOnly: true,
   },
   {
     slug: 'woodwrights',
@@ -87,6 +101,16 @@ export const homeVisuals: ApprovedVisual[] = [
     href: '/work/baya-furtex-b2b/',
     alt: 'Furtex — text-led (no clean public storefront capture)',
     caption: 'B2B catalog pricing and native search migration support.',
+    tier: 'featured',
+    textOnly: true,
+  },
+  {
+    slug: 'pointer-hound',
+    title: 'Pointer & Hound',
+    label: 'Product experience',
+    href: '/work/pointer-hound/',
+    alt: 'Pointer & Hound — case study',
+    caption: 'Breadcrumbs, related products, and collection browse.',
     tier: 'selected',
     textOnly: true,
   },
@@ -112,24 +136,12 @@ export const homeVisuals: ApprovedVisual[] = [
   },
 ];
 
-const archiveVisuals: ApprovedVisual[] = [
-  {
-    slug: 'blunt-umbrellas',
-    title: 'BLUNT Umbrellas',
-    label: 'Regional storefront updates',
-    href: '/work/blunt-umbrellas/',
-    imageWebp: `${base}/blunt-umbrellas/collection.webp`,
-    imageAvif: `${base}/blunt-umbrellas/collection.avif`,
-    alt: 'BLUNT Umbrellas — Studio Almond portfolio imagery',
-    tier: 'selected',
-  },
-];
-
-const allVisuals = [...homeVisuals, ...archiveVisuals];
+const allVisuals = [...homeVisuals];
 
 const idToVisualSlug: Record<string, string> = {
   'abel-fragrance': 'abel-fragrance',
   'flooring-xtra': 'flooring-xtra',
+  'acorn-furniture': 'acorn-furniture',
   'pointer-hound': 'pointer-hound',
   woodwrights: 'woodwrights',
   'windsor-hardware': 'windsor-hardware',

@@ -6,6 +6,7 @@ const routes = [
   '/resume/',
   '/work/abel-fragrance/',
   '/work/flooring-xtra/',
+  '/work/acorn-furniture/',
   '/work/pointer-hound/',
   '/work/woodwrights/',
   '/work/windsor-hardware/',

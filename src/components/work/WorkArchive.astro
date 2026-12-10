@@ -10,9 +10,11 @@ interface Props {
 const { projects } = Astro.props;
 
 const ordered = [...projects].sort((a, b) => a.data.order - b.data.order);
+const flagshipIds = new Set(['abel-fragrance', 'flooring-xtra', 'acorn-furniture']);
 const primary = homeVisuals.find((v) => v.slug === 'abel-fragrance')!;
 const secondary = homeVisuals.find((v) => v.slug === 'flooring-xtra')!;
-const rest = ordered.filter((p) => p.id !== 'abel-fragrance' && p.id !== 'flooring-xtra');
+const tertiary = homeVisuals.find((v) => v.slug === 'acorn-furniture')!;
+const rest = ordered.filter((p) => !flagshipIds.has(p.id));
 
 const withImage = rest.filter((p) => {
   const visual = visualFor(p);
@@ -50,11 +52,24 @@ function visualFor(project: Project): ApprovedVisual | undefined {
         visual={{
           ...secondary,
           href: '/work/flooring-xtra/',
-          label: involvementTypeLabel['substantial-feature'],
+          label: involvementTypeLabel['storefront-development'],
           title: 'Flooring Xtra',
         }}
         eager
-        sizes="(min-width: 900px) 50vw, 100vw"
+        sizes="(min-width: 900px) 33vw, 100vw"
+        showLabel
+      />
+    </div>
+    <div class="work-archive__flagship-cell work-archive__flagship-cell--full">
+      <EditorialImage
+        visual={{
+          ...tertiary,
+          href: '/work/acorn-furniture/',
+          label: involvementTypeLabel['storefront-development'],
+          title: 'Acorn Furniture',
+        }}
+        eager
+        sizes="(min-width: 900px) 66vw, 100vw"
         showLabel
       />
     </div>
@@ -118,6 +133,11 @@ function visualFor(project: Project): ApprovedVisual | undefined {
       grid-template-columns: 1fr 1fr;
       gap: 2rem;
       align-items: start;
+    }
+
+    .work-archive__flagship-cell--full {
+      grid-column: 1 / -1;
+      max-width: min(42rem, 100%);
     }
   }
 

@@ -79,13 +79,20 @@ export const brandDirectory: BrandDirectoryEntry[] = [
     verified: true,
   },
   { name: 'HEIREST', category: 'operations', verified: false },
-  { name: 'Acorn Furniture', category: 'operations', verified: false },
+  {
+    name: 'Acorn Furniture',
+    category: 'operations',
+    storefrontUrl: 'https://www.acornfurniture.co.nz/',
+    caseStudyPath: '/work/acorn-furniture/',
+    verified: true,
+  },
   { name: 'Four Words', category: 'operations', verified: false },
 ];
 
 const projectToBrandName: Record<string, string> = {
   'abel-fragrance': 'Abel Fragrance',
   'flooring-xtra': 'Flooring Xtra',
+  'acorn-furniture': 'Acorn Furniture',
   'pointer-hound': 'Pointer & Hound',
   'woodwrights': 'Woodwrights',
   'windsor-hardware': 'Windsor Architectural Hardware',

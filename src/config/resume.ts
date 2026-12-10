@@ -30,7 +30,7 @@ export const resume = {
   linkedIn: 'https://www.linkedin.com/in/ahmadshaikhk',
   portfolio: siteConfig.siteUrl,
   summary:
-    'Shopify developer at Studio Almond since 2023, building custom Plus storefronts, B2B pricing surfaces, and international theme architecture. Liquid, JavaScript, and theme settings for merchandising teams. Developed in collaboration with Studio Almond on client deliveries below.',
+    'Shopify developer at Studio Almond since 2023 — complete storefront deliveries (Abel, Flooring Xtra, Acorn), custom theme surfaces including a flooring calculator and bespoke PDPs, plus scoped B2B commerce engineering. Liquid, JavaScript, and theme settings for merchandising teams.',
   experience: [
     {
       role: 'Shopify Developer',
@@ -38,20 +38,24 @@ export const resume = {
       period: '2023 – Present',
       bullets: [
         {
-          text: 'Abel Fragrance (Shopify Plus): product templates, country/region switching, and market-specific shipping modules on the storefront theme.',
+          text: 'Abel Fragrance (Shopify Plus): complete storefront theme work — product templates, country/region switching, and market-specific shipping modules.',
           href: '/work/abel-fragrance/',
         },
         {
-          text: 'Flooring Xtra: collection architecture, store-directory templates, structured-data review, and catalogue QA on a multi-location catalog.',
+          text: 'Flooring Xtra: complete storefront development including a custom flooring calculator, collection/PDP architecture, and multi-location store-directory templates.',
           href: '/work/flooring-xtra/',
         },
         {
-          text: 'Baya & Furtex: scoped B2B/trade pricing support on product cards, PDPs, and cart lines — support work, not full storefront builds.',
-          href: '/work/baya-furtex-b2b/',
+          text: 'Acorn Furniture: complete Shopify storefront development — catalog templates and merchandising settings on a furniture catalog.',
+          href: '/work/acorn-furniture/',
         },
         {
-          text: 'Woodwrights: Shopify admin extension for recommended retail pricing entry — developed with Studio Almond.',
-          href: '/work/woodwrights/',
+          text: 'BLUNT Umbrellas: Neo PDP and other bespoke product-page templates, plus regional theme updates and follow-on Shopify work.',
+          href: '/work/blunt-umbrellas/',
+        },
+        {
+          text: 'Baya & Furtex: complex ad hoc commerce — trade/B2B pricing and native search migration support, not full storefront builds.',
+          href: '/work/baya-furtex-b2b/',
         },
       ],
     },
@@ -75,7 +79,7 @@ export const resume = {
   skills: [
     {
       label: 'Shopify',
-      items: 'Liquid, theme architecture, Shopify Plus templates, international markets, app theming, admin extensions',
+      items: 'Liquid, theme architecture, Shopify Plus templates, international markets, bespoke PDPs, admin extensions',
     },
     {
       label: 'Frontend',
@@ -83,7 +87,7 @@ export const resume = {
     },
     {
       label: 'Engineering',
-      items: 'Structured data review, catalog QA, B2B pricing surfaces, native search migrations',
+      items: 'Custom calculators in theme, B2B pricing surfaces, catalog QA, native search migrations',
     },
   ] satisfies ResumeSkillGroup[],
 };

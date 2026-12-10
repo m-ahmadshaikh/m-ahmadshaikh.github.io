@@ -34,6 +34,14 @@ export const caseGalleries: Record<string, CaseImage[]> = {
     ),
     img('flooring-xtra', 'storefront-mobile', 'Flooring Xtra — mobile home', 'Mobile category entry points.'),
   ],
+  'acorn-furniture': [
+    img(
+      'acorn-furniture',
+      'storefront-mobile',
+      'Acorn Furniture — mobile storefront',
+      'Public storefront capture and Almond-authorized portfolio frame.',
+    ),
+  ],
 };
 
 export function galleryForCase(projectId: string): CaseImage[] {
