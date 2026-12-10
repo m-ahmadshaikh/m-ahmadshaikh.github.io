@@ -1,29 +1,14 @@
 ---
-import PageHero from '@/components/ui/PageHero.astro';
-import Pagination from '@/components/work/Pagination.astro';
-import ProjectCard from '@/components/work/ProjectCard.astro';
-import StudioAlmondContributions from '@/components/work/StudioAlmondContributions.astro';
+import SelectedWorkEditorial from '@/components/home/SelectedWorkEditorial.astro';
+import BrandsSection from '@/components/home/BrandsSection.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { breadcrumbs } from '@/lib/schema';
-import { getWorkFeaturedProjects, workPageHref, type Project } from '@/lib/work';
-
-interface Props {
-  projects: Project[];
-  current: number;
-  total: number;
-}
-
-const { projects, current, total } = Astro.props;
-const title = current > 1 ? `Work, page ${current} of ${total}` : 'Work';
-const featured = await getWorkFeaturedProjects();
 ---
 
 <BaseLayout
-  title={title}
-  description="Eight featured Shopify case studies and the full Studio Almond contribution inventory."
+  title="Work"
+  description="Selected Shopify case studies and Studio Almond brand deliveries."
   closing={false}
-  prevUrl={current > 1 ? workPageHref(current - 1) : undefined}
-  nextUrl={current < total ? workPageHref(current + 1) : undefined}
   structuredData={{
     '@context': 'https://schema.org',
     ...breadcrumbs([
@@ -32,30 +17,47 @@ const featured = await getWorkFeaturedProjects();
     ]),
   }}
 >
-  <PageHero eyebrow="Work" title="Featured cases &" highlight="client inventory." />
-
-  <section class="shell mt-12 sm:mt-16" aria-labelledby="featured-case-studies">
-    <h2 id="featured-case-studies" class="text-section">Featured case studies</h2>
-    <p class="mt-3 max-w-2xl text-body">
-      Eight documented contributions — image-led where authentic reference imagery exists.
+  <section class="shell pt-12 sm:pt-14">
+    <h1 class="text-headline max-w-[16ch]">Selected work</h1>
+    <p class="mt-4 max-w-2xl text-body">
+      Abel and Flooring Xtra lead as storefront and catalog contributions; Baya and Furtex share one technical write-up. Status appears inside each case study.
     </p>
-    <div class="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-      {featured.map((project) => (
-        <ProjectCard project={project} headingLevel="h3" showCover />
-      ))}
-    </div>
   </section>
 
-  {
-    projects.length > 0 && (
-      <section class="shell mt-20 border-t border-line pt-16" aria-labelledby="all-cases">
-        <h2 id="all-cases" class="sr-only">
-          All case pages
-        </h2>
-        <Pagination current={current} total={total} />
-      </section>
-    )
+  <SelectedWorkEditorial />
+
+  <section class="shell border-t border-line py-12" aria-labelledby="case-list">
+    <h2 id="case-list" class="section-label">All case studies</h2>
+    <ul class="case-links mt-6 grid gap-2 sm:grid-cols-2">
+      <li><a href="/work/baya-furtex-b2b/">Baya &amp; Furtex — B2B pricing</a></li>
+      <li><a href="/work/pointer-hound/">Pointer &amp; Hound</a></li>
+      <li><a href="/work/abel-fragrance/">Abel Fragrance</a></li>
+      <li><a href="/work/flooring-xtra/">Flooring Xtra</a></li>
+      <li><a href="/work/woodwrights/">Woodwrights</a></li>
+      <li><a href="/work/windsor-hardware/">Windsor Architectural Hardware</a></li>
+      <li><a href="/work/halcyon/">Halcyon</a></li>
+      <li><a href="/work/blunt-umbrellas/">BLUNT Umbrellas</a></li>
+    </ul>
+  </section>
+
+  <BrandsSection />
+</BaseLayout>
+
+<style>
+  .section-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
 
-  <StudioAlmondContributions />
-</BaseLayout>
+  .case-links a {
+    font-size: 0.95rem;
+    text-underline-offset: 3px;
+  }
+
+  .case-links a:hover {
+    text-decoration: underline;
+  }
+</style>

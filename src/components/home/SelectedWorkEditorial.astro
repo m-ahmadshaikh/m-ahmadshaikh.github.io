@@ -1,0 +1,105 @@
+---
+import EditorialImage from '@/components/work/EditorialImage.astro';
+import { homeVisuals } from '@/config/approvedAssets';
+import { selectedWork } from '@/config/home';
+
+const primary = homeVisuals.find((v) => v.tier === 'primary')!;
+const secondary = homeVisuals.find((v) => v.tier === 'secondary')!;
+const featured = homeVisuals.filter((v) => v.tier === 'featured');
+const selected = homeVisuals.filter((v) => v.tier === 'selected');
+---
+
+<section id={selectedWork.id} class="shell selected-work pb-12 sm:pb-16" aria-labelledby="selected-work-title">
+  <h2 id="selected-work-title" class="selected-work__heading">{selectedWork.title}</h2>
+
+  <div class="flagship-duo mt-6 sm:mt-8">
+    <div class="flagship-duo__primary">
+      <EditorialImage visual={primary} priority sizes="(min-width: 1024px) 62vw, 100vw" />
+    </div>
+    <div class="flagship-duo__secondary">
+      <EditorialImage visual={secondary} priority sizes="(min-width: 1024px) 38vw, 100vw" />
+    </div>
+  </div>
+
+  <div class="featured-pair mt-10 sm:mt-12">
+    {featured.map((visual) => (
+      <EditorialImage visual={visual} sizes="(min-width: 768px) 48vw, 100vw" />
+    ))}
+  </div>
+
+  <div class="selected-grid mt-10 sm:mt-12">
+    {selected.map((visual) => (
+      <EditorialImage visual={visual} sizes="(min-width: 1024px) 25vw, 100vw" />
+    ))}
+  </div>
+</section>
+
+<style>
+  .selected-work__heading {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  @media (min-width: 1024px) {
+    .flagship-duo {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .flagship-duo__primary :global(.editorial-image__img) {
+      aspect-ratio: 4 / 3;
+      min-height: 22rem;
+    }
+
+    .flagship-duo__secondary :global(.editorial-image__img) {
+      aspect-ratio: 4 / 3;
+      min-height: 18rem;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .flagship-duo {
+      display: grid;
+      gap: 2rem;
+    }
+  }
+
+  .featured-pair {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .featured-pair {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+    }
+  }
+
+  .selected-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 640px) {
+    .selected-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .selected-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    .selected-grid :global(.editorial-image__caption) {
+      display: none;
+    }
+  }
+</style>

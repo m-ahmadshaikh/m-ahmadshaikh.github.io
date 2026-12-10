@@ -1,0 +1,37 @@
+---
+import { selectedBrands } from '@/config/home';
+import { studioAlmondSection } from '@/config/studioAlmond';
+---
+
+<section id={selectedBrands.id} class="shell brands border-t border-line py-12 sm:pb-14" aria-labelledby="brands-title">
+  <h2 id="brands-title" class="section-label">{selectedBrands.title}</h2>
+  <p class="mt-3 max-w-xl text-sm text-body">{selectedBrands.intro}</p>
+  <ul class="brands__list mt-6 columns-1 gap-x-12 text-sm text-body sm:columns-2 lg:columns-3">
+    {
+      studioAlmondSection.groups.flatMap((g) => g.items).map((item) => (
+        <li class="brands__item">{item.name}</li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .section-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .brands__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .brands__item {
+    break-inside: avoid;
+    padding: 0.15rem 0;
+  }
+</style>

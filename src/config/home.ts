@@ -1,42 +1,32 @@
-export const positioning = {
-  eyebrow: 'Positioning',
-  title: 'Shopify developer at Studio Almond since 2023.',
-  paragraphs: [
-    'Muhammad Ahmad Bilal implements production Liquid on agency-led Shopify Plus and DTC storefronts — trade pricing, product-page systems, and theme QA before merge.',
-    'Work is contribution-based: scoped tickets on shared branches, verified on staging with Studio Almond leads, without invented metrics or solo storefront claims.',
-  ],
-  audiences: ['Agency directors', 'Shopify leads', 'Employers', 'Ecommerce operators', 'PMs'],
-};
-
 export const hero = {
-  kicker: 'Muhammad Ahmad Bilal',
-  title: 'Shopify frontend for premium agency delivery.',
-  text: 'Production Liquid, B2B pricing surfaces, and PDP systems for Studio Almond — eight featured brands documented, nineteen in the delivery inventory.',
-  primary: { label: 'Featured work', href: '/#featured-work' },
-  secondary: { label: 'Résumé', href: '/resume/' },
-  stats: [
-    { value: '8', label: 'featured case studies' },
-    { value: '19', label: 'Studio Almond brands' },
-    { value: '2023', label: 'with Studio Almond' },
-  ],
+  title: 'Shopify development for ambitious ecommerce brands.',
+  text: 'Muhammad Ahmad Bilal builds production Liquid on Studio Almond agency teams — B2B pricing, product-page systems, and theme delivery verified on staging before merge.',
 };
 
-export const work = {
-  eyebrow: 'Featured work',
-  title: 'Eight storefront stories',
-  intro:
-    'Image-led where authentic reference frames exist; typographic covers elsewhere — no fictional product demos or placeholder storefronts.',
+export const selectedWork = {
+  id: 'selected-work',
+  title: 'Selected work',
 };
 
-export const experience = {
-  eyebrow: 'Client inventory',
-  title: 'All nineteen Studio Almond contributions',
-  intro: 'Named brands with honest deployment status — deployed, staging-verified, or investigation-scoped.',
-  cta: { label: 'Work archive', href: '/work/#studio-almond-contributions' },
+export const expertise = {
+  id: 'expertise',
+  title: 'Expertise',
+};
+
+export const about = {
+  id: 'about',
+  title: 'About',
+  text: 'Shopify theme developer with Studio Almond since 2023. I contribute scoped Liquid work on shared branches for premium DTC and Shopify Plus storefronts — honest staging notes, no invented metrics.',
+};
+
+export const selectedBrands = {
+  id: 'selected-brands',
+  title: 'Selected brands',
+  intro: 'Named Studio Almond deliveries (nineteen total). Status appears on individual case studies.',
 };
 
 export const contact = {
-  eyebrow: 'Contact',
-  title: 'Agency overflow & contract Shopify theme work',
-  text: 'Islamabad-based, working with distributed agency teams on Liquid, HTML, CSS, and JavaScript storefront delivery.',
+  id: 'contact',
+  title: "Let's work together",
+  text: 'Agency overflow, contract theme work, and B2B pricing implementation.',
 };

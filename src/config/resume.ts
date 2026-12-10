@@ -1,8 +1,8 @@
 export const resume = {
   eyebrow: 'Résumé',
   title: 'Muhammad Ahmad Bilal — Shopify theme developer',
-  highlight: 'Studio Almond & agency storefront delivery.',
-  text: 'Shopify frontend specialist since 2023 with Studio Almond — B2B pricing, product templates, migrations, and theme QA on shared agency branches. Not a junior React generalist; focused on Liquid-first storefront implementation.',
+  highlight: 'Studio Almond · storefront & feature delivery.',
+  text: 'Shopify frontend with Studio Almond since 2023. Primary experience on storefront PDP systems (Abel) and substantial catalog architecture work (Flooring Xtra), plus product-experience, custom admin apps, and scoped commerce engineering on shared agency branches.',
   snapshot: [
     { label: 'Location', value: 'Islamabad, Pakistan' },
     { label: 'Focus', value: 'Shopify Liquid & theme development' },
@@ -14,27 +14,27 @@ export const resume = {
       role: 'Shopify Theme Developer',
       company: 'Studio Almond (agency team)',
       period: '2023 — Present',
-      text: 'Scoped theme contributions across 19+ Shopify storefronts: B2B/trade pricing, PDP systems, admin tools, search migrations, and customer-account QA — verified on staging before merge.',
+      text: 'Storefront development contributions (Abel PDP/international commerce), substantial feature work (Flooring Xtra directories/structured data), custom admin tooling (Woodwrights RRP), product-experience delivery (Pointer & Hound), and ad hoc commerce engineering (Baya, Furtex pricing/search) — verified on staging where noted on case studies.',
     },
     {
       role: 'Shopify / Frontend Developer',
       company: 'Contract & product teams',
       period: 'Prior — 2023',
-      text: 'Storefront implementation and UI delivery for ecommerce and web products — foundation in HTML, CSS, JavaScript before Shopify specialization.',
+      text: 'Storefront implementation and UI delivery before Shopify specialization.',
     },
   ],
   capabilities: [
     {
-      title: 'Liquid & theme architecture',
-      text: 'Sections, snippets, settings schema, and maintainable refactors on shared theme branches.',
+      title: 'Storefront & PDP systems',
+      text: 'International PDP behaviour, shipping messaging, and merchandising settings on Shopify Plus themes.',
     },
     {
-      title: 'B2B & catalog systems',
-      text: 'Trade/retail price lists, cart-line behaviour, and catalog tooling in admin.',
+      title: 'Catalog & B2B surfaces',
+      text: 'Trade/retail pricing, cart-line consistency, and migration support — scoped contributions, not solo ownership claims.',
     },
     {
-      title: 'Agency collaboration',
-      text: 'Ticket-scoped delivery, staging verification, and handoff documentation — no invented ownership.',
+      title: 'Custom admin & apps',
+      text: 'Shopify admin extensions when merchandising workflows need structured data entry.',
     },
   ],
   education: [],

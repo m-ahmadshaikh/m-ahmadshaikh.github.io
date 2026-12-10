@@ -1,0 +1,89 @@
+[
+  {
+    "slug": "abel-fragrance",
+    "sourceUrl": "https://cdn.prod.website-files.com/6688a5d572f4780a48283f1b/6705ffb9c337432f5ac474ee_Abel%E2%80%93Thumb%20-%20Index.jpg",
+    "almondPage": "https://www.almond.studio/work/abel",
+    "status": "authorised",
+    "usage": "home, work index, case hero",
+    "note": "Studio Almond public case study OG image"
+  },
+  {
+    "slug": "blunt-umbrellas",
+    "sourceUrl": "https://www.almond.studio/work/blunt",
+    "status": "pending",
+    "usage": "review only",
+    "note": "Viewport capture — OG not found"
+  },
+  {
+    "slug": "flooring-xtra",
+    "sourceUrl": "https://cdn.prod.website-files.com/6688a5d572f4780a48283f1b/693ce4d561b02cccefafeb1d_FX%E2%80%93thumb%20-%20index.jpg",
+    "almondPage": "https://www.almond.studio/work/flooring-xtra",
+    "status": "authorised",
+    "usage": "home, work index, case hero",
+    "note": "Studio Almond public case study OG image"
+  },
+  {
+    "slug": "woodwrights",
+    "sourceUrl": "https://cdn.prod.website-files.com/6688a5d572f4780a48283f1b/670608b4344fa27894395f48_WW-Thumb%20-%20Index.png",
+    "almondPage": "https://www.almond.studio/work/woodwrights",
+    "status": "authorised",
+    "usage": "home, work index, case hero",
+    "note": "Studio Almond public case study OG image"
+  },
+  {
+    "slug": "halcyon",
+    "sourceUrl": "https://cdn.prod.website-files.com/6688a5d572f4780a48283f1b/695cdc33b20f32a5bf6c768c_halcyon-frame.jpg",
+    "almondPage": "https://www.almond.studio/work/halcyon",
+    "status": "authorised",
+    "usage": "home, work index, case hero",
+    "note": "Studio Almond public case study OG image"
+  },
+  {
+    "slug": "baya",
+    "sourceUrl": "https://www.baya.co.nz/",
+    "status": "reject",
+    "error": "Error: page.goto: net::ERR_CONNECTION_CLOSED at https://www.baya.co.nz/\nCall log:\n  - navigating to \"https://www.baya.co.nz/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "slug": "furtex",
+    "sourceUrl": "https://www.furtex.com.au/",
+    "status": "reject",
+    "error": "Error: page.goto: Navigation to \"https://www.furtex.com.au/\" is interrupted by another navigation to \"chrome-error://chromewebdata/\"\nCall log:\n  - navigating to \"https://www.furtex.com.au/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "slug": "pointer-hound",
+    "sourceUrl": "https://www.pointerandhound.com/",
+    "status": "reject",
+    "error": "Error: page.goto: Navigation to \"https://www.pointerandhound.com/\" is interrupted by another navigation to \"https://furtex.com.au/\"\nCall log:\n  - navigating to \"https://www.pointerandhound.com/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "slug": "windsor-hardware",
+    "sourceUrl": "https://www.windsorah.com.au/",
+    "status": "reject",
+    "error": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.windsorah.com.au/\nCall log:\n  - navigating to \"https://www.windsorah.com.au/\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "slug": "baya",
+    "sourceUrl": "https://furtex.com.au/collections/baya",
+    "status": "pending",
+    "usage": "private review — not in public build until Ahmad approves"
+  },
+  {
+    "slug": "furtex",
+    "sourceUrl": "https://furtex.com.au",
+    "status": "reject",
+    "error": "TimeoutError: page.goto: Timeout 90000ms exceeded.\nCall log:\n  - navigating to \"https://furtex.com.au/\", waiting until \"networkidle\"\n"
+  },
+  {
+    "slug": "pointer-hound",
+    "sourceUrl": "https://pointerandhound.co.nz",
+    "status": "reject",
+    "error": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://pointerandhound.co.nz/\nCall log:\n  - navigating to \"https://pointerandhound.co.nz/\", waiting until \"networkidle\"\n"
+  },
+  {
+    "slug": "windsor-hardware",
+    "sourceUrl": "https://www.windsorarchitectural.com.au",
+    "status": "reject",
+    "error": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.windsorarchitectural.com.au/\nCall log:\n  - navigating to \"https://www.windsorarchitectural.com.au/\", waiting until \"networkidle\"\n"
+  }
+]

@@ -1,0 +1,90 @@
+---
+import type { ApprovedVisual } from '@/config/approvedAssets';
+
+interface Props {
+  visual: ApprovedVisual;
+  priority?: boolean;
+  sizes?: string;
+  showLabel?: boolean;
+}
+
+const { visual, priority = false, sizes = '(min-width: 1024px) 66vw, 100vw', showLabel = true } = Astro.props;
+---
+
+<a class="editorial-image" href={visual.href}>
+  <picture>
+    {visual.imageAvif && <source srcset={visual.imageAvif} type="image/avif" />}
+    <img
+      src={visual.imageWebp}
+      alt={visual.alt}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchpriority={priority ? 'high' : 'auto'}
+      sizes={sizes}
+      class="editorial-image__img"
+    />
+  </picture>
+  <span class="editorial-image__meta">
+    <span class="editorial-image__title">{visual.title}</span>
+    {showLabel && <span class="editorial-image__label">{visual.label}</span>}
+    {visual.caption && <span class="editorial-image__caption">{visual.caption}</span>}
+  </span>
+</a>
+
+<style>
+  .editorial-image {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .editorial-image__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+
+  .editorial-image--primary .editorial-image__img {
+    aspect-ratio: 16 / 9;
+    min-height: min(52vh, 28rem);
+  }
+
+  .editorial-image__meta {
+    display: block;
+    margin-top: 0.85rem;
+  }
+
+  .editorial-image__title {
+    display: block;
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .editorial-image__label {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .editorial-image__caption {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--body);
+    line-height: 1.45;
+  }
+
+  .editorial-image:hover .editorial-image__title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

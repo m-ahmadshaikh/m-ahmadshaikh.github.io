@@ -1,0 +1,106 @@
+/** Visual evidence for portfolio — tier reflects ownership, not technical difficulty. */
+export type VisualTier = 'primary' | 'secondary' | 'featured' | 'selected';
+
+export type ApprovedVisual = {
+  slug: string;
+  title: string;
+  label: string;
+  href: string;
+  imageWebp: string;
+  imageAvif?: string;
+  alt: string;
+  caption?: string;
+  tier: VisualTier;
+};
+
+const base = '/assets/images/projects';
+
+export const homeVisuals: ApprovedVisual[] = [
+  {
+    slug: 'abel-fragrance',
+    title: 'Abel Fragrance',
+    label: 'Premium ecommerce · Storefront development · International commerce',
+    href: '/work/abel-fragrance/',
+    imageWebp: `${base}/abel-fragrance/hero.webp`,
+    imageAvif: `${base}/abel-fragrance/hero.avif`,
+    alt: 'Abel Fragrance storefront reference — Studio Almond case study frame',
+    caption: 'Country-specific shipping and PDP systems on Shopify Plus.',
+    tier: 'primary',
+  },
+  {
+    slug: 'flooring-xtra',
+    title: 'Flooring Xtra',
+    label: 'Shopify development · Complex product architecture · Store directories',
+    href: '/work/flooring-xtra/',
+    imageWebp: `${base}/flooring-xtra/hero.webp`,
+    imageAvif: `${base}/flooring-xtra/hero.avif`,
+    alt: 'Flooring Xtra — Studio Almond case study imagery',
+    caption: 'Structured data, recommendations, and store-directory QA.',
+    tier: 'secondary',
+  },
+  {
+    slug: 'pointer-hound',
+    title: 'Pointer & Hound',
+    label: 'Product experience',
+    href: '/work/pointer-hound/',
+    imageWebp: `${base}/pointer-hound/hero.webp`,
+    alt: 'Pointer & Hound storefront reference',
+    caption: 'Breadcrumbs, related products, and browse UX.',
+    tier: 'featured',
+  },
+  {
+    slug: 'woodwrights',
+    title: 'Woodwrights',
+    label: 'Custom Shopify app',
+    href: '/work/woodwrights/',
+    imageWebp: `${base}/woodwrights/hero.webp`,
+    imageAvif: `${base}/woodwrights/hero.avif`,
+    alt: 'Woodwrights — Studio Almond case study imagery',
+    caption: 'Recommended retail price admin tooling.',
+    tier: 'featured',
+  },
+  {
+    slug: 'baya',
+    title: 'Baya',
+    label: 'Commerce engineering',
+    href: '/work/baya-furtex-b2b/',
+    imageWebp: `${base}/baya/hero.webp`,
+    alt: 'Baya storefront reference',
+    caption: 'Trade and retail pricing — scoped theme contribution.',
+    tier: 'selected',
+  },
+  {
+    slug: 'furtex',
+    title: 'Furtex',
+    label: 'Search & catalog migration',
+    href: '/work/baya-furtex-b2b/',
+    imageWebp: `${base}/furtex/hero.webp`,
+    alt: 'Furtex storefront reference',
+    caption: 'B2B catalog pricing and native search migration support.',
+    tier: 'selected',
+  },
+  {
+    slug: 'windsor-hardware',
+    title: 'Windsor Hardware',
+    label: 'Product architecture',
+    href: '/work/windsor-hardware/',
+    imageWebp: `${base}/windsor-hardware/hero.webp`,
+    alt: 'Windsor Architectural Hardware storefront reference',
+    tier: 'selected',
+  },
+  {
+    slug: 'halcyon',
+    title: 'Halcyon',
+    label: 'Storefront & accounts',
+    href: '/work/halcyon/',
+    imageWebp: `${base}/halcyon/hero.webp`,
+    imageAvif: `${base}/halcyon/hero.avif`,
+    alt: 'Halcyon — Studio Almond case study imagery',
+    tier: 'selected',
+  },
+];
+
+export function visualForProjectId(id: string): ApprovedVisual | undefined {
+  if (id === 'baya-furtex-b2b') return homeVisuals.find((v) => v.slug === 'baya');
+  return homeVisuals.find((v) => v.slug === id);
+}

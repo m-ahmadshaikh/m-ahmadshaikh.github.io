@@ -1,4 +1,5 @@
 ---
+import { visualForProjectId, type ApprovedVisual } from '@/config/approvedAssets';
 import type { Project } from '@/lib/work';
 
 interface Props {
@@ -8,34 +9,27 @@ interface Props {
 }
 
 const { project, large = false, priority = false } = Astro.props;
-const { title, coverPhoto, coverCaption, coverAlt, tint, context } = project.data;
-const brandName = title.split('—')[0]?.trim() || title;
+const visual = visualForProjectId(project.id);
 ---
 
 {
-  coverPhoto ? (
+  visual ? (
     <figure class:list={['project-cover', large && 'project-cover--large']}>
-      <img
-        src={coverPhoto}
-        alt={coverAlt || title}
-        loading={priority ? 'eager' : 'lazy'}
-        decoding="async"
-        fetchpriority={priority ? 'high' : 'auto'}
-        class="project-cover__img"
-      />
-      {coverCaption && <figcaption class="project-cover__caption">{coverCaption}</figcaption>}
+      <picture>
+        {visual.imageAvif && <source srcset={visual.imageAvif} type="image/avif" />}
+        <img
+          src={visual.imageWebp}
+          alt={visual.alt}
+          loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchpriority={priority ? 'high' : 'auto'}
+          class="project-cover__img"
+        />
+      </picture>
+      {project.data.coverCaption && <figcaption class="project-cover__caption">{project.data.coverCaption}</figcaption>}
     </figure>
   ) : (
-    <div
-      class:list={['brand-plate', large && 'brand-plate--large']}
-      style={`--tint: ${tint}`}
-      role="img"
-      aria-label={`${brandName} — Studio Almond storefront work`}
-    >
-      <p class="brand-plate__eyebrow">Studio Almond</p>
-      <p class="brand-plate__name">{brandName}</p>
-      <p class="brand-plate__context">{context}</p>
-    </div>
+    <p class="project-cover__missing">Image pending asset approval — see ASSET-APPROVAL-MANIFEST.</p>
   )
 }
 
@@ -48,15 +42,14 @@ const brandName = title.split('—')[0]?.trim() || title;
     display: block;
     width: 100%;
     height: auto;
-    border-radius: var(--radius-card);
-    border: 1px solid var(--line);
+    border-radius: 2px;
     object-fit: cover;
     aspect-ratio: 16 / 10;
   }
 
   .project-cover--large .project-cover__img {
     aspect-ratio: 16 / 9;
-    min-height: 14rem;
+    min-height: 16rem;
   }
 
   .project-cover__caption {
@@ -66,48 +59,8 @@ const brandName = title.split('—')[0]?.trim() || title;
     color: var(--muted);
   }
 
-  .brand-plate {
-    border: 1px solid var(--line);
-    border-radius: var(--radius-card);
-    background: color-mix(in srgb, var(--tint) 32%, var(--surface));
-    padding: 1.5rem 1.35rem;
-    min-height: 10rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-  }
-
-  .brand-plate--large {
-    min-height: 14rem;
-    padding: 2rem 1.75rem;
-  }
-
-  .brand-plate__eyebrow {
-    margin: 0;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  .project-cover__missing {
+    font-size: 0.85rem;
     color: var(--muted);
-  }
-
-  .brand-plate__name {
-    margin: 0.4rem 0 0;
-    font-size: 1.35rem;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: var(--ink);
-  }
-
-  .brand-plate--large .brand-plate__name {
-    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-  }
-
-  .brand-plate__context {
-    margin: 0.5rem 0 0;
-    font-size: 0.82rem;
-    line-height: 1.45;
-    color: var(--body);
-    max-width: 36ch;
   }
 </style>

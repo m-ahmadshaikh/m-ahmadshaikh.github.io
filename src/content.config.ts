@@ -2,6 +2,17 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+const involvementType = z.enum([
+  'storefront-development',
+  'substantial-feature',
+  'custom-app',
+  'product-experience',
+  'ad-hoc',
+  'investigation',
+]);
+
+const homeTier = z.enum(['primary', 'secondary', 'featured', 'selected', 'archive']);
+
 const work = defineCollection({
   loader: glob({ pattern: '*/index.{md,mdx}', base: './src/content/work' }),
   schema: () =>
@@ -9,6 +20,8 @@ const work = defineCollection({
       title: z.string(),
       summary: z.string(),
       cardLine: z.string(),
+      involvementType: involvementType,
+      homeTier: homeTier,
       verifiedStaging: z.boolean().default(false),
       deploymentStatus: z.enum(['deployed', 'staging', 'investigation']).default('staging'),
       role: z.string(),

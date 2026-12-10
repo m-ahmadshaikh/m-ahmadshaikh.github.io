@@ -5,9 +5,9 @@ export interface NavLink {
 
 export const siteConfig = {
   name: 'Muhammad Ahmad Bilal',
-  title: 'Muhammad Ahmad Bilal — Shopify frontend for agency storefronts',
+  title: 'Muhammad Ahmad Bilal — Shopify development for ambitious ecommerce brands',
   description:
-    'Muhammad Ahmad Bilal — Shopify theme developer with Studio Almond since 2023. Eight featured case studies, nineteen-brand delivery inventory, B2B pricing and PDP systems.',
+    'Muhammad Ahmad Bilal — Shopify theme developer with Studio Almond since 2023. Selected work across B2B pricing, PDP systems, and premium ecommerce storefronts.',
   siteUrl: 'https://m-ahmadshaikh.github.io',
   language: 'en',
   locale: 'en_US',

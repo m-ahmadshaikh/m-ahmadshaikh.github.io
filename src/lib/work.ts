@@ -20,7 +20,7 @@ export async function getProjects() {
 
 export async function getHomeFeaturedProjects() {
   const projects = await getProjects();
-  return projects.filter((p) => p.data.homepageFeatured);
+  return projects.filter((p) => p.data.homeTier !== 'archive');
 }
 
 export async function getWorkFeaturedProjects() {

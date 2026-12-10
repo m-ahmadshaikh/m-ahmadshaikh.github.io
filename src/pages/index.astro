@@ -1,35 +1,16 @@
 ---
-import CapabilitiesSection from '@/components/home/CapabilitiesSection.astro';
+import AboutBrandsSection from '@/components/home/AboutBrandsSection.astro';
 import ContactSection from '@/components/home/ContactSection.astro';
+import ExpertiseSection from '@/components/home/ExpertiseSection.astro';
 import Hero from '@/components/home/Hero.astro';
-import PositioningSection from '@/components/home/PositioningSection.astro';
-import ResumeStrip from '@/components/home/ResumeStrip.astro';
-import SectionHead from '@/components/ui/SectionHead.astro';
-import ClientInventoryPreview from '@/components/work/ClientInventoryPreview.astro';
-import ProjectCard from '@/components/work/ProjectCard.astro';
-import { work } from '@/config/home';
+import SelectedWorkEditorial from '@/components/home/SelectedWorkEditorial.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getHomeFeaturedProjects } from '@/lib/work';
-
-const featured = await getHomeFeaturedProjects();
 ---
 
 <BaseLayout closing={false}>
   <Hero />
-  <PositioningSection />
-
-  <section id="featured-work" class="shell pb-8 sm:pb-10" aria-labelledby="featured-work-title">
-    <SectionHead id="featured-work-title" eyebrow={work.eyebrow} title={work.title} />
-    <p class="mt-4 max-w-2xl text-body">{work.intro}</p>
-    <div class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
-      {featured.map((project) => (
-        <ProjectCard project={project} headingLevel="h2" showCover />
-      ))}
-    </div>
-  </section>
-
-  <CapabilitiesSection />
-  <ClientInventoryPreview />
-  <ResumeStrip />
+  <SelectedWorkEditorial />
+  <ExpertiseSection />
+  <AboutBrandsSection />
   <ContactSection />
 </BaseLayout>

@@ -1,77 +1,28 @@
 ---
-import ProjectCover from '@/components/work/ProjectCover.astro';
-import Icon from '@/components/ui/Icon.astro';
-import { deploymentStatusLabel, projectHref, type Project } from '@/lib/work';
+import EditorialImage from '@/components/work/EditorialImage.astro';
+import { visualForProjectId } from '@/config/approvedAssets';
+import { projectHref, type Project } from '@/lib/work';
 
 interface Props {
   project: Project;
   headingLevel?: 'h2' | 'h3';
-  showCover?: boolean;
 }
 
-const { project, headingLevel: Heading = 'h3', showCover = true } = Astro.props;
-const { title, cardLine, deploymentStatus, flagship } = project.data;
+const { project, headingLevel: Heading = 'h3' } = Astro.props;
+const visual = visualForProjectId(project.id);
 const href = projectHref(project);
-const statusLabel = deploymentStatusLabel[deploymentStatus];
 ---
 
-<article class="project-card" style={`--tint: ${project.data.tint}`}>
-  {
-    showCover && (
-      <div class="project-card__visual">
-        <ProjectCover project={project} priority={Boolean(project.data.coverPhoto)} />
-      </div>
-    )
-  }
-  <div class:list={[!showCover && 'project-card__body--text']}>
-    <div class="project-card__meta">
-      {flagship && <span class="project-card__badge">Flagship</span>}
-      <span class="project-card__status">{statusLabel}</span>
-    </div>
-    <Heading class:list={['text-title', showCover ? 'mt-4' : 'mt-0']}>{title}</Heading>
-    <p class="mt-2 max-w-prose text-sm text-body">{cardLine}</p>
-    <a class="btn btn-ghost btn-sm mt-4" href={href}>
-      Read case study
-      <Icon name="arrow-right" class="icon-nudge size-4" />
-    </a>
-  </div>
-</article>
-
-<style>
-  .project-card__visual {
-    border-radius: var(--radius-card);
-    overflow: hidden;
-  }
-
-  .project-card__body--text {
-    padding: 1.25rem;
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--tint);
-    border-radius: 8px;
-    background: var(--surface);
-  }
-
-  .project-card__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    align-items: center;
-  }
-
-  .project-card__badge {
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 0.2rem 0.45rem;
-    border-radius: 4px;
-    background: var(--accent);
-    color: var(--on-accent);
-  }
-
-  .project-card__status {
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--muted);
-  }
-</style>
+{
+  visual ? (
+    <EditorialImage visual={{ ...visual, href }} />
+  ) : (
+    <article>
+      <Heading class="text-title">{project.data.title}</Heading>
+      <p class="mt-2 text-sm text-body">{project.data.cardLine}</p>
+      <a class="mt-3 inline-block text-sm font-medium underline" href={href}>
+        Read case study
+      </a>
+    </article>
+  )
+}

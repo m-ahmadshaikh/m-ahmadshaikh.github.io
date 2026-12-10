@@ -1,0 +1,29 @@
+---
+import { capabilitiesSection } from '@/config/capabilities';
+import { expertise } from '@/config/home';
+---
+
+<section id={expertise.id} class="shell expertise border-t border-line py-12 sm:py-14" aria-labelledby="expertise-title">
+  <h2 id="expertise-title" class="section-label">{expertise.title}</h2>
+  <p class="mt-4 max-w-2xl text-body">{capabilitiesSection.intro}</p>
+  <ul class="expertise__list mt-8 grid gap-x-10 gap-y-4 sm:grid-cols-2">
+    {
+      capabilitiesSection.items.map((item) => (
+        <li>
+          <h3 class="font-semibold text-ink">{item.title}</h3>
+          <p class="mt-1 text-sm text-body">{item.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .section-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+</style>

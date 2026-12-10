@@ -35,7 +35,9 @@
     "preview": "astro preview",
     "astro": "astro",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:a11y": "playwright test",
+    "resume:pdf": "node scripts/generate-resume-pdf.mjs"
   },
   "overrides": {
     "yaml": "^2.8.3"
@@ -50,7 +52,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.11",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^24.19.2",
+    "playwright": "^1.65.2",
     "prettier": "^3.9.10",
     "prettier-plugin-astro": "^1.1.1",
     "typescript": "^5.9.3",
