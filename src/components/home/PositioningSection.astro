@@ -1,0 +1,37 @@
+---
+import { positioning } from '@/config/home';
+---
+
+<section id="positioning" class="shell border-t border-line py-12 sm:py-14" aria-labelledby="positioning-title">
+  <p class="eyebrow">{positioning.eyebrow}</p>
+  <h2 id="positioning-title" class="mt-2 max-w-[28ch] text-section">
+    {positioning.title}
+  </h2>
+  {
+    positioning.paragraphs.map((p) => (
+      <p class="mt-4 max-w-2xl text-body">{p}</p>
+    ))
+  }
+  <ul class="audience-list mt-6 flex flex-wrap gap-2">
+    {
+      positioning.audiences.map((label) => (
+        <li class="audience-chip">{label}</li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .audience-chip {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--sunken);
+    color: var(--body);
+    list-style: none;
+  }
+</style>

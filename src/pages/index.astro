@@ -1,37 +1,35 @@
 ---
+import CapabilitiesSection from '@/components/home/CapabilitiesSection.astro';
 import ContactSection from '@/components/home/ContactSection.astro';
 import Hero from '@/components/home/Hero.astro';
-import HomeExperienceBands from '@/components/home/HomeExperienceBands.astro';
+import PositioningSection from '@/components/home/PositioningSection.astro';
+import ResumeStrip from '@/components/home/ResumeStrip.astro';
 import SectionHead from '@/components/ui/SectionHead.astro';
+import ClientInventoryPreview from '@/components/work/ClientInventoryPreview.astro';
 import ProjectCard from '@/components/work/ProjectCard.astro';
 import { work } from '@/config/home';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getProjects } from '@/lib/work';
+import { getHomeFeaturedProjects } from '@/lib/work';
 
-const projects = await getProjects();
-const sorted = projects.toSorted((a, b) => a.data.order - b.data.order);
-
-function showCoverOnHome(id: string) {
-  return id !== 'baya-furtex-b2b' && id !== 'abel-fragrance';
-}
+const featured = await getHomeFeaturedProjects();
 ---
 
 <BaseLayout closing={false}>
   <Hero />
+  <PositioningSection />
 
-  <section id="case-studies" class="shell pb-6 sm:pb-8" aria-labelledby="case-studies-title">
-    <SectionHead id="case-studies-title" eyebrow={work.eyebrow} title={work.title} />
+  <section id="featured-work" class="shell pb-8 sm:pb-10" aria-labelledby="featured-work-title">
+    <SectionHead id="featured-work-title" eyebrow={work.eyebrow} title={work.title} />
     <p class="mt-4 max-w-2xl text-body">{work.intro}</p>
-    <div class="mt-10 grid gap-x-8 gap-y-12 lg:grid-cols-3">
-      {
-        sorted.map((project) => (
-          <ProjectCard project={project} headingLevel="h2" showCover={showCoverOnHome(project.id)} />
-        ))
-      }
+    <div class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-4">
+      {featured.map((project) => (
+        <ProjectCard project={project} headingLevel="h2" showCover />
+      ))}
     </div>
   </section>
 
-  <HomeExperienceBands />
-
+  <CapabilitiesSection />
+  <ClientInventoryPreview />
+  <ResumeStrip />
   <ContactSection />
 </BaseLayout>

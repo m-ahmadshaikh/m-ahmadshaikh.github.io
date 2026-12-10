@@ -1,0 +1,98 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { experience } from '@/config/home';
+import { studioAlmondSection } from '@/config/studioAlmond';
+---
+
+<section id="client-inventory" class="shell border-t border-line py-14 sm:py-16" aria-labelledby="inventory-title">
+  <p class="eyebrow">{experience.eyebrow}</p>
+  <h2 id="inventory-title" class="mt-2 max-w-[26ch] text-section">
+    {experience.title}
+  </h2>
+  <p class="mt-4 max-w-2xl text-body">{experience.intro}</p>
+
+  <div class="mt-10 grid gap-6 lg:grid-cols-3">
+    {
+      studioAlmondSection.groups.map((group) => (
+        <div class="inventory-group">
+          <h3 class="inventory-group__heading">{group.heading}</h3>
+          <ul class="inventory-group__list">
+            {group.items.map((item) => (
+              <li>
+                <span class="font-medium text-ink">{item.name}</span>
+                <span class="status-pill" data-status={item.status}>
+                  {item.status}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+
+  <a class="btn btn-ghost mt-10" href={experience.cta.href}>
+    {experience.cta.label}
+    <Icon name="arrow-right" class="icon-nudge size-4" />
+  </a>
+</section>
+
+<style>
+  .inventory-group {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    padding: 1.2rem;
+    background: var(--surface);
+  }
+
+  .inventory-group__heading {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .inventory-group__list {
+    list-style: none;
+    margin: 0.85rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .inventory-group__list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .inventory-group__list li:last-child {
+    border-bottom: none;
+  }
+
+  .status-pill {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    background: var(--sunken);
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .status-pill[data-status='deployed'] {
+    background: color-mix(in srgb, #3d8c40 18%, var(--canvas));
+    color: var(--ink);
+  }
+
+  .status-pill[data-status='staging'] {
+    background: color-mix(in srgb, var(--accent) 40%, var(--canvas));
+    color: var(--ink);
+  }
+</style>

@@ -1,5 +1,5 @@
 ---
-import CoverIllustration from '@/components/covers/CoverIllustration.astro';
+import ProjectCover from '@/components/work/ProjectCover.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { projectHref, type Project } from '@/lib/work';
 
@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, coverId, coverPhoto, coverCaption, coverAlt, tint } = project.data;
+const { title, tint } = project.data;
 ---
 
 <aside class="shell mt-20 sm:mt-24" aria-labelledby="next-project">
@@ -30,7 +30,7 @@ const { title, coverId, coverPhoto, coverCaption, coverAlt, tint } = project.dat
       </div>
     </div>
     <div class="tint-panel relative min-h-56 overflow-hidden p-6" style={`--tint: ${tint}`}>
-      <CoverIllustration id={coverId} photo={coverPhoto} caption={coverCaption} alt={coverAlt} />
+      <ProjectCover project={project} />
     </div>
   </div>
 </aside>

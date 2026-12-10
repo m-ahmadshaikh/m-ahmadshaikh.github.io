@@ -13,19 +13,26 @@ import { studioAlmondSection } from '@/config/studioAlmond';
   <p class="mt-4 max-w-2xl text-sm text-body">{studioAlmondSection.intro}</p>
 
   <div class="mt-12 grid gap-10 sm:gap-12">
-    {studioAlmondSection.groups.map((group) => (
-      <div>
-        <h3 class="text-sm font-semibold uppercase tracking-wide text-muted">{group.heading}</h3>
-        <ul class="contributions-list mt-4 sm:mt-5">
-          {group.items.map((item) => (
-            <li class="contribution-item">
-              <p class="font-medium text-ink">{item.name}</p>
-              <p class="mt-1 text-sm leading-snug text-body">{item.line}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    ))}
+    {
+      studioAlmondSection.groups.map((group) => (
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wide text-muted">{group.heading}</h3>
+          <ul class="contributions-list mt-4 sm:mt-5">
+            {group.items.map((item) => (
+              <li class="contribution-item">
+                <div class="contribution-item__head">
+                  <p class="font-medium text-ink">{item.name}</p>
+                  <span class="status-pill" data-status={item.status}>
+                    {item.status}
+                  </span>
+                </div>
+                <p class="mt-1 text-sm leading-snug text-body">{item.line}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
   </div>
 </section>
 
@@ -39,6 +46,33 @@ import { studioAlmondSection } from '@/config/studioAlmond';
   .contribution-item {
     padding: 0.85rem 0;
     border-bottom: 1px solid var(--line);
+  }
+
+  .contribution-item__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .status-pill {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    background: var(--sunken);
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .status-pill[data-status='deployed'] {
+    background: color-mix(in srgb, #3d8c40 18%, var(--canvas));
+  }
+
+  .status-pill[data-status='staging'] {
+    background: color-mix(in srgb, var(--accent) 40%, var(--canvas));
   }
 
   .contribution-item:last-child {

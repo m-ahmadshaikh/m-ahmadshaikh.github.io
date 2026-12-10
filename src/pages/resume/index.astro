@@ -1,0 +1,88 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { resume } from '@/config/resume';
+import { siteConfig } from '@/config/site';
+---
+
+<BaseLayout title="Résumé" description={resume.text} type="profile">
+  <article class="shell py-12 sm:py-16">
+    <p class="eyebrow">{resume.eyebrow}</p>
+    <h1 class="mt-2 max-w-[24ch] text-headline">{resume.title}</h1>
+    <p class="mt-2 text-lg font-medium text-ink">{resume.highlight}</p>
+    <p class="mt-4 max-w-2xl text-body">{resume.text}</p>
+
+    <dl class="resume-snapshot mt-10 grid gap-4 sm:grid-cols-2">
+      {
+        resume.snapshot.map((row) => (
+          <div class="resume-snapshot__row">
+            <dt class="text-sm text-muted">{row.label}</dt>
+            <dd class="mt-1 font-medium">{row.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <section class="mt-14" aria-labelledby="resume-experience">
+      <h2 id="resume-experience" class="text-section">Experience</h2>
+      <ul class="mt-6 grid gap-6">
+        {
+          resume.experience.map((job) => (
+            <li class="resume-job">
+              <p class="font-semibold text-ink">{job.role}</p>
+              <p class="text-sm text-muted">
+                {job.company} · {job.period}
+              </p>
+              <p class="mt-2 text-sm text-body">{job.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mt-14" aria-labelledby="resume-capabilities">
+      <h2 id="resume-capabilities" class="text-section">Capabilities</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-3">
+        {
+          resume.capabilities.map((cap) => (
+            <li class="resume-cap">
+              <h3 class="font-semibold text-ink">{cap.title}</h3>
+              <p class="mt-2 text-sm text-body">{cap.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <div class="mt-12 flex flex-wrap gap-3 print:hidden">
+      <a class="btn btn-primary" href={`mailto:${siteConfig.author.email}`}>
+        Email me
+      </a>
+      {
+        siteConfig.resumePdf && (
+          <a class="btn btn-ghost" href={siteConfig.resumePdf}>
+            Download PDF
+            <Icon name="download" class="size-4" />
+          </a>
+        )
+      }
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .resume-snapshot__row {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1rem;
+    background: var(--surface);
+  }
+
+  .resume-job,
+  .resume-cap {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1.15rem;
+    background: var(--surface);
+  }
+</style>

@@ -7,7 +7,7 @@ export const siteConfig = {
   name: 'Muhammad Ahmad Bilal',
   title: 'Muhammad Ahmad Bilal — Shopify frontend for agency storefronts',
   description:
-    'Muhammad Ahmad Bilal ships production Liquid for Studio Almond and partner agencies — B2B pricing, catalog flows, and product-page systems verified on staging.',
+    'Muhammad Ahmad Bilal — Shopify theme developer with Studio Almond since 2023. Eight featured case studies, nineteen-brand delivery inventory, B2B pricing and PDP systems.',
   siteUrl: 'https://m-ahmadshaikh.github.io',
   language: 'en',
   locale: 'en_US',
@@ -16,7 +16,7 @@ export const siteConfig = {
 
   author: {
     name: 'Muhammad Ahmad Bilal',
-    role: 'Shopify developer',
+    role: 'Shopify theme developer',
     location: 'Islamabad, Pakistan',
     email: 'ahmedbilal575@gmail.com',
   },
@@ -39,6 +39,7 @@ export const siteConfig = {
 
 export const navigation: NavLink[] = [
   { label: 'Work', href: '/work/' },
+  { label: 'Résumé', href: '/resume/' },
   { label: 'Contact', href: '/#contact' },
 ];
 

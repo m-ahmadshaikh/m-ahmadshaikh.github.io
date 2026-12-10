@@ -1,0 +1,31 @@
+---
+import { capabilitiesSection } from '@/config/capabilities';
+---
+
+<section id="capabilities" class="shell border-t border-line py-14 sm:py-16" aria-labelledby="capabilities-title">
+  <p class="eyebrow">{capabilitiesSection.eyebrow}</p>
+  <h2 id="capabilities-title" class="mt-2 max-w-[22ch] text-section">
+    {capabilitiesSection.title}
+  </h2>
+  <p class="mt-4 max-w-2xl text-body">{capabilitiesSection.intro}</p>
+  <ul class="capabilities-grid mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      capabilitiesSection.items.map((item) => (
+        <li class="capability-card">
+          <h3 class="text-title text-[1.05rem]">{item.title}</h3>
+          <p class="mt-2 text-sm text-body">{item.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .capability-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+    padding: 1.25rem 1.2rem;
+    box-shadow: var(--shadow-card);
+  }
+</style>

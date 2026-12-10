@@ -1,61 +1,42 @@
-import figma from '@/assets/logos/figma.svg';
-import framer from '@/assets/logos/framer.svg';
-import shopify from '@/assets/logos/shopify.svg';
-import webflow from '@/assets/logos/webflow.svg';
-
 export const resume = {
-  eyebrow: 'Resume',
-  title: '10+ years shaping digital products through UX, UI, and',
-  highlight: 'systems thinking.',
-  text: 'My work centres on product clarity: bringing structure to messy workflows, overloaded interfaces, and growing systems that need to scale without becoming harder to use.',
+  eyebrow: 'Résumé',
+  title: 'Muhammad Ahmad Bilal — Shopify theme developer',
+  highlight: 'Studio Almond & agency storefront delivery.',
+  text: 'Shopify frontend specialist since 2023 with Studio Almond — B2B pricing, product templates, migrations, and theme QA on shared agency branches. Not a junior React generalist; focused on Liquid-first storefront implementation.',
   snapshot: [
-    { label: 'Location', value: 'Lisbon, Portugal' },
-    { label: 'Focus', value: 'UX and product design' },
-    { label: 'Specialties', value: 'Dashboards, workflows, design systems' },
-    { label: 'Languages', value: 'English, Portuguese, Romanian' },
+    { label: 'Location', value: 'Islamabad, Pakistan' },
+    { label: 'Focus', value: 'Shopify Liquid & theme development' },
+    { label: 'Agency', value: 'Studio Almond (since 2023)' },
+    { label: 'Stack', value: 'Liquid, HTML, CSS, JavaScript' },
   ],
   experience: [
     {
-      role: 'Lead Product Designer',
-      company: 'Independent',
-      period: '2021 - Present',
-      text: 'Leading interface design, product strategy, and design systems work for SaaS and service platforms across legal, nonprofit, and property.',
+      role: 'Shopify Theme Developer',
+      company: 'Studio Almond (agency team)',
+      period: '2023 — Present',
+      text: 'Scoped theme contributions across 19+ Shopify storefronts: B2B/trade pricing, PDP systems, admin tools, search migrations, and customer-account QA — verified on staging before merge.',
     },
     {
-      role: 'Senior Product Designer',
-      company: 'Northbound Studio',
-      period: '2017 - 2021',
-      text: "Designed workflows, dashboards, and multi-platform products for startup and enterprise clients. Built the studio's shared component library.",
-    },
-    {
-      role: 'UI/UX Designer',
-      company: 'In-house product teams',
-      period: '2014 - 2017',
-      text: 'Built core interface patterns, user flows, and production-ready visual systems for web and mobile products.',
+      role: 'Shopify / Frontend Developer',
+      company: 'Contract & product teams',
+      period: 'Prior — 2023',
+      text: 'Storefront implementation and UI delivery for ecommerce and web products — foundation in HTML, CSS, JavaScript before Shopify specialization.',
     },
   ],
   capabilities: [
     {
-      title: 'Product strategy',
-      text: 'Framing problems, prioritizing experience decisions, and aligning product goals with user value.',
+      title: 'Liquid & theme architecture',
+      text: 'Sections, snippets, settings schema, and maintainable refactors on shared theme branches.',
     },
     {
-      title: 'UI systems',
-      text: 'Interface languages that scale across flows, features, and implementation teams.',
+      title: 'B2B & catalog systems',
+      text: 'Trade/retail price lists, cart-line behaviour, and catalog tooling in admin.',
     },
     {
-      title: 'Execution',
-      text: 'Wireframes through high-fidelity UI, refinement, and developer-ready handoff.',
+      title: 'Agency collaboration',
+      text: 'Ticket-scoped delivery, staging verification, and handoff documentation — no invented ownership.',
     },
   ],
-  education: [
-    { title: 'MA, Interaction Design', place: 'University of the Arts', period: '2014' },
-    { title: 'BA, Visual Communication', place: 'National University of Arts', period: '2012' },
-  ],
-  tools: [
-    { name: 'Figma', logo: figma, dark: false },
-    { name: 'Framer', logo: framer, dark: true },
-    { name: 'Webflow', logo: webflow, dark: false },
-    { name: 'Shopify', logo: shopify, dark: false },
-  ],
+  education: [],
+  tools: [{ name: 'Shopify', logo: null, dark: false }],
 };

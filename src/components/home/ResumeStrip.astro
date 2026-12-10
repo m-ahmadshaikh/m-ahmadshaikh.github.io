@@ -1,0 +1,26 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import { resume } from '@/config/resume';
+import { siteConfig } from '@/config/site';
+---
+
+<section id="resume" class="shell border-t border-line py-12 sm:py-14" aria-labelledby="resume-strip-title">
+  <p class="eyebrow">{resume.eyebrow}</p>
+  <h2 id="resume-strip-title" class="mt-2 max-w-[24ch] text-section">
+    {resume.title}
+  </h2>
+  <p class="mt-3 max-w-xl text-body">{resume.text}</p>
+  <div class="mt-6 flex flex-wrap gap-3">
+    <a class="btn btn-primary" href="/resume/">
+      Read résumé
+      <Icon name="arrow-right" class="icon-nudge size-4" />
+    </a>
+    {
+      siteConfig.resumePdf && (
+        <a class="btn btn-ghost" href={siteConfig.resumePdf}>
+          PDF download
+        </a>
+      )
+    }
+  </div>
+</section>
