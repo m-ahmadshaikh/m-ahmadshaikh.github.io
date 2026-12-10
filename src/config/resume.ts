@@ -61,7 +61,7 @@ export const resume = {
     },
     {
       role: 'Frontend Developer',
-      company: 'Authornate',
+      company: 'Authomate',
       period: 'August 2022 – January 2023',
       bullets: [
         { text: 'Built and maintained web applications with React and CSS modules.' },
