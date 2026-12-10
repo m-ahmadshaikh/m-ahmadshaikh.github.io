@@ -68,6 +68,22 @@ async function preparePage(page) {
   await waitForImages(page);
 }
 
+/** Sticky/fixed chrome paints multiple times in Chromium full-page shots — flatten for capture only. */
+async function stabilizeForFullPageScreenshot(page) {
+  await page.evaluate(() => {
+    if (document.getElementById('qa-fullpage-capture')) return;
+    const style = document.createElement('style');
+    style.id = 'qa-fullpage-capture';
+    style.textContent = `
+      .site-header { position: static !important; top: auto !important; }
+      .skip-link { display: none !important; }
+    `;
+    document.head.appendChild(style);
+    document.activeElement instanceof HTMLElement && document.activeElement.blur();
+    window.scrollTo(0, 0);
+  });
+}
+
 await rm(repoDir, { recursive: true, force: true });
 await rm(storeDir, { recursive: true, force: true });
 await mkdir(repoDir, { recursive: true });
@@ -86,6 +102,7 @@ for (const vp of viewports) {
     const slug = route === '/' ? 'home' : route.replace(/\//g, '-').replace(/^-|-$/g, '');
     await page.goto(base + route, { waitUntil: 'networkidle', timeout: 90000 });
     await preparePage(page);
+    await stabilizeForFullPageScreenshot(page);
 
     const modes =
       route === '/' || route === '/work/abel-fragrance/' ? ['light', 'dark'] : ['light'];
