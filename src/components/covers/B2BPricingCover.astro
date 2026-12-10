@@ -1,191 +1,103 @@
 ---
-/** Editorial recreation: same SKU, retail vs trade buyer context. */
+/** Illustrative recreation — same SKU, retail vs trade, both incl. GST. */
 ---
 
-<div class="b2b-cover" role="img" aria-label="Illustrative product page and cart prices for retail versus trade buyer">
-  <div class="b2b-cover__tabs" aria-label="Buyer context">
-    <label class="tab">
-      <input type="radio" name="buyer-context" value="retail" checked />
-      <span>Retail</span>
-    </label>
-    <label class="tab">
-      <input type="radio" name="buyer-context" value="trade" />
-      <span>Trade</span>
-    </label>
+<div class="b2b-cover" role="img" aria-label="Illustrative comparison of retail and trade prices for the same product including cart line">
+  <div class="b2b-cover__product">
+    <p class="b2b-cover__name">Haven Linen Throw</p>
+    <p class="b2b-cover__meta">Natural · Queen · AUD · both prices incl. GST</p>
   </div>
-
-  <div class="panel panel--retail">
-    <p class="panel__title">Haven Linen Throw</p>
-    <p class="panel__meta">Natural · Queen · AUD</p>
-    <p class="panel__price"><span>$149.00</span> <small>incl. GST</small></p>
-    <div class="panel__cart">
-      <span>Cart line</span>
-      <strong>$149.00</strong>
+  <div class="b2b-cover__grid">
+    <div class="b2b-cover__col">
+      <span class="b2b-cover__tag">Retail</span>
+      <p class="b2b-cover__price">$149.00</p>
+      <p class="b2b-cover__cart">Cart line <strong>$149.00</strong></p>
     </div>
-  </div>
-
-  <div class="panel panel--trade">
-    <p class="panel__title">Haven Linen Throw</p>
-    <p class="panel__meta">Natural · Queen · AUD</p>
-    <p class="panel__price"><span>$104.30</span> <small>trade · excl. GST</small></p>
-    <div class="panel__cart">
-      <span>Cart line</span>
-      <strong>$104.30</strong>
-    </div>
-  </div>
-
-  <div class="b2b-cover__split" aria-hidden="true">
-    <div class="split-col">
-      <span class="split-tag">Retail</span>
-      <p class="panel__title">Haven Linen Throw</p>
-      <p class="panel__meta">Natural · Queen · AUD</p>
-      <p class="panel__price"><span>$149.00</span></p>
-      <div class="panel__cart"><span>Cart</span><strong>$149.00</strong></div>
-    </div>
-    <div class="split-col split-col--trade">
-      <span class="split-tag">Trade</span>
-      <p class="panel__title">Haven Linen Throw</p>
-      <p class="panel__meta">Natural · Queen · AUD</p>
-      <p class="panel__price"><span>$104.30</span></p>
-      <div class="panel__cart"><span>Cart</span><strong>$104.30</strong></div>
+    <div class="b2b-cover__col b2b-cover__col--trade">
+      <span class="b2b-cover__tag">Trade</span>
+      <p class="b2b-cover__price">$114.70</p>
+      <p class="b2b-cover__cart">Cart line <strong>$114.70</strong></p>
     </div>
   </div>
 </div>
 
 <style>
   .b2b-cover {
-    --panel-bg: #fffefb;
-    --line: #ddd6cb;
-    font-size: 0.9rem;
-    color: #1a1816;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    padding: 1rem 1.1rem 1.15rem;
+    color: var(--ink);
+    font-size: 0.875rem;
   }
 
-  .panel__title {
+  .b2b-cover__name {
     margin: 0;
     font-weight: 600;
     font-size: 1.05rem;
   }
 
-  .panel__meta {
-    margin: 0.2rem 0 0.75rem;
-    color: #6b6560;
-    font-size: 0.8rem;
+  .b2b-cover__meta {
+    margin: 0.25rem 0 0.85rem;
+    color: var(--muted);
+    font-size: 0.78rem;
   }
 
-  .panel__price {
-    margin: 0;
-    font-size: 1.35rem;
+  .b2b-cover__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+  }
+
+  .b2b-cover__col {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.75rem;
+    background: var(--canvas);
+  }
+
+  .b2b-cover__tag {
+    display: inline-block;
+    font-size: 0.65rem;
     font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    background: var(--sunken);
   }
 
-  .panel__price small {
-    display: block;
-    font-size: 0.72rem;
-    font-weight: 500;
-    color: #6b6560;
-    margin-top: 0.15rem;
+  .b2b-cover__col--trade .b2b-cover__tag {
+    background: color-mix(in srgb, var(--accent) 18%, var(--canvas));
   }
 
-  .panel__cart {
-    margin-top: 0.85rem;
-    padding-top: 0.85rem;
+  .b2b-cover__price {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .b2b-cover__cart {
+    margin: 0.55rem 0 0;
+    padding-top: 0.55rem;
     border-top: 1px dashed var(--line);
+    font-size: 0.75rem;
+    color: var(--muted);
     display: flex;
     justify-content: space-between;
-    font-size: 0.8rem;
+    gap: 0.5rem;
   }
 
-  .b2b-cover__tabs {
-    display: flex;
-    gap: 0.35rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .tab {
-    flex: 1;
-    cursor: pointer;
-  }
-
-  .tab input {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .tab span {
-    display: block;
-    text-align: center;
-    padding: 0.45rem;
-    border-radius: 6px;
-    border: 1px solid var(--line);
-    font-size: 0.75rem;
+  .b2b-cover__cart strong {
+    color: var(--ink);
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-
-  .tab input:checked + span {
-    background: #1a1816;
-    color: #fff;
-    border-color: #1a1816;
-  }
-
-  .panel {
-    background: var(--panel-bg);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 1rem 1.1rem;
-    display: none;
-  }
-
-  .b2b-cover:has(input[value='retail']:checked) .panel--retail {
-    display: block;
-  }
-
-  .b2b-cover:has(input[value='trade']:checked) .panel--trade {
-    display: block;
-  }
-
-  .b2b-cover__split {
-    display: none;
   }
 
   @media (min-width: 720px) {
-    .b2b-cover__tabs {
-      display: none;
-    }
-
-    .panel {
-      display: none !important;
-    }
-
-    .b2b-cover__split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-    }
-
-    .split-col {
-      background: var(--panel-bg);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 1rem;
-    }
-
-    .split-tag {
-      display: inline-block;
-      margin-bottom: 0.5rem;
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.2rem 0.4rem;
-      border-radius: 4px;
-      background: #e8e4dc;
-    }
-
-    .split-col--trade .split-tag {
-      background: #d4e8e2;
+    .b2b-cover__grid {
+      max-width: 28rem;
     }
   }
 </style>

@@ -6,62 +6,37 @@ import { projectHref, type Project } from '@/lib/work';
 interface Props {
   project: Project;
   headingLevel?: 'h2' | 'h3';
-  large?: boolean;
 }
 
-const { project, headingLevel: Heading = 'h3', large = false } = Astro.props;
-const { title, summary, coverId, coverAlt, tint } = project.data;
+const { project, headingLevel: Heading = 'h3' } = Astro.props;
+const {
+  title,
+  summary,
+  scope,
+  coverId,
+  coverPhoto,
+  coverCaption,
+  coverAlt,
+  tint,
+} = project.data;
+const href = projectHref(project);
 ---
 
-<article class="project-card reveal relative" style={`--tint: ${tint}`}>
-  <div class:list={['tint-panel overflow-hidden rounded-card', large ? 'p-4 sm:p-6' : 'p-3 sm:p-4']}>
+<article class="project-card reveal" style={`--tint: ${tint}`}>
+  <div class="tint-panel overflow-hidden rounded-card p-3 sm:p-4">
     <CoverIllustration
       id={coverId}
+      photo={coverPhoto}
+      caption={coverCaption}
+      alt={coverAlt}
       label={coverId === 'b2b-pricing' ? 'Illustrative recreation' : undefined}
-      large={large}
     />
-    <span
-      class="project-badge absolute top-5 right-5 grid size-11 place-items-center rounded-full bg-inverse text-on-inverse"
-      aria-hidden="true"
-    >
-      <Icon name="arrow-up-right" class="size-5" />
-    </span>
   </div>
-  <Heading class="mt-5 text-title">
-    <a href={projectHref(project)} class="after:absolute after:inset-0 focus-visible:outline-none">
-      {title}
-    </a>
-  </Heading>
+  <Heading class="mt-5 text-title">{title}</Heading>
   <p class="mt-2 max-w-prose text-sm text-body">{summary}</p>
+  {scope && <p class="mt-2 max-w-prose text-sm text-muted">{scope}</p>}
+  <a class="btn btn-ghost btn-sm mt-4" href={href}>
+    Read case study
+    <Icon name="arrow-right" class="icon-nudge size-4" />
+  </a>
 </article>
-
-<style>
-  .project-card:has(a:focus-visible) {
-    outline: 2px solid var(--ink);
-    outline-offset: 8px;
-    border-radius: var(--radius-card);
-  }
-
-  .tint-panel {
-    position: relative;
-  }
-
-  .project-badge {
-    opacity: 0;
-    scale: 0.6;
-  }
-
-  .project-card:hover .project-badge,
-  .project-card:has(a:focus-visible) .project-badge {
-    opacity: 1;
-    scale: 1;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .project-badge {
-      transition:
-        opacity 250ms ease,
-        scale 450ms var(--ease-out-expo);
-    }
-  }
-</style>

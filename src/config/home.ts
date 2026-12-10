@@ -6,9 +6,9 @@ export const hero = {
 };
 
 export const work = {
-  eyebrow: 'Selected work',
-  title: 'Shopify storefront projects',
-  text: 'Anonymous client work delivered with agencies. Editorial recreations — not live store screenshots.',
+  eyebrow: 'More featured work',
+  title: 'Pointer & Hound and Abel Fragrance',
+  text: 'Full case studies for navigation and product-page shipping work.',
   limit: 3,
 };
 
@@ -16,9 +16,4 @@ export const contact = {
   eyebrow: 'Contact',
   title: 'Agency overflow and contract work',
   text: 'Custom Shopify themes, B2B pricing surfaces, and dependable storefront delivery for distributed teams.',
-  services: [
-    'Theme sections and storefront fixes',
-    'Shopify B2B and pricing logic',
-    'Agency overflow and QA passes',
-  ],
 };

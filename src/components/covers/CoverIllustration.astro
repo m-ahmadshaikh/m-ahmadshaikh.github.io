@@ -5,17 +5,28 @@ import ProductNavCover from '@/components/covers/ProductNavCover.astro';
 
 interface Props {
   id: 'b2b-pricing' | 'product-nav' | 'fragrance-shipping';
+  photo?: string;
+  caption?: string;
+  alt?: string;
   label?: string;
   large?: boolean;
 }
 
-const { id, label, large = false } = Astro.props;
-const Tag = id === 'b2b-pricing' ? B2BPricingCover : id === 'product-nav' ? ProductNavCover : FragranceShippingCover;
+const { id, photo, caption, alt, label, large = false } = Astro.props;
+const Illustration =
+  id === 'b2b-pricing' ? B2BPricingCover : id === 'product-nav' ? ProductNavCover : FragranceShippingCover;
 ---
 
 <div class:list={['cover-wrap', large && 'cover-wrap--large']}>
   {label && <p class="cover-label">{label}</p>}
-  <Tag />
+  {photo ? (
+    <figure class="cover-photo">
+      <img src={photo} alt={alt || ''} loading="lazy" decoding="async" />
+      {caption && <figcaption class="cover-caption">{caption}</figcaption>}
+    </figure>
+  ) : (
+    <Illustration />
+  )}
 </div>
 
 <style>
@@ -32,7 +43,21 @@ const Tag = id === 'b2b-pricing' ? B2BPricingCover : id === 'product-nav' ? Prod
     color: var(--muted);
   }
 
-  .cover-wrap--large .cover-label {
-    margin-bottom: 1rem;
+  .cover-photo {
+    margin: 0;
+  }
+
+  .cover-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+  }
+
+  .cover-caption {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--muted);
   }
 </style>

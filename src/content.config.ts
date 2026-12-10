@@ -8,9 +8,12 @@ const work = defineCollection({
     z.object({
       title: z.string(),
       summary: z.string(),
+      scope: z.string().optional(),
       role: z.string(),
       context: z.string(),
       coverId: z.enum(['b2b-pricing', 'product-nav', 'fragrance-shipping']),
+      coverPhoto: z.string().optional(),
+      coverCaption: z.string().optional(),
       coverAlt: z.string(),
       tint: z
         .string()

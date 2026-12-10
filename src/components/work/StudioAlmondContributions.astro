@@ -1,0 +1,26 @@
+---
+import { studioAlmondSection } from '@/config/studioAlmond';
+---
+
+<section class="shell mt-20 border-t border-line pt-16 sm:mt-24 sm:pt-20" aria-labelledby="studio-almond-title">
+  <h2 id="studio-almond-title" class="max-w-[28ch] text-section">
+    {studioAlmondSection.title}
+  </h2>
+  <p class="mt-4 max-w-2xl text-sm text-body">{studioAlmondSection.intro}</p>
+
+  <div class="mt-12 grid gap-12">
+    {studioAlmondSection.groups.map((group) => (
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wide text-muted">{group.heading}</h3>
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {group.items.map((item) => (
+            <li class="rounded-lg border border-line bg-surface p-4">
+              <p class="font-medium text-ink">{item.name}</p>
+              <p class="mt-1.5 text-sm leading-snug text-body">{item.line}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
