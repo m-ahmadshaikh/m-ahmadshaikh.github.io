@@ -38,7 +38,7 @@ export const resume = {
       period: '2023 – Present',
       bullets: [
         {
-          text: 'Abel Fragrance (Shopify Plus): complete storefront theme work — product templates, country/region switching, and market-specific shipping modules.',
+          text: 'Abel Fragrance (Shopify Plus): complete Shopify storefront development with Studio Almond — international browse, product templates, collections, and theme settings on the live Plus storefront.',
           href: '/work/abel-fragrance/',
         },
         {
@@ -61,7 +61,7 @@ export const resume = {
     },
     {
       role: 'Frontend Developer',
-      company: 'Authomate',
+      company: 'Authornate',
       period: 'August 2022 – January 2023',
       bullets: [
         { text: 'Built and maintained web applications with React and CSS modules.' },
