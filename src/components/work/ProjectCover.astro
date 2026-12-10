@@ -12,8 +12,8 @@ interface Props {
 const { project, large = false, priority = false, showCaption = true } = Astro.props;
 const visual = visualForProjectId(project.id);
 const webp = visual?.imageWebp ?? project.data.coverPhoto;
-const avif = visual?.imageAvif;
 const alt = visual?.alt ?? project.data.coverAlt ?? project.data.title;
+const imageFocus = visual?.imageFocus;
 
 if (!webp) {
   // Text-only fallback — no empty image frame
@@ -22,7 +22,13 @@ if (!webp) {
 
 {
   webp ? (
-    <figure class:list={['project-cover', large && 'project-cover--large']}>
+    <figure
+      class:list={[
+        'project-cover',
+        large && 'project-cover--large',
+        imageFocus === 'top' && 'project-cover--focus-top',
+      ]}
+    >
       <img
         src={webp}
         alt={alt}
@@ -56,8 +62,13 @@ if (!webp) {
     height: auto;
     border-radius: 2px;
     object-fit: cover;
+    object-position: center;
     aspect-ratio: 16 / 10;
     background: var(--sunken);
+  }
+
+  .project-cover--focus-top .project-cover__img {
+    object-position: top center;
   }
 
   .project-cover--large .project-cover__img {

@@ -9,16 +9,16 @@ export const projectHref = (project: Project) => `/work/${project.id}/`;
 export const deploymentStatusLabel: Record<Project['data']['deploymentStatus'], string> = {
   deployed: 'Deployed to production',
   staging: 'Verified on staging',
-  investigation: 'Investigation & fixes',
+  investigation: 'Technical research',
 };
 
 export const involvementTypeLabel: Record<Project['data']['involvementType'], string> = {
   'storefront-development': 'Storefront development',
-  'substantial-feature': 'Substantial feature delivery',
+  'substantial-feature': 'Custom Shopify development',
   'custom-app': 'Custom Shopify apps',
   'product-experience': 'Product experience',
-  'ad-hoc': 'Commerce engineering',
-  investigation: 'Investigation & fixes',
+  'ad-hoc': 'Storefront enhancements',
+  investigation: 'Technical research',
 };
 
 export const involvementTypeOrder: Project['data']['involvementType'][] = [

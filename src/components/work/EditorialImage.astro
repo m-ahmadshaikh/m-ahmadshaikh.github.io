@@ -19,7 +19,10 @@ const {
 const loading = priority || eager ? 'eager' : 'lazy';
 ---
 
-<a class="editorial-image" href={visual.href}>
+<a
+  class:list={['editorial-image', visual.imageFocus === 'top' && 'editorial-image--focus-top']}
+  href={visual.href}
+>
   <img
     src={visual.imageWebp}
     alt={visual.alt}
@@ -53,8 +56,13 @@ const loading = priority || eager ? 'eager' : 'lazy';
     min-height: 12rem;
     aspect-ratio: 16 / 10;
     object-fit: cover;
+    object-position: center;
     border-radius: 2px;
     background: var(--sunken);
+  }
+
+  .editorial-image--focus-top .editorial-image__img {
+    object-position: top center;
   }
 
   .editorial-image--primary .editorial-image__img {

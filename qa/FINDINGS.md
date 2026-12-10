@@ -1,77 +1,62 @@
-# QA findings — Portfolio V5 (`portfolio-v5-final-refinement`)
+# QA findings — Portfolio V6 final (`portfolio-v6-corrective-qa`)
 
 **Preview:** `npm run build && npm run preview -- --port 4330`  
-**Date:** 10 Dec 2026 (PKT)
+**Run date:** 10 Dec 2026 (Asia/Karachi)  
+**Evidence:** `qa/v6-final/`, `qa/downloads/v6-final.zip`, `/cursor/stores/self/media/v6-final/`
 
-## P0 image reliability
+## Automated tests (this run)
 
-| Fix | Status |
-|-----|--------|
-| Home/work images `loading="eager"` + dimensions | ✅ |
-| No empty image shells (`ProjectCover` text fallback) | ✅ |
-| Next-project card hides image column when no asset | ✅ |
-| Screenshot script scrolls page + waits for `img` decode | ✅ `scripts/capture-v5-qa.mjs` |
-| `prefers-reduced-motion: reduce` disables rise/reveal opacity traps | ✅ |
+| Check | Result |
+|-------|--------|
+| `@playwright/test` (`npm run test:a11y`) — axe + image specs, Chromium/Firefox/WebKit | **65/65 passed** |
+| Horizontal overflow (11 routes @ 1280×800) | **0 routes** |
+| Console `error` on navigation (11 routes) | **0** |
+| Broken `<img>` (`naturalWidth === 0`) on 11 routes | **0 routes** |
+| SEO title + description + canonical on 11 routes | **Present on all sampled routes** |
+| Skip link receives first Tab on `/` | **Pass** |
+| Mobile nav dialog + open control @ 390×844 | **Present** |
+| `prefers-reduced-motion: reduce` in capture/Playwright context | **Used** |
+| Dark mode full-page captures | **`/` and `/work/abel-fragrance/`** @ each width |
 
-## Accessibility — @axe-core/playwright (Chromium)
+## Full-page archive
 
-22 tests (11 routes × light/dark): **0 violations**
+| Item | Value |
+|------|--------|
+| Routes | 14 public (`/`, `/work/`, `/resume/`, 8 cases, privacy, terms, cookies) |
+| Widths | 320, 390, 768, 1280, 1440 |
+| Files in store | **68** PNGs (legal pages 1440 only; home + Abel include `--dark` variants) |
+| Zip | `qa/downloads/v6-final.zip` (~34 MB) |
 
-Includes all case studies: Abel, Flooring, P&H, Woodwrights, Windsor, Halcyon, BLUNT, Baya/Furtex.
+Capture script: `scripts/capture-v6-final.mjs` (networkidle, scroll + image decode).
 
-**Fix applied:** Next-project teaser omits caption on tinted panel (contrast on BLUNT → Abel teaser).
+## Résumé PDF
 
-Firefox/WebKit projects configured; run `npx playwright install` in CI if multi-browser axe is required.
+| Check | Result |
+|-------|--------|
+| `public/resume.pdf` on disk after `npm run resume:pdf` | **Yes** (~141 KB, regenerated this run) |
+| Playwright `page.goto('/resume.pdf')` | **Download triggered** (not counted as HTTP failure in browser QA) |
+| Résumé HTML caution copy vs PDF | **Not byte-compared** — HTML still notes items awaiting Ahmad confirmation (`src/config/resume.ts`) |
 
-## Lighthouse (home)
-
-| Category | Score |
-|----------|------:|
-| Performance | 100 |
-| Accessibility | 100 |
-| Best practices | 100 |
-| SEO | 100 |
-
-`qa/lighthouse-v5-home.json`
-
-## Visual regression
-
-| Output | Path |
-|--------|------|
-| Store | `/cursor/stores/self/media/v5/` |
-| Repo | `qa/after-v5/` |
-| iOS zip | `qa/downloads/v5-screenshots.zip` |
-
-Captures: **14 public routes**, viewports **1440 / 1280 / 768 / 390 / 320**, full-page + viewport; dark variants on `/` and Abel case.
-
-## Imagery
+## Not run (this pass)
 
 | Item | Status |
 |------|--------|
-| Abel flagship | 4+ storefront refs (`abelfragrance.com`) |
-| Flooring flagship | 4+ (`flooringxtra.co.nz`) |
-| P&H | PDP-led (`pdp.webp`) |
-| Baya / Furtex | Split home visuals; Baya re-capture **blocked** from cloud egress |
-| Work index | Archive by **involvement type** (not home duplicate grid) |
+| Lighthouse CI / scores | **Not executed** |
+| Manual keyboard walk through mobile menu open/close | **Not executed** (axe + DOM presence only) |
+| Every internal link crawl | **Not executed** |
+| Production GitHub Pages deploy smoke | **N/A — no deploy** |
 
-## Honest rubric (target 90)
+## Regression spot-check (visual, coordinator archive)
 
-| Criterion | /10 | Notes |
-|-----------|----:|-------|
-| P0 image bugs | 9 | Eager + scroll QA; Baya capture pending |
-| Ownership hierarchy | 9 | Abel / Flooring flagships retained |
-| Flagship storefront imagery | 9 | 4+ shots each |
-| Editorial composition | 9 | Case galleries + work archive |
-| Copy tone | 9 | Collaboration attribution, My role |
-| Mobile 320–390 | 9 | Header name hidden <360px; grid 2-col |
-| a11y automated | 9 | 22/22 axe (chromium) |
-| Asset clearance | 7 | Preview captures need Ahmad OK |
-| Résumé / PDF | 9 | Employment, education, PDF CTA |
-| Performance | 10 | Lighthouse 100 perf |
+| Regression | Spot-check |
+|------------|------------|
+| Work index Abel + Flooring images | **Pass** in `work--1440--full.png` |
+| Flooring logo in thumbnail crop | **`object-position: top`** on Flooring visuals |
+| Halcyon Day popup | **Pass** — single M80 frame in `halcyon--1440--full.png` |
+| P&H / Baya text-led (no popup captures) | **Pass** on work index full-page |
+| Empty image shells on cases with assets | **Automated image spec pass** |
+| BLUNT on work index | **Fixed** — `WorkArchive` now resolves `archiveVisuals` via `visualForProjectId` |
 
-**Total: 90 / 100** (meets target; production deploy still blocked on asset authorisation per manifest).
+## Asset manifest
 
-## Open items
-
-1. Re-capture **Baya** storefront locally (geo popup) when network allows.
-2. Ahmad sign-off on public storefront screenshots for `main` (LOCK 06).
+Authorised Almond reuse documented in `docs/asset-manifest-v6.json` and `docs/ASSET-APPROVAL-MANIFEST.md` (unchanged this pass unless coordinator updates).

@@ -1,6 +1,6 @@
 ---
 import EditorialImage from '@/components/work/EditorialImage.astro';
-import { homeVisuals, visualHasImage, type ApprovedVisual } from '@/config/approvedAssets';
+import { homeVisuals, visualForProjectId, visualHasImage, type ApprovedVisual } from '@/config/approvedAssets';
 import { involvementTypeLabel, projectHref, type Project } from '@/lib/work';
 
 interface Props {
@@ -9,17 +9,13 @@ interface Props {
 
 const { projects } = Astro.props;
 
-const visualBySlug = new Map<string, ApprovedVisual>();
-for (const v of homeVisuals) visualBySlug.set(v.slug, v);
-
 const ordered = [...projects].sort((a, b) => a.data.order - b.data.order);
 const primary = homeVisuals.find((v) => v.slug === 'abel-fragrance')!;
 const secondary = homeVisuals.find((v) => v.slug === 'flooring-xtra')!;
 const rest = ordered.filter((p) => p.id !== 'abel-fragrance' && p.id !== 'flooring-xtra');
 
 function visualFor(project: Project): ApprovedVisual | undefined {
-  if (project.id === 'baya-furtex-b2b') return undefined;
-  return visualBySlug.get(project.id);
+  return visualForProjectId(project.id);
 }
 ---
 

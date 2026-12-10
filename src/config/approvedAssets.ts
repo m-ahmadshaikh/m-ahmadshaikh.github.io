@@ -13,6 +13,8 @@ export type ApprovedVisual = {
   tier: VisualTier;
   /** No storefront/Almond image — text-led card only */
   textOnly?: boolean;
+  /** `object-position` for cover crops (e.g. keep logo in frame) */
+  imageFocus?: 'top' | 'center';
 };
 
 const base = '/assets/images/projects';
@@ -39,6 +41,7 @@ export const homeVisuals: ApprovedVisual[] = [
     alt: 'Flooring Xtra — Studio Almond portfolio imagery',
     caption: 'Complex collections and store-directory theme support.',
     tier: 'secondary',
+    imageFocus: 'top',
   },
   {
     slug: 'pointer-hound',

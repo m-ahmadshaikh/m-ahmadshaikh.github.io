@@ -1,0 +1,110 @@
+{
+  "previewUrl": "http://127.0.0.1:4330",
+  "at": "2026-12-10T15:50:00.436Z",
+  "horizontalOverflow": [],
+  "consoleErrors": [],
+  "failedRequests": [
+    {
+      "url": "http://127.0.0.1:4330/resume.pdf",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "brokenImages": [],
+  "seo": [
+    {
+      "route": "/",
+      "title": "Muhammad Ahmad Bilal — Shopify development for ambitious ecommerce brands",
+      "description": "Muhammad Ahmad Bilal — Shopify theme developer with Studio Almond since 2023. Selected work across B2B pricing, PDP systems, and premium ecommerce storefronts.",
+      "canonical": "https://m-ahmadshaikh.github.io/",
+      "ogTitle": "Muhammad Ahmad Bilal — Shopify development for ambitious ecommerce brands"
+    },
+    {
+      "route": "/work/",
+      "title": "Work | Muhammad Ahmad Bilal",
+      "description": "Shopify case studies grouped by contribution type — storefront development, catalog architecture, and product experience.",
+      "canonical": "https://m-ahmadshaikh.github.io/work/",
+      "ogTitle": "Work | Muhammad Ahmad Bilal"
+    },
+    {
+      "route": "/resume/",
+      "title": "Résumé | Muhammad Ahmad Bilal",
+      "description": "Shopify developer at Studio Almond since 2023, with focus on storefront builds (Abel, Flooring Xtra) and product-experience work across selected Almond client themes.",
+      "canonical": "https://m-ahmadshaikh.github.io/resume/",
+      "ogTitle": "Résumé | Muhammad Ahmad Bilal"
+    },
+    {
+      "route": "/work/abel-fragrance/",
+      "title": "Abel Fragrance — Shopify storefront development | Muhammad Ahmad Bilal",
+      "description": "Flagship Shopify storefront development on Abel’s Plus theme — product templates, international browse, and merchandising settings. Shipping and PDP modules are one highlight. Developed in collaboration with Studio Almond.",
+      "canonical": "https://m-ahmadshaikh.github.io/work/abel-fragrance/",
+      "ogTitle": "Abel Fragrance — Shopify storefront development | Muhammad Ahmad Bilal"
+    },
+    {
+      "route": "/work/flooring-xtra/",
+      "title": "Flooring Xtra — store directories & product architecture | Muhammad Ahmad Bilal",
+      "description": "Custom Shopify development for Flooring Xtra — collections, product architecture, and store-directory surfaces on a multi-location catalog. Developed in collaboration with Studio Almond.",
+      "canonical": "https://m-ahmadshaikh.github.io/work/flooring-xtra/",
+      "ogTitle": "Flooring Xtra — store directories & product architecture | Muhammad Ahmad Bilal"
+    },
+    {
+      "route": "/work/pointer-hound/",
+      "title": "Pointer & Hound — product experience | Muhammad Ahmad Bilal",
+      "description": "Product experience work on Pointer & Hound — breadcrumbs, related products, and collection paths. Developed in collaboration with Studio Almond.",
+      "canonical": "https://m-ahmadshaikh.github.io/work/pointer-hound/",
+      "ogTitle": "Pointer & Hound — product experience | Muhammad Ahmad Bilal"
+    },
+    {
+      "route": "/work/woodwrights/",
+      "title": "Woodwrights — RRP admin app | Muhammad Ahmad Bilal",
+      "description": "Custom Shopify admin tooling for recommended retail prices on Woodwrights with Studio Almond.",
+      "canonical": "https://m-ahmadshaikh.github.io/work/woodwrights/",
+      "ogTitle": "Woodwrights — RRP admin app | Muhammad Ahmad Bilal"
+    },
+    {
+      "route": "/work/windsor-hardware/",
+      "title": "Windsor Hardware — product architecture | Muhammad Ahmad Bilal",
+      "description": "Product grouping, finish matching, and data validation on Windsor’s Shopify theme with Studio Almond.",
+      "canonical": "https://m-ahmadshaikh.github.io/work/windsor-hardware/",
+      "ogTitle": "Windsor Hardware — product architecture | Muhammad Ahmad Bilal"
+    },
+    {
+      "route": "/work/halcyon/",
+      "title": "Halcyon — storefront & accounts | Muhammad Ahmad Bilal",
+      "description": "Finish selection on product templates and customer-account migration testing with Studio Almond.",
+      "canonical": "https://m-ahmadshaikh.github.io/work/halcyon/",
+      "ogTitle": "Halcyon — storefront & accounts | Muhammad Ahmad Bilal"
+    },
+    {
+      "route": "/work/blunt-umbrellas/",
+      "title": "BLUNT Umbrellas — regional card galleries | Muhammad Ahmad Bilal",
+      "description": "Product-card gallery sections and regional theme updates on BLUNT storefronts. Developed in collaboration with Studio Almond.",
+      "canonical": "https://m-ahmadshaikh.github.io/work/blunt-umbrellas/",
+      "ogTitle": "BLUNT Umbrellas — regional card galleries | Muhammad Ahmad Bilal"
+    },
+    {
+      "route": "/work/baya-furtex-b2b/",
+      "title": "Baya & Furtex — pricing and catalog engineering | Muhammad Ahmad Bilal",
+      "description": "Separate commerce-engineering contributions on Baya and Furtex Shopify themes. Developed in collaboration with Studio Almond.",
+      "canonical": "https://m-ahmadshaikh.github.io/work/baya-furtex-b2b/",
+      "ogTitle": "Baya & Furtex — pricing and catalog engineering | Muhammad Ahmad Bilal"
+    }
+  ],
+  "resumePdf": {
+    "error": "Error: page.goto: Download is starting\nCall log:\n  - navigating to \"http://127.0.0.1:4330/resume.pdf\", waiting until \"networkidle\"\n"
+  },
+  "navKeyboard": {
+    "firstTabFocus": true,
+    "focusedTag": "A",
+    "focusedClass": "skip-link"
+  },
+  "mobileMenu": {
+    "hasDialog": true,
+    "hasOpenControl": true
+  },
+  "summary": {
+    "overflowRoutes": 0,
+    "consoleErrorCount": 0,
+    "failedRequestCount": 1,
+    "brokenImageRoutes": 0
+  }
+}

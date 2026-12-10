@@ -6,7 +6,7 @@ import NextProject from '@/components/work/NextProject.astro';
 import ProjectCover from '@/components/work/ProjectCover.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { visualForProjectId } from '@/config/approvedAssets';
-import { getProjects, nextCaseStudy, type Project } from '@/lib/work';
+import { getProjects, involvementTypeLabel, nextCaseStudy, type Project } from '@/lib/work';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -25,7 +25,8 @@ const { project, next } = Astro.props;
 const { title, summary, role, context, involvementType, walkthroughUrl, codeUrl } = project.data;
 const { Content } = await render(project);
 const socialImage = project.data.coverPhoto || undefined;
-const involvementLabel = involvementType.replace(/-/g, ' ');
+const involvementLabel = involvementTypeLabel[involvementType];
+const flagshipCase = project.id === 'abel-fragrance' || project.id === 'flooring-xtra';
 ---
 
 <BaseLayout
@@ -35,8 +36,11 @@ const involvementLabel = involvementType.replace(/-/g, ' ');
   image={socialImage}
   imageAlt={project.data.coverAlt || title}
 >
-  <article style={`--tint: ${project.data.tint}`}>
-    <header class="shell pt-12 sm:pt-16">
+  <article
+    class:list={['case-study', flagshipCase && 'case-study--flagship']}
+    style={`--tint: ${project.data.tint}`}
+  >
+    <header class="case-header shell">
       <nav aria-label="Breadcrumb">
         <ol class="flex items-center gap-2 text-sm text-muted">
           <li><a class="hover:text-ink" href="/work/">Work</a></li>
@@ -44,11 +48,11 @@ const involvementLabel = involvementType.replace(/-/g, ' ');
           <li><span aria-current="page" class="text-ink">{title}</span></li>
         </ol>
       </nav>
-      <p class="case-meta mt-8">{involvementLabel}</p>
-      <h1 class="mt-3 max-w-[24ch] text-headline">{title}</h1>
-      <p class="mt-6 max-w-2xl text-lead text-body">{summary}</p>
+      <p class="case-meta">{involvementLabel}</p>
+      <h1 class="case-title max-w-[24ch] text-headline">{title}</h1>
+      <p class="case-summary max-w-2xl text-lead text-body">{summary}</p>
 
-      <dl class="mt-10 grid gap-6 border-t border-line pt-8 sm:grid-cols-2">
+      <dl class="case-details grid gap-6 border-t border-line sm:grid-cols-2">
         <div>
           <dt class="text-sm text-muted">My role</dt>
           <dd class="mt-1 font-medium">{role}</dd>
@@ -85,7 +89,7 @@ const involvementLabel = involvementType.replace(/-/g, ' ');
 
     {
       (project.data.coverPhoto || visualForProjectId(project.id)) && (
-        <div class="shell mt-10 sm:mt-12">
+        <div class="case-cover shell">
           <ProjectCover project={project} large priority />
         </div>
       )
@@ -102,12 +106,80 @@ const involvementLabel = involvementType.replace(/-/g, ' ');
 </BaseLayout>
 
 <style>
+  .case-header {
+    padding-top: 2rem;
+  }
+
   .case-meta {
+    margin-top: 1.5rem;
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted);
+  }
+
+  .case-title {
+    margin-top: 0.65rem;
+  }
+
+  .case-summary {
+    margin-top: 1rem;
+  }
+
+  .case-details {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+  }
+
+  .case-cover {
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .case-header {
+      padding-top: 3rem;
+    }
+
+    .case-meta {
+      margin-top: 2rem;
+    }
+
+    .case-summary {
+      margin-top: 1.5rem;
+    }
+
+    .case-details {
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+    }
+
+    .case-cover {
+      margin-top: 2.5rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .case-header {
+      padding-top: 4rem;
+    }
+
+    .case-study--flagship .case-header {
+      padding-top: 2.25rem;
+    }
+
+    .case-study--flagship .case-meta {
+      margin-top: 1.25rem;
+    }
+
+    .case-study--flagship .case-details {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+    }
+
+    .case-study--flagship .case-cover {
+      margin-top: 1.75rem;
+    }
   }
 
   .case-prose > :global(*) {
