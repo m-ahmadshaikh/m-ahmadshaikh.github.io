@@ -11,7 +11,13 @@ const { images, layout = 'strip' } = Astro.props;
 if (!images.length) return null;
 ---
 
-<div class:list={['case-gallery', layout === 'pair' && 'case-gallery--pair']}>
+<div
+  class:list={[
+    'case-gallery not-prose',
+    layout === 'pair' && 'case-gallery--pair',
+    layout === 'strip' && 'case-gallery--strip',
+  ]}
+>
   {
     images.map((image) => (
       <figure class="case-gallery__item">
@@ -19,10 +25,9 @@ if (!images.length) return null;
           src={image.webp}
           alt={image.alt}
           loading="eager"
-          decoding="async"
+          decoding="sync"
           class="case-gallery__img"
-          width="1600"
-          height="1000"
+          onerror="this.closest('figure')?.remove()"
         />
         {image.caption && <figcaption class="case-gallery__caption">{image.caption}</figcaption>}
       </figure>
@@ -52,8 +57,16 @@ if (!images.length) return null;
     width: 100%;
     height: auto;
     border-radius: 2px;
-    object-fit: cover;
-    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    aspect-ratio: unset;
+    min-height: 10rem;
+    max-height: 32rem;
+    background: var(--sunken);
+  }
+
+  .case-gallery--strip .case-gallery__img {
+    min-height: 14rem;
+    max-height: 36rem;
   }
 
   .case-gallery__caption {

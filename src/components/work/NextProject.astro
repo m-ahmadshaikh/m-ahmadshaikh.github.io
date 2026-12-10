@@ -11,7 +11,8 @@ interface Props {
 const { project } = Astro.props;
 const { title } = project.data;
 const visual = visualForProjectId(project.id);
-const hasImage = Boolean(project.data.coverPhoto) || (visual ? visualHasImage(visual) : false);
+const hasImage =
+  (visual ? visualHasImage(visual) : false) || Boolean(project.data.coverPhoto);
 ---
 
 <aside class="shell mt-20 sm:mt-24" aria-labelledby="next-project">
@@ -76,5 +77,10 @@ const hasImage = Boolean(project.data.coverPhoto) || (visual ? visualHasImage(vi
   .next-card__visual :global(.project-cover) {
     width: 100%;
     margin: 0;
+  }
+
+  .next-card__visual :global(.project-cover__img) {
+    width: 100%;
+    min-height: 14rem;
   }
 </style>
