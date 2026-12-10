@@ -1,0 +1,225 @@
+---
+import { resume } from '@/config/resume';
+import { siteConfig } from '@/config/site';
+
+interface Props {
+  variant?: 'web' | 'print';
+}
+
+const { variant = 'web' } = Astro.props;
+const absolute = (href: string) => new URL(href, siteConfig.siteUrl).href;
+---
+
+<article class:list={['resume-doc', variant === 'print' && 'resume-doc--print']}>
+  <header class="resume-doc__head">
+    <h1 class="resume-doc__name">{resume.name}</h1>
+    <p class="resume-doc__title">{resume.title}</p>
+    <p class="resume-doc__contact">
+      <a href={`mailto:${resume.email}`}>{resume.email}</a>
+      <span aria-hidden="true"> · </span>
+      <a href={resume.linkedIn}>LinkedIn</a>
+      <span aria-hidden="true"> · </span>
+      <a href={resume.portfolio}>{resume.portfolio.replace('https://', '')}</a>
+    </p>
+  </header>
+
+  <section class="resume-doc__block">
+    <h2 class="resume-doc__label">Summary</h2>
+    <p class="resume-doc__text">{resume.summary}</p>
+  </section>
+
+  <section class="resume-doc__block">
+    <h2 class="resume-doc__label">Experience</h2>
+    {
+      resume.experience.map((job) => (
+        <div class="resume-doc__job">
+          <div class="resume-doc__job-head">
+            <p class="resume-doc__job-role">
+              <strong>{job.role}</strong>, {job.company}
+            </p>
+            <p class="resume-doc__job-period">{job.period}</p>
+          </div>
+          <ul class="resume-doc__list">
+            {job.bullets.map((bullet) => (
+              <li>
+                {bullet.href ? (
+                  <a href={variant === 'print' ? absolute(bullet.href) : bullet.href}>{bullet.text}</a>
+                ) : (
+                  bullet.text
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="resume-doc__block">
+    <h2 class="resume-doc__label">Education</h2>
+    {
+      resume.education.map((edu) => (
+        <div class="resume-doc__edu">
+          <p class="resume-doc__text">
+            <strong>{edu.degree}</strong>, {edu.school} ({edu.period})
+          </p>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="resume-doc__block resume-doc__block--last">
+    <h2 class="resume-doc__label">Skills</h2>
+    <ul class="resume-doc__skills">
+      {resume.skills.map((group) => (
+        <li>
+          <strong>{group.label}:</strong> {group.items}
+        </li>
+      ))}
+    </ul>
+  </section>
+</article>
+
+<style>
+  .resume-doc {
+    max-width: 42rem;
+    color: #111;
+  }
+
+  .resume-doc--print {
+    max-width: none;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.35;
+  }
+
+  .resume-doc__name {
+    margin: 0;
+    font-size: clamp(1.65rem, 1.35rem + 1vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #111;
+  }
+
+  .resume-doc--print .resume-doc__name {
+    font-size: 26pt;
+    line-height: 1.1;
+  }
+
+  .resume-doc__title {
+    margin: 0.15rem 0 0;
+    font-weight: 600;
+    color: #222;
+  }
+
+  .resume-doc__contact {
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+    color: #333;
+  }
+
+  .resume-doc--print .resume-doc__contact {
+    font-size: 10pt;
+  }
+
+  .resume-doc__contact a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .resume-doc--print .resume-doc__contact a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .resume-doc__block {
+    margin-top: 1.15rem;
+  }
+
+  .resume-doc--print .resume-doc__block {
+    margin-top: 0.65rem;
+  }
+
+  .resume-doc--print .resume-doc__list li {
+    margin-top: 0.12rem;
+  }
+
+  .resume-doc--print .resume-doc__job {
+    margin-top: 0.45rem;
+  }
+
+  .resume-doc__block--last {
+    margin-bottom: 0;
+  }
+
+  .resume-doc__label {
+    margin: 0 0 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #444;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 0.2rem;
+  }
+
+  .resume-doc__text {
+    margin: 0;
+    color: #222;
+    line-height: 1.45;
+  }
+
+  .resume-doc__job {
+    margin-top: 0.65rem;
+  }
+
+  .resume-doc__job:first-of-type {
+    margin-top: 0;
+  }
+
+  .resume-doc__job-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+  }
+
+  .resume-doc__job-role {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .resume-doc__job-period {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #444;
+    white-space: nowrap;
+  }
+
+  .resume-doc__list {
+    margin: 0.35rem 0 0;
+    padding-left: 1.1rem;
+  }
+
+  .resume-doc__list li {
+    margin-top: 0.2rem;
+    line-height: 1.4;
+  }
+
+  .resume-doc__list a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .resume-doc__skills {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .resume-doc__skills li {
+    margin-top: 0.35rem;
+    line-height: 1.4;
+  }
+</style>

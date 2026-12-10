@@ -1,13 +1,14 @@
 ---
 import Icon from '@/components/ui/Icon.astro';
+import ResumeBody from '@/components/resume/ResumeBody.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { resume } from '@/config/resume';
 import { siteConfig } from '@/config/site';
 ---
 
-<BaseLayout title="Résumé" description={resume.text} type="profile" closing={false}>
-  <article class="resume shell py-12 sm:py-16">
-    <div class="resume__actions print:hidden">
+<BaseLayout title="Résumé" description={resume.summary} type="profile" closing={false}>
+  <div class="shell resume-page resume-page--readable py-12 sm:py-16">
+    <div class="resume-page__actions print:hidden">
       {
         siteConfig.resumePdf && (
           <a class="btn btn-primary" href={siteConfig.resumePdf} download>
@@ -17,142 +18,61 @@ import { siteConfig } from '@/config/site';
         )
       }
     </div>
-
-    <p class="resume__label mt-8 sm:mt-0">Résumé</p>
-    <h1 class="resume__title text-headline">{resume.title}</h1>
-    <p class="resume__highlight">{resume.highlight}</p>
-    <p class="resume__lead">{resume.text}</p>
-
-    <dl class="resume__meta mt-8">
-      {
-        resume.snapshot.map((row) => (
-          <div>
-            <dt>{row.label}</dt>
-            <dd>{row.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
-
-    <section class="mt-12" aria-labelledby="resume-experience">
-      <h2 id="resume-experience" class="resume__section">Employment</h2>
-      <ul class="mt-5 space-y-6">
-        {
-          resume.experience.map((job) => (
-            <li>
-              <p class="font-semibold text-ink">{job.role}</p>
-              <p class="text-sm text-muted">
-                {job.company} · {job.period}
-              </p>
-              <p class="mt-2 text-sm text-body leading-relaxed">{job.text}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-    {
-      resume.education.length > 0 && (
-        <section class="mt-12" aria-labelledby="resume-education">
-          <h2 id="resume-education" class="resume__section">Education</h2>
-          <ul class="mt-5 space-y-4">
-            {resume.education.map((edu) => (
-              <li>
-                <p class="font-semibold text-ink">{edu.program}</p>
-                <p class="text-sm text-muted">
-                  {edu.institution} · {edu.period}
-                </p>
-                <p class="mt-2 text-sm text-body">{edu.text}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    <section class="mt-12" aria-labelledby="resume-capabilities">
-      <h2 id="resume-capabilities" class="resume__section">Capabilities</h2>
-      <ul class="mt-5 grid gap-6 sm:grid-cols-3">
-        {
-          resume.capabilities.map((cap) => (
-            <li>
-              <h3 class="font-semibold text-ink">{cap.title}</h3>
-              <p class="mt-2 text-sm text-body">{cap.text}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-    <p class="resume__contact mt-10 text-sm print:hidden">
-      <a href={`mailto:${siteConfig.author.email}`}>{siteConfig.author.email}</a>
-    </p>
-  </article>
+    <div class="mt-8 sm:mt-0">
+      <ResumeBody variant="web" />
+    </div>
+  </div>
 </BaseLayout>
 
 <style>
-  .resume__actions {
+  .resume-page__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
   }
 
-  .resume__label {
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
+  .resume-page :global(.resume-doc) {
+    max-width: 48rem;
   }
 
-  .resume__title {
-    margin-top: 0.5rem;
-    max-width: 20ch;
-  }
-
-  .resume__highlight {
-    margin-top: 0.35rem;
-    font-weight: 600;
+  .resume-page :global(.resume-doc__name) {
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.25rem);
     color: var(--ink);
   }
 
-  .resume__lead {
-    margin-top: 1rem;
-    max-width: 42rem;
-    line-height: 1.55;
+  .resume-page :global(.resume-doc__title),
+  .resume-page :global(.resume-doc__text),
+  .resume-page :global(.resume-doc__job-role),
+  .resume-page :global(.resume-doc__list) {
     color: var(--body);
   }
 
-  .resume__meta {
-    display: grid;
-    gap: 0.75rem 2rem;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-    font-size: 0.9rem;
-  }
-
-  .resume__meta dt {
+  .resume-page :global(.resume-doc__label) {
     color: var(--muted);
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    border-color: var(--line);
   }
 
-  .resume__meta dd {
-    margin: 0.15rem 0 0;
-    font-weight: 500;
+  .resume-page :global(.resume-doc__contact a) {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
-  .resume__section {
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+  /* Résumé body uses fixed dark text; keep readable in dark site theme. */
+  :global(.dark) .resume-page--readable :global(.resume-doc__name),
+  :global(.dark) .resume-page--readable :global(.resume-doc__title),
+  :global(.dark) .resume-page--readable :global(.resume-doc__job-role strong),
+  :global(.dark) .resume-page--readable :global(.resume-doc__text),
+  :global(.dark) .resume-page--readable :global(.resume-doc__list),
+  :global(.dark) .resume-page--readable :global(.resume-doc__skills),
+  :global(.dark) .resume-page--readable :global(.resume-doc__contact),
+  :global(.dark) .resume-page--readable :global(.resume-doc__contact a),
+  :global(.dark) .resume-page--readable :global(.resume-doc__list a) {
+    color: var(--ink);
+  }
+
+  :global(.dark) .resume-page--readable :global(.resume-doc__job-period),
+  :global(.dark) .resume-page--readable :global(.resume-doc__label) {
     color: var(--muted);
-  }
-
-  @media print {
-    .resume {
-      padding: 0;
-    }
   }
 </style>

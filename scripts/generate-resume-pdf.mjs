@@ -6,12 +6,13 @@ const out = path.resolve('public/resume.pdf');
 
 const browser = await chromium.launch();
 const page = await browser.newPage();
-await page.goto(`${base}/resume/`, { waitUntil: 'networkidle' });
+await page.goto(`${base}/resume/print/`, { waitUntil: 'networkidle' });
 await page.pdf({
   path: out,
   format: 'A4',
-  printBackground: true,
-  margin: { top: '12mm', bottom: '12mm', left: '14mm', right: '14mm' },
+  printBackground: false,
+  margin: { top: '10mm', bottom: '10mm', left: '12mm', right: '12mm' },
+  preferCSSPageSize: true,
 });
 await browser.close();
 console.log('Wrote', out);

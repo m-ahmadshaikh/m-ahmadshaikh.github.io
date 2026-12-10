@@ -1,6 +1,6 @@
 ---
 import { selectedBrands } from '@/config/home';
-import { studioAlmondSection } from '@/config/studioAlmond';
+import { brandDirectory } from '@/config/brandDirectory';
 ---
 
 <section id={selectedBrands.id} class="shell brands border-t border-line py-12 sm:pb-14" aria-labelledby="brands-title">
@@ -8,8 +8,21 @@ import { studioAlmondSection } from '@/config/studioAlmond';
   <p class="mt-3 max-w-xl text-sm text-body">{selectedBrands.intro}</p>
   <ul class="brands__list mt-6 columns-1 gap-x-12 text-sm text-body sm:columns-2 lg:columns-3">
     {
-      studioAlmondSection.groups.flatMap((g) => g.items).map((item) => (
-        <li class="brands__item">{item.name}</li>
+      brandDirectory.map((brand) => (
+        <li class="brands__item">
+          {brand.storefrontUrl ? (
+            <a
+              class="brands__link"
+              href={brand.storefrontUrl}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {brand.name}
+            </a>
+          ) : (
+            brand.name
+          )}
+        </li>
       ))
     }
   </ul>
@@ -33,5 +46,15 @@ import { studioAlmondSection } from '@/config/studioAlmond';
   .brands__item {
     break-inside: avoid;
     padding: 0.15rem 0;
+  }
+
+  .brands__link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .brands__link:hover {
+    color: var(--ink);
   }
 </style>

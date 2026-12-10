@@ -1,0 +1,27 @@
+---
+import ResumeBody from '@/components/resume/ResumeBody.astro';
+import { resume } from '@/config/resume';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{resume.name} — Résumé</title>
+    <meta name="robots" content="noindex, nofollow" />
+  </head>
+  <body>
+    <!-- Layout inspired by https://github.com/jakegut/resume (MIT). -->
+    <ResumeBody variant="print" />
+  </body>
+</html>
+
+<style is:global>
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: #111;
+  }
+</style>

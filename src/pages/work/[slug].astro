@@ -6,6 +6,7 @@ import NextProject from '@/components/work/NextProject.astro';
 import ProjectCover from '@/components/work/ProjectCover.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { visualForProjectId } from '@/config/approvedAssets';
+import { storefrontUrlForProject } from '@/config/brandDirectory';
 import { getProjects, involvementTypeLabel, nextCaseStudy, type Project } from '@/lib/work';
 
 export async function getStaticPaths() {
@@ -27,6 +28,7 @@ const { Content } = await render(project);
 const socialImage = project.data.coverPhoto || undefined;
 const involvementLabel = involvementTypeLabel[involvementType];
 const flagshipCase = project.id === 'abel-fragrance' || project.id === 'flooring-xtra';
+const storefrontUrl = storefrontUrlForProject(project.id);
 ---
 
 <BaseLayout
@@ -75,8 +77,16 @@ const flagshipCase = project.id === 'abel-fragrance' || project.id === 'flooring
       </dl>
 
       {
-        (walkthroughUrl || codeUrl) && (
+        (storefrontUrl || walkthroughUrl || codeUrl) && (
           <ul class="mt-8 flex flex-wrap gap-3">
+            {storefrontUrl && (
+              <li>
+                <a class="btn btn-ghost btn-sm" href={storefrontUrl} rel="noopener noreferrer" target="_blank">
+                  Visit live storefront
+                  <Icon name="arrow-up-right" class="icon-nudge-diagonal size-4" />
+                </a>
+              </li>
+            )}
             {walkthroughUrl && (
               <li>
                 <a class="btn btn-ghost btn-sm" href={walkthroughUrl} rel="noopener noreferrer" target="_blank">
