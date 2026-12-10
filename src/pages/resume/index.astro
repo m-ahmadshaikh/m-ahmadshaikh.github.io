@@ -51,10 +51,10 @@ import { siteConfig } from '@/config/site';
       </ul>
     </section>
 
-    <section class="mt-12" aria-labelledby="resume-education">
-      <h2 id="resume-education" class="resume__section">Education &amp; earlier roles</h2>
-      {
-        resume.education.length > 0 ? (
+    {
+      resume.education.length > 0 && (
+        <section class="mt-12" aria-labelledby="resume-education">
+          <h2 id="resume-education" class="resume__section">Education</h2>
           <ul class="mt-5 space-y-4">
             {resume.education.map((edu) => (
               <li>
@@ -66,11 +66,9 @@ import { siteConfig } from '@/config/site';
               </li>
             ))}
           </ul>
-        ) : (
-          <p class="mt-5 text-sm text-body leading-relaxed">{resume.educationNote}</p>
-        )
-      }
-    </section>
+        </section>
+      )
+    }
 
     <section class="mt-12" aria-labelledby="resume-capabilities">
       <h2 id="resume-capabilities" class="resume__section">Capabilities</h2>

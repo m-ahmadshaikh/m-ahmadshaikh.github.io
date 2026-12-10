@@ -39,7 +39,7 @@ const hasImage = Boolean(project.data.coverPhoto) || (visual ? visualHasImage(vi
     </div>
     {
       hasImage && (
-        <div class="tint-panel relative min-h-56 overflow-hidden p-6" style={`--tint: ${project.data.tint}`}>
+        <div class="next-card__visual tint-panel relative min-h-56 p-6" style={`--tint: ${project.data.tint}`}>
           <ProjectCover project={project} priority showCaption={false} />
         </div>
       )
@@ -51,5 +51,25 @@ const hasImage = Boolean(project.data.coverPhoto) || (visual ? visualHasImage(vi
   .next-card:has(a:focus-visible) {
     outline: 2px solid var(--ink);
     outline-offset: 6px;
+  }
+
+  .next-card__visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .next-card__visual :global(.project-cover) {
+    width: 100%;
+    margin: 0;
+  }
+
+  .next-card__visual :global(.project-cover__img) {
+    object-fit: contain;
+    aspect-ratio: 16 / 11;
+    max-height: 14rem;
+    width: 100%;
+    height: auto;
   }
 </style>
