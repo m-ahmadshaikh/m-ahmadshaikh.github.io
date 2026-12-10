@@ -7,9 +7,11 @@ interface Props {
   large?: boolean;
   priority?: boolean;
   showCaption?: boolean;
+  /** Full-frame preview (e.g. next-case teaser) — no aspect crop */
+  fit?: 'cover' | 'contain';
 }
 
-const { project, large = false, priority = false, showCaption = true } = Astro.props;
+const { project, large = false, priority = false, showCaption = true, fit } = Astro.props;
 const visual = visualForProjectId(project.id);
 const webp = visual?.imageWebp ?? project.data.coverPhoto;
 const alt = visual?.alt ?? project.data.coverAlt ?? project.data.title;
@@ -30,8 +32,9 @@ if (!webp) {
         large && 'project-cover--large',
         imageFocus === 'top' && 'project-cover--focus-top',
         imageFit === 'contain' && 'project-cover--fit-contain',
+        fit === 'contain' && 'project-cover--frame-contain',
       ]}
-      style={imageAspect ? `--cover-aspect: ${imageAspect}` : undefined}
+      style={imageAspect && fit !== 'contain' ? `--cover-aspect: ${imageAspect}` : undefined}
     >
       <img
         src={webp}
@@ -78,6 +81,15 @@ if (!webp) {
   .project-cover--fit-contain .project-cover__img {
     object-fit: contain;
     aspect-ratio: var(--cover-aspect, 16 / 11);
+  }
+
+  .project-cover--frame-contain .project-cover__img {
+    object-fit: contain;
+    aspect-ratio: unset;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    background: transparent;
   }
 
   .project-cover--large .project-cover__img {

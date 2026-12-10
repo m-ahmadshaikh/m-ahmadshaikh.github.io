@@ -3,10 +3,7 @@ export const resume = {
   title: 'Muhammad Ahmad Bilal — Shopify developer',
   highlight: 'Studio Almond · Shopify theme development',
   text: 'Shopify developer at Studio Almond since 2023, with focus on storefront builds (Abel, Flooring Xtra) and product-experience work across selected Almond client themes.',
-  snapshot: [
-    { label: 'Employment', value: 'Studio Almond — Shopify theme developer (2023–present)' },
-    { label: 'Contact', value: 'ahmedbilal575@gmail.com' },
-  ],
+  snapshot: [{ label: 'Contact', value: 'ahmedbilal575@gmail.com' }],
   experience: [
     {
       role: 'Shopify Theme Developer',
