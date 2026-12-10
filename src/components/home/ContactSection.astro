@@ -4,7 +4,7 @@ import { siteConfig } from '@/config/site';
 ---
 
 <section id={contact.id} class="shell contact border-t border-line py-12 sm:py-14" aria-labelledby="contact-title">
-  <h2 id="contact-title" class="section-label">{contact.title}</h2>
+  <h2 id="contact-title" class="contact__title">{contact.title}</h2>
   <p class="mt-4 max-w-xl text-body">{contact.text}</p>
   <p class="mt-2 text-sm text-muted">{siteConfig.author.role} · {siteConfig.author.location}</p>
   <div class="mt-6 flex flex-wrap gap-3">
@@ -16,11 +16,10 @@ import { siteConfig } from '@/config/site';
 </section>
 
 <style>
-  .section-label {
-    font-size: 0.8rem;
+  .contact__title {
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
     font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
+    letter-spacing: -0.03em;
+    color: var(--ink);
   }
 </style>

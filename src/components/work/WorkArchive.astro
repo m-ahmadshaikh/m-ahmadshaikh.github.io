@@ -14,6 +14,15 @@ const primary = homeVisuals.find((v) => v.slug === 'abel-fragrance')!;
 const secondary = homeVisuals.find((v) => v.slug === 'flooring-xtra')!;
 const rest = ordered.filter((p) => p.id !== 'abel-fragrance' && p.id !== 'flooring-xtra');
 
+const withImage = rest.filter((p) => {
+  const visual = visualFor(p);
+  return visual && visualHasImage(visual);
+});
+const textOnly = rest.filter((p) => {
+  const visual = visualFor(p);
+  return !visual || !visualHasImage(visual);
+});
+
 function visualFor(project: Project): ApprovedVisual | undefined {
   return visualForProjectId(project.id);
 }
@@ -53,20 +62,9 @@ function visualFor(project: Project): ApprovedVisual | undefined {
 
   <ul class="work-archive__grid mt-12">
     {
-      rest.map((project) => {
-        const visual = visualFor(project);
+      withImage.map((project) => {
+        const visual = visualFor(project)!;
         const meta = involvementTypeLabel[project.data.involvementType];
-        if (!visual || !visualHasImage(visual)) {
-          return (
-            <li class="archive-card">
-              <a class="archive-card__text" href={projectHref(project)}>
-                <span class="font-semibold">{project.data.title}</span>
-                <span class="archive-card__meta">{meta}</span>
-                <span class="text-sm text-body mt-2 block">{project.data.cardLine}</span>
-              </a>
-            </li>
-          );
-        }
         return (
           <li class="archive-card">
             <EditorialImage
@@ -79,6 +77,25 @@ function visualFor(project: Project): ApprovedVisual | undefined {
       })
     }
   </ul>
+
+  {
+    textOnly.length > 0 && (
+      <ul class="work-archive__compact mt-10">
+        {textOnly.map((project) => {
+          const meta = involvementTypeLabel[project.data.involvementType];
+          return (
+            <li>
+              <a class="archive-card__text" href={projectHref(project)}>
+                <span class="font-semibold">{project.data.title}</span>
+                <span class="archive-card__meta">{meta}</span>
+                <span class="text-sm text-body mt-2 block">{project.data.cardLine}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
 </section>
 
 <style>
@@ -128,11 +145,22 @@ function visualFor(project: Project): ApprovedVisual | undefined {
     }
   }
 
-  /* Stay 2-up through laptop widths so image cards line up under the flagship columns (avoids a “scrap” in the gutter). */
   @media (min-width: 1500px) {
     .work-archive__grid {
       grid-template-columns: repeat(3, 1fr);
     }
+  }
+
+  .work-archive__compact {
+    list-style: none;
+    margin: 0;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid var(--line);
+    max-width: 40rem;
+  }
+
+  .work-archive__compact li + li {
+    border-top: 1px solid var(--line);
   }
 
   .archive-card__meta {

@@ -1,0 +1,31 @@
+---
+import TextOnlyWorkCard from '@/components/work/TextOnlyWorkCard.astro';
+import type { ApprovedVisual } from '@/config/approvedAssets';
+
+interface Props {
+  visuals: ApprovedVisual[];
+  class?: string;
+}
+
+const { visuals, class: className } = Astro.props;
+if (!visuals.length) return null;
+---
+
+<div class:list={['compact-text-work', className]} role="list">
+  {visuals.map((visual) => (
+    <div role="listitem">
+      <TextOnlyWorkCard visual={visual} />
+    </div>
+  ))}
+</div>
+
+<style>
+  .compact-text-work {
+    border-top: 1px solid var(--line);
+    max-width: 40rem;
+  }
+
+  .compact-text-work :global(.text-work-card:first-child) {
+    border-top: none;
+  }
+</style>

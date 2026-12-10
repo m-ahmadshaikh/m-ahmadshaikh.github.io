@@ -5,8 +5,7 @@ import { expertise } from '@/config/home';
 
 <section id={expertise.id} class="shell expertise border-t border-line py-12 sm:py-14" aria-labelledby="expertise-title">
   <h2 id="expertise-title" class="expertise__title">{expertise.title}</h2>
-  <p class="mt-4 max-w-2xl text-body">{capabilitiesSection.intro}</p>
-  <ul class="expertise__list mt-8 grid gap-x-10 gap-y-4 sm:grid-cols-2">
+  <ul class="expertise__list mt-6 grid gap-x-10 gap-y-4 sm:grid-cols-2">
     {
       capabilitiesSection.items.map((item) => (
         <li>

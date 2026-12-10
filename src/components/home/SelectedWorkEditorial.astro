@@ -1,6 +1,6 @@
 ---
+import CompactTextWorkList from '@/components/work/CompactTextWorkList.astro';
 import EditorialImage from '@/components/work/EditorialImage.astro';
-import TextOnlyWorkCard from '@/components/work/TextOnlyWorkCard.astro';
 import { homeVisuals, visualHasImage } from '@/config/approvedAssets';
 import { selectedWork } from '@/config/home';
 
@@ -8,6 +8,13 @@ const primary = homeVisuals.find((v) => v.tier === 'primary')!;
 const secondary = homeVisuals.find((v) => v.tier === 'secondary')!;
 const featured = homeVisuals.filter((v) => v.tier === 'featured');
 const selected = homeVisuals.filter((v) => v.tier === 'selected');
+
+const featuredImages = featured.filter((v) => visualHasImage(v));
+const compactText = [
+  ...featured.filter((v) => !visualHasImage(v)),
+  ...selected.filter((v) => !visualHasImage(v)),
+];
+const selectedImages = selected.filter((v) => visualHasImage(v));
 ---
 
 <section id={selectedWork.id} class="shell selected-work pb-12 sm:pb-16" aria-labelledby="selected-work-title">
@@ -22,29 +29,27 @@ const selected = homeVisuals.filter((v) => v.tier === 'selected');
     </div>
   </div>
 
-  <div class="featured-pair mt-10 sm:mt-12">
-    {
-      featured.map((visual) =>
-        visualHasImage(visual) ? (
+  {
+    featuredImages.length > 0 && (
+      <div class="featured-images mt-10 sm:mt-12">
+        {featuredImages.map((visual) => (
           <EditorialImage visual={visual} eager sizes="(min-width: 768px) 48vw, 100vw" />
-        ) : (
-          <TextOnlyWorkCard visual={visual} />
-        ),
-      )
-    }
-  </div>
+        ))}
+      </div>
+    )
+  }
 
-  <div class="selected-grid mt-10 sm:mt-12">
-    {
-      selected.map((visual) =>
-        visualHasImage(visual) ? (
+  <CompactTextWorkList visuals={compactText} class="mt-10 sm:mt-12" />
+
+  {
+    selectedImages.length > 0 && (
+      <div class="selected-grid mt-10 sm:mt-12">
+        {selectedImages.map((visual) => (
           <EditorialImage visual={visual} eager sizes="(min-width: 1024px) 25vw, 100vw" />
-        ) : (
-          <TextOnlyWorkCard visual={visual} />
-        ),
-      )
-    }
-  </div>
+        ))}
+      </div>
+    )
+  }
 </section>
 
 <style>
@@ -82,15 +87,15 @@ const selected = homeVisuals.filter((v) => v.tier === 'selected');
     }
   }
 
-  .featured-pair {
+  .featured-images {
     display: grid;
     gap: 2rem;
   }
 
   @media (min-width: 768px) {
-    .featured-pair {
-      grid-template-columns: 1fr 1fr;
-      gap: 1.75rem;
+    .featured-images {
+      grid-template-columns: 1fr;
+      max-width: min(48rem, 100%);
     }
   }
 
@@ -107,7 +112,7 @@ const selected = homeVisuals.filter((v) => v.tier === 'selected');
 
   @media (min-width: 1024px) {
     .selected-grid {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 1.25rem;
     }
 

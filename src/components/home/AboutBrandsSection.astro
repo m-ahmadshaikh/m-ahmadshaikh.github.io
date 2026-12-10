@@ -4,7 +4,7 @@ import { about } from '@/config/home';
 ---
 
 <section id={about.id} class="shell about border-t border-line py-12 sm:py-14" aria-labelledby="about-title">
-  <h2 id="about-title" class="section-label">{about.title}</h2>
+  <h2 id="about-title" class="about__title">{about.title}</h2>
   <p class="mt-4 max-w-2xl text-body">{about.text}</p>
   <p class="mt-4">
     <a class="text-sm font-medium underline underline-offset-4" href="/resume/">Résumé</a>
@@ -16,11 +16,10 @@ import { about } from '@/config/home';
 <BrandsSection />
 
 <style>
-  .section-label {
-    font-size: 0.8rem;
+  .about__title {
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
     font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
+    letter-spacing: -0.03em;
+    color: var(--ink);
   }
 </style>

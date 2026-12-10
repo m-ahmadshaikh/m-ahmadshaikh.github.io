@@ -1,6 +1,6 @@
 {
   "previewUrl": "http://127.0.0.1:4330",
-  "at": "2026-12-10T15:50:00.436Z",
+  "at": "2026-12-10T16:42:39.381Z",
   "horizontalOverflow": [],
   "consoleErrors": [],
   "failedRequests": [
@@ -55,10 +55,10 @@
     },
     {
       "route": "/work/woodwrights/",
-      "title": "Woodwrights — RRP admin app | Muhammad Ahmad Bilal",
+      "title": "Woodwrights — recommended retail pricing | Muhammad Ahmad Bilal",
       "description": "Custom Shopify admin tooling for recommended retail prices on Woodwrights with Studio Almond.",
       "canonical": "https://m-ahmadshaikh.github.io/work/woodwrights/",
-      "ogTitle": "Woodwrights — RRP admin app | Muhammad Ahmad Bilal"
+      "ogTitle": "Woodwrights — recommended retail pricing | Muhammad Ahmad Bilal"
     },
     {
       "route": "/work/windsor-hardware/",
@@ -70,7 +70,7 @@
     {
       "route": "/work/halcyon/",
       "title": "Halcyon — storefront & accounts | Muhammad Ahmad Bilal",
-      "description": "Finish selection on product templates and customer-account migration testing with Studio Almond.",
+      "description": "Finish selection on product templates and customer-account migration work with Studio Almond.",
       "canonical": "https://m-ahmadshaikh.github.io/work/halcyon/",
       "ogTitle": "Halcyon — storefront & accounts | Muhammad Ahmad Bilal"
     },
