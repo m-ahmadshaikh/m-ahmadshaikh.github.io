@@ -10,18 +10,20 @@ const work = defineCollection({
       summary: z.string(),
       cardLine: z.string(),
       verifiedStaging: z.boolean().default(false),
+      deploymentStatus: z.enum(['deployed', 'staging', 'investigation']).default('staging'),
       role: z.string(),
       context: z.string(),
-      coverId: z.enum(['b2b-pricing', 'product-nav', 'fragrance-shipping']),
       coverPhoto: z.string().optional(),
       coverCaption: z.string().optional(),
-      coverAlt: z.string(),
+      coverAlt: z.string().optional(),
       tint: z
         .string()
         .regex(/^#[0-9a-fA-F]{6}$/)
         .default('#e8e4dc'),
       order: z.number().default(100),
       featured: z.boolean().default(false),
+      homepageFeatured: z.boolean().default(false),
+      flagship: z.boolean().default(false),
       draft: z.boolean().default(false),
       walkthroughUrl: z.string().url().optional(),
       codeUrl: z.string().url().optional(),
