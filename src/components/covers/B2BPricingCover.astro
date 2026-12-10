@@ -1,12 +1,18 @@
 ---
-/** Illustrative recreation — same SKU, retail vs trade, both incl. GST. */
+/** Illustrative pricing mechanics — no fictional product or client SKU. */
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
 ---
 
-<div class="b2b-cover" role="img" aria-label="Illustrative comparison of retail and trade prices for the same product including cart line">
-  <div class="b2b-cover__product">
-    <p class="b2b-cover__name">Haven Linen Throw</p>
-    <p class="b2b-cover__meta">Natural · Queen · AUD · both prices incl. GST</p>
-  </div>
+<div
+  class:list={['b2b-cover', compact && 'b2b-cover--compact']}
+  role="img"
+  aria-label="Illustrative comparison of retail and trade prices on the same cart line"
+>
+  <p class="b2b-cover__context">Same SKU · product card, PDP &amp; cart line</p>
   <div class="b2b-cover__grid">
     <div class="b2b-cover__col">
       <span class="b2b-cover__tag">Retail</span>
@@ -19,6 +25,7 @@
       <p class="b2b-cover__cart">Cart line <strong>$114.70</strong></p>
     </div>
   </div>
+  <p class="b2b-cover__note">Illustrative GST-inclusive amounts — not a live product listing.</p>
 </div>
 
 <style>
@@ -26,27 +33,29 @@
     border: 1px solid var(--line);
     border-radius: 12px;
     background: var(--surface);
-    padding: 1rem 1.1rem 1.15rem;
+    padding: 1rem 1.1rem 1rem;
     color: var(--ink);
     font-size: 0.875rem;
   }
 
-  .b2b-cover__name {
-    margin: 0;
-    font-weight: 600;
-    font-size: 1.05rem;
+  .b2b-cover--compact {
+    padding: 0.85rem 1rem;
+    font-size: 0.8rem;
   }
 
-  .b2b-cover__meta {
-    margin: 0.25rem 0 0.85rem;
-    color: var(--muted);
+  .b2b-cover__context {
+    margin: 0 0 0.75rem;
     font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--muted);
   }
 
   .b2b-cover__grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.65rem;
+    margin: 0;
   }
 
   .b2b-cover__col {
@@ -74,16 +83,20 @@
 
   .b2b-cover__price {
     margin: 0;
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     font-weight: 700;
     line-height: 1.2;
+  }
+
+  .b2b-cover--compact .b2b-cover__price {
+    font-size: 1rem;
   }
 
   .b2b-cover__cart {
     margin: 0.55rem 0 0;
     padding-top: 0.55rem;
     border-top: 1px dashed var(--line);
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     color: var(--muted);
     display: flex;
     justify-content: space-between;
@@ -95,9 +108,16 @@
     font-weight: 600;
   }
 
+  .b2b-cover__note {
+    margin: 0.75rem 0 0;
+    font-size: 0.68rem;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
   @media (min-width: 720px) {
     .b2b-cover__grid {
-      max-width: 28rem;
+      max-width: 26rem;
     }
   }
 </style>

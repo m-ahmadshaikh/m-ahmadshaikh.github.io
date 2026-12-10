@@ -1,48 +1,37 @@
 ---
 import ContactSection from '@/components/home/ContactSection.astro';
 import Hero from '@/components/home/Hero.astro';
+import HomeExperienceBands from '@/components/home/HomeExperienceBands.astro';
 import SectionHead from '@/components/ui/SectionHead.astro';
-import FeaturedB2B from '@/components/work/FeaturedB2B.astro';
 import ProjectCard from '@/components/work/ProjectCard.astro';
-import StudioAlmondTeamNote from '@/components/work/StudioAlmondTeamNote.astro';
 import { work } from '@/config/home';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getProjects } from '@/lib/work';
 
 const projects = await getProjects();
 const sorted = projects.toSorted((a, b) => a.data.order - b.data.order);
-const featured = sorted.find((p) => p.data.featured) ?? sorted[0];
-const rest = sorted.filter((p) => p.id !== featured?.id);
+
+function showCoverOnHome(id: string) {
+  return id !== 'baya-furtex-b2b' && id !== 'abel-fragrance';
+}
 ---
 
 <BaseLayout closing={false}>
   <Hero />
 
-  <section id="work" class="shell pb-10 sm:pb-14" aria-labelledby="work-title">
-    <StudioAlmondTeamNote />
-    {featured && (
-      <span class="sr-only" id="work-title">Selected work</span>
-    )}
-    {featured && (
-      <div class="mb-10 mt-6 sm:mb-12">
-        <FeaturedB2B project={featured} />
-      </div>
-    )}
-
-    {rest.length > 0 && (
-      <>
-        <SectionHead id="more-work-title" eyebrow={work.eyebrow} title={work.title} />
-        <div class="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-2">
-          {rest.map((project) => (
-            <ProjectCard
-              project={project}
-              showCover={project.id !== 'abel-fragrance'}
-            />
-          ))}
-        </div>
-      </>
-    )}
+  <section id="case-studies" class="shell pb-6 sm:pb-8" aria-labelledby="case-studies-title">
+    <SectionHead id="case-studies-title" eyebrow={work.eyebrow} title={work.title} />
+    <p class="mt-4 max-w-2xl text-body">{work.intro}</p>
+    <div class="mt-10 grid gap-x-8 gap-y-12 lg:grid-cols-3">
+      {
+        sorted.map((project) => (
+          <ProjectCard project={project} headingLevel="h2" showCover={showCoverOnHome(project.id)} />
+        ))
+      }
+    </div>
   </section>
+
+  <HomeExperienceBands />
 
   <ContactSection />
 </BaseLayout>

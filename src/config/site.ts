@@ -5,9 +5,9 @@ export interface NavLink {
 
 export const siteConfig = {
   name: 'Muhammad Ahmad Bilal',
-  title: 'Muhammad Ahmad Bilal — Shopify development for agencies',
+  title: 'Muhammad Ahmad Bilal — Shopify frontend for agency storefronts',
   description:
-    'Muhammad Ahmad Bilal builds custom Liquid storefront features for agency teams — B2B pricing, product pages, and cart flows.',
+    'Muhammad Ahmad Bilal ships production Liquid for Studio Almond and partner agencies — B2B pricing, catalog flows, and product-page systems verified on staging.',
   siteUrl: 'https://m-ahmadshaikh.github.io',
   language: 'en',
   locale: 'en_US',
