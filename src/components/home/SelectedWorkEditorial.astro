@@ -14,22 +14,22 @@ const selected = homeVisuals.filter((v) => v.tier === 'selected');
 
   <div class="flagship-duo mt-6 sm:mt-8">
     <div class="flagship-duo__primary">
-      <EditorialImage visual={primary} priority sizes="(min-width: 1024px) 62vw, 100vw" />
+      <EditorialImage visual={primary} priority eager sizes="(min-width: 1024px) 62vw, 100vw" />
     </div>
     <div class="flagship-duo__secondary">
-      <EditorialImage visual={secondary} priority sizes="(min-width: 1024px) 38vw, 100vw" />
+      <EditorialImage visual={secondary} priority eager sizes="(min-width: 1024px) 38vw, 100vw" />
     </div>
   </div>
 
   <div class="featured-pair mt-10 sm:mt-12">
     {featured.map((visual) => (
-      <EditorialImage visual={visual} sizes="(min-width: 768px) 48vw, 100vw" />
+      <EditorialImage visual={visual} eager sizes="(min-width: 768px) 48vw, 100vw" />
     ))}
   </div>
 
   <div class="selected-grid mt-10 sm:mt-12">
     {selected.map((visual) => (
-      <EditorialImage visual={visual} sizes="(min-width: 1024px) 25vw, 100vw" />
+      <EditorialImage visual={visual} eager sizes="(min-width: 1024px) 25vw, 100vw" />
     ))}
   </div>
 </section>

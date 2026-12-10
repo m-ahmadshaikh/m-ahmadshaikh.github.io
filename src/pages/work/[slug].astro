@@ -2,22 +2,24 @@
 import { render } from 'astro:content';
 import { mdxComponents } from '@/components/mdx';
 import Icon from '@/components/ui/Icon.astro';
+import CaseStudyGallery from '@/components/work/CaseStudyGallery.astro';
 import NextProject from '@/components/work/NextProject.astro';
 import ProjectCover from '@/components/work/ProjectCover.astro';
+import { galleryForCase } from '@/config/caseGalleries';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { deploymentStatusLabel, getProjects, type Project } from '@/lib/work';
+import { deploymentStatusLabel, getProjects, nextCaseStudy, type Project } from '@/lib/work';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
-  return projects.map((project, index) => ({
+  return projects.map((project) => ({
     params: { slug: project.id },
-    props: { project, next: projects[(index + 1) % projects.length] },
+    props: { project, next: nextCaseStudy(projects, project) },
   }));
 }
 
 interface Props {
   project: Project;
-  next: Project;
+  next?: Project;
 }
 
 const { project, next } = Astro.props;
@@ -25,6 +27,8 @@ const { title, summary, role, context, deploymentStatus, involvementType, walkth
 const { Content } = await render(project);
 const statusLabel = deploymentStatusLabel[deploymentStatus];
 const socialImage = project.data.coverPhoto || undefined;
+const gallery = galleryForCase(project.id);
+const galleryLayout = project.data.flagship ? 'strip' : 'pair';
 ---
 
 <BaseLayout
@@ -53,11 +57,11 @@ const socialImage = project.data.coverPhoto || undefined;
 
       <dl class="mt-10 grid gap-6 border-t border-line pt-8 sm:grid-cols-2">
         <div>
-          <dt class="text-sm text-muted">Role</dt>
+          <dt class="text-sm text-muted">My role</dt>
           <dd class="mt-1 font-medium">{role}</dd>
         </div>
         <div>
-          <dt class="text-sm text-muted">Context</dt>
+          <dt class="text-sm text-muted">Client</dt>
           <dd class="mt-1 font-medium">{context}</dd>
         </div>
       </dl>
@@ -87,8 +91,16 @@ const socialImage = project.data.coverPhoto || undefined;
     </header>
 
     <div class="shell mt-10 sm:mt-12">
-      <ProjectCover project={project} large priority={Boolean(project.data.coverPhoto)} />
+      <ProjectCover project={project} large priority />
     </div>
+
+  {
+      gallery.length > 0 && (
+        <div class="shell mt-8">
+          <CaseStudyGallery images={gallery} layout={galleryLayout} />
+        </div>
+      )
+    }
 
     <div class="shell mt-14 sm:mt-20">
       <div class="prose case-prose">
@@ -97,7 +109,7 @@ const socialImage = project.data.coverPhoto || undefined;
     </div>
   </article>
 
-  {next.id !== project.id && <NextProject project={next} />}
+  {next && next.id !== project.id && <NextProject project={next} />}
 </BaseLayout>
 
 <style>

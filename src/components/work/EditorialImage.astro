@@ -4,11 +4,19 @@ import type { ApprovedVisual } from '@/config/approvedAssets';
 interface Props {
   visual: ApprovedVisual;
   priority?: boolean;
+  eager?: boolean;
   sizes?: string;
   showLabel?: boolean;
 }
 
-const { visual, priority = false, sizes = '(min-width: 1024px) 66vw, 100vw', showLabel = true } = Astro.props;
+const {
+  visual,
+  priority = false,
+  eager = false,
+  sizes = '(min-width: 1024px) 66vw, 100vw',
+  showLabel = true,
+} = Astro.props;
+const loading = priority || eager ? 'eager' : 'lazy';
 ---
 
 <a class="editorial-image" href={visual.href}>
@@ -17,10 +25,12 @@ const { visual, priority = false, sizes = '(min-width: 1024px) 66vw, 100vw', sho
     <img
       src={visual.imageWebp}
       alt={visual.alt}
-      loading={priority ? 'eager' : 'lazy'}
+      loading={loading}
       decoding="async"
-      fetchpriority={priority ? 'high' : 'auto'}
+      fetchpriority={priority ? 'high' : eager ? 'auto' : 'auto'}
       sizes={sizes}
+      width="1600"
+      height="1000"
       class="editorial-image__img"
     />
   </picture>

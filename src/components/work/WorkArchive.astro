@@ -1,0 +1,81 @@
+---
+import EditorialImage from '@/components/work/EditorialImage.astro';
+import { visualForProjectId } from '@/config/approvedAssets';
+import { groupProjectsByInvolvement, projectHref, type Project } from '@/lib/work';
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+const groups = groupProjectsByInvolvement(projects);
+---
+
+{
+  groups.map((group) => (
+    <section class="work-archive shell py-10 border-t border-line" aria-labelledby={`archive-${group.type}`}>
+      <h2 id={`archive-${group.type}`} class="work-archive__label">
+        {group.label}
+      </h2>
+      <ul class="work-archive__list mt-6">
+        {group.projects.map((project) => {
+          const visual = visualForProjectId(project.id);
+          return (
+            <li class="work-archive__item">
+              {visual ? (
+                <EditorialImage
+                  visual={{ ...visual, href: projectHref(project), label: project.data.cardLine }}
+                  eager
+                  sizes="(min-width: 768px) 48vw, 100vw"
+                  showLabel
+                />
+              ) : (
+                <a class="work-archive__text" href={projectHref(project)}>
+                  <span class="font-semibold">{project.data.title}</span>
+                  <span class="mt-1 block text-sm text-muted">{project.data.cardLine}</span>
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))
+}
+
+<style>
+  .work-archive__label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .work-archive__list {
+    display: grid;
+    gap: 2.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  @media (min-width: 768px) {
+    .work-archive__list {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  .work-archive__text {
+    display: block;
+    padding: 0.5rem 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .work-archive__text:hover span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

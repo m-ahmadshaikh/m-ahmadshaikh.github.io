@@ -1,4 +1,5 @@
 ---
+import Icon from '@/components/ui/Icon.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { resume } from '@/config/resume';
 import { siteConfig } from '@/config/site';
@@ -6,7 +7,18 @@ import { siteConfig } from '@/config/site';
 
 <BaseLayout title="Résumé" description={resume.text} type="profile" closing={false}>
   <article class="resume shell py-12 sm:py-16">
-    <p class="resume__label">Résumé</p>
+    <div class="resume__actions print:hidden">
+      {
+        siteConfig.resumePdf && (
+          <a class="btn btn-primary" href={siteConfig.resumePdf} download>
+            Download PDF résumé
+            <Icon name="download" class="size-4" />
+          </a>
+        )
+      }
+    </div>
+
+    <p class="resume__label mt-8 sm:mt-0">Résumé</p>
     <h1 class="resume__title text-headline">{resume.title}</h1>
     <p class="resume__highlight">{resume.highlight}</p>
     <p class="resume__lead">{resume.text}</p>
@@ -23,7 +35,7 @@ import { siteConfig } from '@/config/site';
     </dl>
 
     <section class="mt-12" aria-labelledby="resume-experience">
-      <h2 id="resume-experience" class="resume__section">Experience</h2>
+      <h2 id="resume-experience" class="resume__section">Employment</h2>
       <ul class="mt-5 space-y-6">
         {
           resume.experience.map((job) => (
@@ -33,6 +45,23 @@ import { siteConfig } from '@/config/site';
                 {job.company} · {job.period}
               </p>
               <p class="mt-2 text-sm text-body leading-relaxed">{job.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mt-12" aria-labelledby="resume-education">
+      <h2 id="resume-education" class="resume__section">Education</h2>
+      <ul class="mt-5 space-y-4">
+        {
+          resume.education.map((edu) => (
+            <li>
+              <p class="font-semibold text-ink">{edu.program}</p>
+              <p class="text-sm text-muted">
+                {edu.institution} · {edu.period}
+              </p>
+              <p class="mt-2 text-sm text-body">{edu.text}</p>
             </li>
           ))
         }
@@ -55,12 +84,17 @@ import { siteConfig } from '@/config/site';
 
     <p class="resume__contact mt-10 text-sm print:hidden">
       <a href={`mailto:${siteConfig.author.email}`}>{siteConfig.author.email}</a>
-      · PDF synced from this page
     </p>
   </article>
 </BaseLayout>
 
 <style>
+  .resume__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
   .resume__label {
     font-size: 0.8rem;
     font-weight: 600;

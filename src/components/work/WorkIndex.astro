@@ -1,13 +1,16 @@
 ---
-import SelectedWorkEditorial from '@/components/home/SelectedWorkEditorial.astro';
+import WorkArchive from '@/components/work/WorkArchive.astro';
 import BrandsSection from '@/components/home/BrandsSection.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getProjects } from '@/lib/work';
 import { breadcrumbs } from '@/lib/schema';
+
+const projects = await getProjects();
 ---
 
 <BaseLayout
   title="Work"
-  description="Selected Shopify case studies and Studio Almond brand deliveries."
+  description="Shopify case studies grouped by contribution type — storefront development, catalog architecture, and product experience."
   closing={false}
   structuredData={{
     '@context': 'https://schema.org',
@@ -17,47 +20,15 @@ import { breadcrumbs } from '@/lib/schema';
     ]),
   }}
 >
-  <section class="shell pt-12 sm:pt-14">
+  <section class="shell pt-12 sm:pt-14 pb-6">
     <h1 class="text-headline max-w-[16ch]">Selected work</h1>
     <p class="mt-4 max-w-2xl text-body">
-      Abel and Flooring Xtra lead as storefront and catalog contributions; Baya and Furtex share one technical write-up. Status appears inside each case study.
+      Case studies organised by the type of Shopify contribution — from storefront PDP systems through catalog
+      architecture and product experience. Deployment status is noted inside each story.
     </p>
   </section>
 
-  <SelectedWorkEditorial />
-
-  <section class="shell border-t border-line py-12" aria-labelledby="case-list">
-    <h2 id="case-list" class="section-label">All case studies</h2>
-    <ul class="case-links mt-6 grid gap-2 sm:grid-cols-2">
-      <li><a href="/work/baya-furtex-b2b/">Baya &amp; Furtex — B2B pricing</a></li>
-      <li><a href="/work/pointer-hound/">Pointer &amp; Hound</a></li>
-      <li><a href="/work/abel-fragrance/">Abel Fragrance</a></li>
-      <li><a href="/work/flooring-xtra/">Flooring Xtra</a></li>
-      <li><a href="/work/woodwrights/">Woodwrights</a></li>
-      <li><a href="/work/windsor-hardware/">Windsor Architectural Hardware</a></li>
-      <li><a href="/work/halcyon/">Halcyon</a></li>
-      <li><a href="/work/blunt-umbrellas/">BLUNT Umbrellas</a></li>
-    </ul>
-  </section>
+  <WorkArchive projects={projects} />
 
   <BrandsSection />
 </BaseLayout>
-
-<style>
-  .section-label {
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .case-links a {
-    font-size: 0.95rem;
-    text-underline-offset: 3px;
-  }
-
-  .case-links a:hover {
-    text-decoration: underline;
-  }
-</style>

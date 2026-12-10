@@ -1,0 +1,68 @@
+---
+import type { CaseImage } from '@/config/caseGalleries';
+
+interface Props {
+  images: CaseImage[];
+  /** Render every image (flagship) or skip missing files at build — always render src; capture script fills files. */
+  layout?: 'strip' | 'pair';
+}
+
+const { images, layout = 'strip' } = Astro.props;
+if (!images.length) return null;
+---
+
+<div class:list={['case-gallery', layout === 'pair' && 'case-gallery--pair']}>
+  {
+    images.map((image) => (
+      <figure class="case-gallery__item">
+        <picture>
+          {image.avif && <source srcset={image.avif} type="image/avif" />}
+          <img
+            src={image.webp}
+            alt={image.alt}
+            loading="eager"
+            decoding="async"
+            class="case-gallery__img"
+            width="1600"
+            height="1000"
+          />
+        </picture>
+        {image.caption && <figcaption class="case-gallery__caption">{image.caption}</figcaption>}
+      </figure>
+    ))
+  }
+</div>
+
+<style>
+  .case-gallery {
+    display: grid;
+    gap: 1.5rem;
+    margin-block: 2rem;
+  }
+
+  .case-gallery--pair {
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 768px) {
+    .case-gallery--pair {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .case-gallery__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+    object-fit: cover;
+    aspect-ratio: 16 / 10;
+  }
+
+  .case-gallery__caption {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+</style>

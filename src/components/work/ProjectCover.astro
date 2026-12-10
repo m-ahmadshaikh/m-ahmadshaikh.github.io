@@ -1,35 +1,50 @@
 ---
-import { visualForProjectId, type ApprovedVisual } from '@/config/approvedAssets';
+import { visualForProjectId } from '@/config/approvedAssets';
 import type { Project } from '@/lib/work';
 
 interface Props {
   project: Project;
   large?: boolean;
   priority?: boolean;
+  showCaption?: boolean;
 }
 
-const { project, large = false, priority = false } = Astro.props;
+const { project, large = false, priority = false, showCaption = true } = Astro.props;
 const visual = visualForProjectId(project.id);
+const webp = visual?.imageWebp ?? project.data.coverPhoto;
+const avif = visual?.imageAvif;
+const alt = visual?.alt ?? project.data.coverAlt ?? project.data.title;
+
+if (!webp) {
+  // Text-only fallback — no empty image frame
+}
 ---
 
 {
-  visual ? (
+  webp ? (
     <figure class:list={['project-cover', large && 'project-cover--large']}>
       <picture>
-        {visual.imageAvif && <source srcset={visual.imageAvif} type="image/avif" />}
+        {avif && <source srcset={avif} type="image/avif" />}
         <img
-          src={visual.imageWebp}
-          alt={visual.alt}
+          src={webp}
+          alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
           fetchpriority={priority ? 'high' : 'auto'}
           class="project-cover__img"
+          width="1600"
+          height="1000"
         />
       </picture>
-      {project.data.coverCaption && <figcaption class="project-cover__caption">{project.data.coverCaption}</figcaption>}
+      {showCaption && project.data.coverCaption && (
+        <figcaption class="project-cover__caption">{project.data.coverCaption}</figcaption>
+      )}
     </figure>
   ) : (
-    <p class="project-cover__missing">Image pending asset approval — see ASSET-APPROVAL-MANIFEST.</p>
+    <div class="project-cover__text">
+      <p class="font-semibold text-ink">{project.data.title}</p>
+      <p class="mt-2 text-sm text-body">{project.data.cardLine}</p>
+    </div>
   )
 }
 
@@ -45,6 +60,7 @@ const visual = visualForProjectId(project.id);
     border-radius: 2px;
     object-fit: cover;
     aspect-ratio: 16 / 10;
+    background: var(--sunken);
   }
 
   .project-cover--large .project-cover__img {
@@ -56,11 +72,10 @@ const visual = visualForProjectId(project.id);
     margin-top: 0.6rem;
     font-size: 0.75rem;
     line-height: 1.45;
-    color: var(--muted);
+    color: var(--body);
   }
 
-  .project-cover__missing {
-    font-size: 0.85rem;
-    color: var(--muted);
+  .project-cover__text {
+    padding: 1rem 0;
   }
 </style>

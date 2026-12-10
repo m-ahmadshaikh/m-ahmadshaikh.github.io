@@ -10,9 +10,9 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
 
 <header class="site-header sticky top-0 z-40 h-(--header-h) border-b border-transparent bg-canvas">
   <div class="shell flex h-full items-center gap-4">
-    <a href="/" class="flex items-center gap-2.5 rounded-lg text-[1.15rem] font-semibold tracking-[-0.03em]">
+    <a href="/" class="site-brand flex items-center gap-2.5 rounded-lg text-[1.15rem] font-semibold tracking-[-0.03em]">
       <Logomark />
-      <span>{siteConfig.name}</span>
+      <span class="site-brand__name">{siteConfig.name}</span>
       <span class="sr-only">, home</span>
     </a>
 
@@ -48,9 +48,9 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
 
   <dialog id="mobile-nav" aria-label="Menu" class="mobile-nav md:hidden">
     <div class="shell flex h-(--header-h) items-center justify-between">
-      <a href="/" class="flex items-center gap-2.5 text-[1.15rem] font-semibold tracking-[-0.03em]">
+      <a href="/" class="site-brand flex items-center gap-2.5 text-[1.15rem] font-semibold tracking-[-0.03em]">
         <Logomark />
-        <span>{siteConfig.name}</span>
+        <span class="site-brand__name">{siteConfig.name}</span>
         <span class="sr-only">, home</span>
       </a>
       <button
@@ -168,6 +168,12 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
     text-decoration-color: var(--accent);
     text-decoration-thickness: 3px;
     text-underline-offset: 0.25em;
+  }
+
+  @media (max-width: 359px) {
+    .site-brand__name {
+      display: none;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
