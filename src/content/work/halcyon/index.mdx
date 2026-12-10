@@ -1,7 +1,7 @@
 ---
 title: Halcyon — Custom wishlist, project quotation and Shopify storefront functionality
-summary: Gadget-powered wishlist application (storefront extensions and membership events), plus finish selection and quotation-oriented storefront templates — separate from later customer-account migration work.
-cardLine: Gadget wishlist app, storefront extensions, finish selection, and project quotation flows.
+summary: Custom lighting product configuration beyond Shopify’s three native options — linked products and PDP section prerendering — plus a Gadget wishlist app and quotation-oriented storefront templates. Developed with Studio Almond.
+cardLine: PDP prerendering, linked-product configuration, Gadget wishlist, finish and project flows.
 involvementType: custom-app
 homeTier: featured
 verifiedStaging: true
@@ -18,7 +18,27 @@ homepageFeatured: true
 
 ## Context
 
-Halcyon’s linen catalog mixes finish-driven product templates with membership and wishlist behaviour that does not ship in stock Shopify alone. Ahmad built a Gadget application and theme integration in collaboration with Studio Almond — distinct from follow-on customer-account migration work handled elsewhere on the program.
+Halcyon’s lighting catalogue needs buyers to configure finishes, modules, drivers, and install choices that do not fit Shopify’s three native product options. Ahmad contributed custom configuration and PDP prerendering on the storefront theme in collaboration with Studio Almond — alongside a Gadget wishlist app and finish-driven templates. This work is separate from later customer-account migration handled elsewhere on the program.
+
+## Custom configuration (linked products, not “more variants”)
+
+Shoppers choose independent configuration axes that map to **linked products** and alternate PDP sections, not a single exploded variant matrix:
+
+- Finish, colour temperature, beam, dimming, install type, module, frame, and driver selections (among others on the catalog).
+- Each axis updates product context through linked SKUs and merchandising metadata rather than stacking every combination into native variant rows.
+
+## PDP prerendering architecture
+
+Ahmad-confirmed patterns on the Halcyon theme (architecture described here; proprietary theme source is not in this public repo):
+
+- **`ProductSectionManager.replaceSections`** — fetches and swaps PDP sections when a configuration control changes.
+- **`ComponentSelectionWidget`** — UI for a single configuration axis, wired to prerender targets.
+- **`data-prerender-url`** on section roots — points async fetches at alternate PDP views.
+- **`productSectionsReplaced`** — storefront event after section HTML is applied so dependent widgets resync.
+- Alternate Liquid views at **`/products/{handle}?view=component-{type}`** — component-specific PDP fragments returned for section rendering.
+- **Session storage** — persists in-progress selections across navigations within the configure flow.
+
+Section Rendering API calls and client-side caching keep the page responsive while configuration changes; this portfolio does not claim measured latency or “instant” loads.
 
 ## Gadget wishlist application
 
@@ -26,15 +46,9 @@ Halcyon’s linen catalog mixes finish-driven product templates with membership 
 - **Storefront extensions** under `extensions/wishlists-storefront` for add/remove/list flows on the live theme.
 - **Membership events** and quotation-oriented hooks so wishlist state can feed project follow-up without exposing private customer records on the portfolio site.
 
-## Storefront integration & finish selection
-
-- Finish picker on product templates tied to merchandising settings.
-- Theme sections that surface wishlist UI from the app proxy / extension layer.
-- Regression passes on finish and wishlist flows before releases — not a homepage-only refresh.
-
 ## My role
 
 Developed in collaboration with Studio Almond.
 
 - Built and maintained the Gadget app and extension bundle on Studio Almond repos (`apps/halcyon-wishlist`).
-- Integrated finish selection templates with wishlist surfaces on the Halcyon storefront theme.
+- Implemented and extended linked-product PDP prerendering, configuration widgets, and finish-driven templates on the Halcyon storefront theme.

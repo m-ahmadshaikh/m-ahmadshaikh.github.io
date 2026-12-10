@@ -30,7 +30,7 @@ export const resume = {
   linkedIn: 'https://www.linkedin.com/in/ahmadshaikhk',
   portfolio: siteConfig.siteUrl,
   summary:
-    'Shopify developer at Studio Almond since 2023 — complete storefronts (Abel, Flooring Xtra, Acorn), bespoke PDPs and a flooring calculator, scoped B2B commerce, and custom Gadget/admin apps (wishlist, provenance, RRP tooling).',
+    'Shopify developer at Studio Almond since 2023 — complete storefronts, bespoke PDPs, linked-product configuration with PDP section prerendering, scoped B2B commerce, and Gadget/admin apps.',
   experience: [
     {
       role: 'Shopify Developer',
@@ -38,24 +38,24 @@ export const resume = {
       period: '2023 – Present',
       bullets: [
         {
-          text: 'Complete storefronts: Abel Fragrance (Plus), Flooring Xtra (custom flooring calculator), and Acorn Furniture — templates, collections, and merchandising settings with Studio Almond.',
+          text: 'Complete storefronts: Abel (Plus), Flooring Xtra (flooring calculator), Acorn — collections, templates, and merchandising settings with Studio Almond.',
           href: '/work/abel-fragrance/',
         },
         {
-          text: 'BLUNT Umbrellas: Neo PDP and other bespoke product-page templates; regional theme updates on shared branches.',
+          text: 'BLUNT Neo/bespoke PDPs; Woodwrights bespoke PDPs, Materials metaobjects, RRP admin; Baya & Furtex scoped B2B pricing — not full storefront builds.',
           href: '/work/blunt-umbrellas/',
         },
         {
-          text: 'Woodwrights: bespoke PDPs, Materials page (metaobjects/material picker), and RRP admin app; Baya & Furtex: scoped B2B/trade pricing and search migration — not full storefront builds.',
-          href: '/work/woodwrights/',
-        },
-        {
-          text: 'Halcyon: Gadget wishlist app (storefront extensions, membership events) plus finish selection and quotation flows on the storefront theme.',
+          text: 'Halcyon & HEIREST: custom configuration past Shopify’s three native options — linked products, async PDP section prerendering (alternate component views, section replacement, session state).',
           href: '/work/halcyon/',
         },
         {
-          text: 'HEIREST: Gadget jewellery provenance app — Admin GraphQL, Airtable-backed sync, customer account UI extensions, ownership transfer (staging; some surfaces not production-deployed).',
+          text: 'HEIREST Toi et Moi: gemstone line-item properties, Product Group metaobjects, iJewel; Gadget provenance app (Admin GraphQL, Airtable, customer account extensions, staging).',
           href: '/work/heirest/',
+        },
+        {
+          text: 'Halcyon Gadget wishlist — storefront extensions, membership events, and quotation flows on the live theme.',
+          href: '/work/halcyon/',
         },
       ],
     },
@@ -76,15 +76,15 @@ export const resume = {
   skills: [
     {
       label: 'Shopify',
-      items: 'Liquid, Shopify Plus, bespoke PDPs, Gadget apps, admin extensions, customer account UI extensions',
+      items: 'Liquid, Shopify Plus, Section Rendering API, linked-product PDPs, Gadget apps, customer account extensions',
     },
     {
       label: 'Integrations',
-      items: 'Admin GraphQL, app proxy / storefront extensions, Airtable sync patterns, metaobjects',
+      items: 'Admin GraphQL, metaobjects/metafields, async storefront sections, session-backed selection state, Airtable sync',
     },
     {
       label: 'Engineering',
-      items: 'Theme calculators, B2B pricing surfaces, catalog QA, async commerce workflows',
+      items: 'PDP prerendering, theme calculators, B2B pricing surfaces, custom apps',
     },
   ] satisfies ResumeSkillGroup[],
 };

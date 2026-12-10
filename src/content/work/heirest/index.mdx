@@ -1,7 +1,7 @@
 ---
 title: HEIREST — Jewellery provenance and ownership-transfer application
-summary: Gadget application for jewellery provenance — Admin GraphQL, Airtable-backed records, customer account UI extensions, and ownership-transfer workflows. Public portfolio describes architecture only; no customer names or private integration data.
-cardLine: Gadget provenance app — Admin GraphQL, Airtable sync, customer account extensions.
+summary: Three parallel tracks with Studio Almond — linked-product PDP prerendering, Toi et Moi gemstone configuration (line-item properties, Product Group metaobjects, iJewel), and a Gadget provenance app with customer account extensions.
+cardLine: PDP prerendering · Toi et Moi configuration · provenance app.
 involvementType: custom-app
 homeTier: featured
 verifiedStaging: false
@@ -16,23 +16,42 @@ homepageFeatured: false
 
 ## Context
 
-HEIREST needed a provenance and ownership-transfer experience beyond stock Shopify admin — linking catalogue items to lineage data and buyer-facing account UI without publishing proprietary Airtable bases or customer identities in this portfolio.
+HEIREST jewellery spans configurable PDPs, bespoke gemstone pairing, and post-purchase provenance. Ahmad’s contributions fall into **three separate areas** below — they are not one interchangeable “custom product” story. No customer names, Airtable row data, or proprietary app source appear in this public repository.
 
-## Application architecture
+## 1 — Linked-product PDP prerendering
+
+The original HEIREST configure flow uses the same architectural family as other Studio Almond linked-product PDPs (including Halcyon):
+
+- Configuration beyond Shopify’s three native options via **linked products** and alternate PDP sections.
+- Async **section replacement** driven by selection widgets, prerender URLs, and component-specific product views — without describing the work as “extra variants.”
+- Client state sync (including session-scoped storage) so selections stay coherent while sections reload.
+
+Exact theme identifiers live in private merchant repos; this case names behaviour only.
+
+## 2 — Toi et Moi gemstone configuration
+
+A separate **Toi et Moi** experience on the HEIREST storefront:
+
+- **Line-item properties** capture paired gemstone choices through checkout-ready cart lines.
+- **Product Group metaobjects** group related catalogue entries for the pairing UI and merchandising.
+- **iJewel** integration for gemstone presentation and selection flows (integration details remain in merchant systems, not copied here).
+
+This track is distinct from the provenance Gadget app and from the generic linked-product prerender layer above.
+
+## 3 — Provenance and ownership-transfer application
 
 - **Gadget app** for provenance records, ownership history, and transfer requests.
-- **Admin GraphQL** mutations and queries for merchandising and operations staff inside Shopify admin.
-- **Airtable integration** as the operations source of truth — field mappings and sync jobs described internally; no base IDs, tokens, or row-level data in the public repo.
-- **Customer account UI extensions** so buyers can view provenance and initiate transfers within the new customer accounts experience.
+- **Admin GraphQL** for operations staff inside Shopify admin.
+- **Airtable integration** as an internal operations source of truth — field mappings only; no base IDs, tokens, or row exports in the public repo.
+- **Customer account UI extensions** for buyers to view provenance and start transfers in the new customer accounts experience.
 
-## Production vs in progress
+### Production vs in progress
 
-- Core Gadget models and Admin GraphQL paths were built and tested in collaboration with Studio Almond on staging and operations sandboxes.
-- Some customer-account extension surfaces and transfer automation remain **not deployed to production** as of this portfolio update — the case study does not present undeployed flows as live merchant features.
+Core Gadget models and Admin GraphQL paths were tested on staging and operations sandboxes. Some customer-account extension surfaces, transfer automation, or configuration UI may remain **not deployed to production** — undeployed flows are not presented here as live merchant features.
 
 ## My role
 
 Developed in collaboration with Studio Almond.
 
-- Implemented provenance and transfer logic in Gadget with guarded Airtable access patterns.
-- Built customer account extension scaffolds and admin workflows without copying proprietary theme or app source into this public site repository.
+- Theme work on linked-product PDP prerendering and the Toi et Moi configuration surfaces.
+- Gadget provenance and transfer logic with guarded Airtable access patterns and customer account extension scaffolds.
