@@ -16,25 +16,35 @@ function img(slug: string, name: string, alt: string, caption?: string): CaseIma
   };
 }
 
+/** Full sets keyed by case id */
 export const caseGalleries: Record<string, CaseImage[]> = {
   'abel-fragrance': [
-    img('abel-fragrance', 'storefront-desktop', 'Abel fragrance storefront — desktop home'),
-    img('abel-fragrance', 'storefront-mobile', 'Abel fragrance storefront — mobile home'),
-    img('abel-fragrance', 'collection', 'Abel fragrance — collection browse', 'Collection merchandising on Shopify Plus.'),
-    img('abel-fragrance', 'pdp', 'Abel fragrance product page', 'PDP layout where market-specific shipping modules ship.'),
+    img('abel-fragrance', 'collection', 'Abel Fragrance — Studio Almond portfolio frame', 'Published Almond case imagery (authorized reuse).'),
+    img('abel-fragrance', 'pdp', 'Abel Fragrance — Studio Almond portfolio frame', 'Product template work — one contribution area.'),
+    img('abel-fragrance', 'storefront-mobile', 'Abel Fragrance — Studio Almond portfolio frame', 'Mobile composition from Almond case study.'),
   ],
   'flooring-xtra': [
-    img('flooring-xtra', 'storefront-desktop', 'Flooring Xtra storefront — desktop'),
-    img('flooring-xtra', 'storefront-mobile', 'Flooring Xtra — mobile home'),
-    img('flooring-xtra', 'collection', 'Flooring Xtra catalog collection', 'Complex SKU surfaces and collection templates.'),
-    img('flooring-xtra', 'stores', 'Flooring Xtra store locator', 'Directory and location-aware content.'),
+    img('flooring-xtra', 'collection', 'Flooring Xtra — catalog collection', 'Collection filters and SKU density.'),
+    img('flooring-xtra', 'pdp', 'Flooring Xtra product page', 'Variant and product architecture on PDP.'),
+    img(
+      'flooring-xtra',
+      'store-directory',
+      'Flooring Xtra store directory',
+      'Directory-related frame from Studio Almond Flooring Xtra case (authorized).',
+    ),
+    img('flooring-xtra', 'storefront-mobile', 'Flooring Xtra — mobile home', 'Mobile category entry points.'),
   ],
   'pointer-hound': [
-    img('pointer-hound', 'pdp', 'Pointer & Hound product page', 'PDP with breadcrumbs and related product modules.'),
-    img('pointer-hound', 'storefront-desktop', 'Pointer & Hound storefront home'),
+    img('pointer-hound', 'pdp', 'Pointer & Hound product page', 'Breadcrumbs and product detail layout.'),
+    img('pointer-hound', 'collection', 'Pointer & Hound collection', 'Collection browse with campaign landing paths.'),
   ],
 };
 
 export function galleryForCase(projectId: string): CaseImage[] {
   return caseGalleries[projectId] ?? [];
+}
+
+export function gallerySlice(projectId: string, names: string[]): CaseImage[] {
+  const all = caseGalleries[projectId] ?? [];
+  return all.filter((image) => names.some((n) => image.webp.includes(`/${n}.webp`)));
 }

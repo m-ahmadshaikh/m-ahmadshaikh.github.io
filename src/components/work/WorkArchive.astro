@@ -1,47 +1,73 @@
 ---
 import EditorialImage from '@/components/work/EditorialImage.astro';
-import { visualForProjectId } from '@/config/approvedAssets';
-import { groupProjectsByInvolvement, projectHref, type Project } from '@/lib/work';
+import { homeVisuals, type ApprovedVisual } from '@/config/approvedAssets';
+import { involvementTypeLabel, projectHref, type Project } from '@/lib/work';
 
 interface Props {
   projects: Project[];
 }
 
 const { projects } = Astro.props;
-const groups = groupProjectsByInvolvement(projects);
+
+const visualBySlug = new Map<string, ApprovedVisual>();
+for (const v of homeVisuals) visualBySlug.set(v.slug, v);
+const archiveExtra: Record<string, string> = {
+  'baya-furtex-b2b': 'baya',
+  'blunt-umbrellas': 'blunt-umbrellas',
+};
+
+const ordered = [...projects].sort((a, b) => a.data.order - b.data.order);
+
+function visualFor(project: Project): ApprovedVisual | undefined {
+  const slug = archiveExtra[project.id] ?? project.id;
+  return (
+    visualBySlug.get(slug) ??
+    homeVisuals.find((v) => v.href === projectHref(project))
+  );
+}
+
+function spanClass(project: Project): string {
+  if (project.data.homeTier === 'primary' || project.data.homeTier === 'secondary') return 'archive-card--flagship';
+  if (project.data.homeTier === 'featured') return 'archive-card--featured';
+  return 'archive-card--standard';
+}
 ---
 
-{
-  groups.map((group) => (
-    <section class="work-archive shell py-10 border-t border-line" aria-labelledby={`archive-${group.type}`}>
-      <h2 id={`archive-${group.type}`} class="work-archive__label">
-        {group.label}
-      </h2>
-      <ul class="work-archive__list mt-6">
-        {group.projects.map((project) => {
-          const visual = visualForProjectId(project.id);
+<section class="work-archive shell pb-14" aria-labelledby="work-archive-title">
+  <h2 id="work-archive-title" class="work-archive__label">Case studies</h2>
+  <ul class="work-archive__grid mt-8">
+    {
+      ordered.map((project) => {
+        const visual = visualFor(project);
+        const meta = involvementTypeLabel[project.data.involvementType];
+        if (!visual) {
           return (
-            <li class="work-archive__item">
-              {visual ? (
-                <EditorialImage
-                  visual={{ ...visual, href: projectHref(project), label: project.data.cardLine }}
-                  eager
-                  sizes="(min-width: 768px) 48vw, 100vw"
-                  showLabel
-                />
-              ) : (
-                <a class="work-archive__text" href={projectHref(project)}>
-                  <span class="font-semibold">{project.data.title}</span>
-                  <span class="mt-1 block text-sm text-muted">{project.data.cardLine}</span>
-                </a>
-              )}
+            <li class:list={['archive-card', spanClass(project)]}>
+              <a class="archive-card__text" href={projectHref(project)}>
+                <span class="font-semibold">{project.data.title}</span>
+                <span class="archive-card__meta">{meta}</span>
+              </a>
             </li>
           );
-        })}
-      </ul>
-    </section>
-  ))
-}
+        }
+        return (
+          <li class:list={['archive-card', spanClass(project)]}>
+            <EditorialImage
+              visual={{
+                ...visual,
+                href: projectHref(project),
+                label: meta,
+                title: project.data.title,
+              }}
+              eager
+              sizes="(min-width: 1024px) 33vw, 100vw"
+            />
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
 
 <style>
   .work-archive__label {
@@ -52,30 +78,60 @@ const groups = groupProjectsByInvolvement(projects);
     color: var(--muted);
   }
 
-  .work-archive__list {
+  .work-archive__grid {
     display: grid;
-    gap: 2.5rem;
+    gap: 1.75rem;
     list-style: none;
     padding: 0;
     margin: 0;
+    grid-template-columns: 1fr;
   }
 
-  @media (min-width: 768px) {
-    .work-archive__list {
+  @media (min-width: 640px) {
+    .work-archive__grid {
       grid-template-columns: repeat(2, 1fr);
-      gap: 2rem;
     }
   }
 
-  .work-archive__text {
-    display: block;
-    padding: 0.5rem 0;
-    color: inherit;
-    text-decoration: none;
+  @media (min-width: 1024px) {
+    .work-archive__grid {
+      grid-template-columns: repeat(12, 1fr);
+    }
+
+    .archive-card--flagship {
+      grid-column: span 6;
+    }
+
+    .archive-card--featured {
+      grid-column: span 6;
+    }
+
+    .archive-card--standard {
+      grid-column: span 4;
+    }
+
+    .archive-card--flagship:first-of-type {
+      grid-column: span 7;
+    }
+
+    .archive-card--flagship + .archive-card--flagship {
+      grid-column: span 5;
+    }
   }
 
-  .work-archive__text:hover span:first-child {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .archive-card__meta {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .archive-card__text {
+    display: block;
+    padding: 1rem 0;
+    color: inherit;
+    text-decoration: none;
   }
 </style>

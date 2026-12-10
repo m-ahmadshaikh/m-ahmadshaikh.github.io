@@ -4,7 +4,7 @@ import { expertise } from '@/config/home';
 ---
 
 <section id={expertise.id} class="shell expertise border-t border-line py-12 sm:py-14" aria-labelledby="expertise-title">
-  <h2 id="expertise-title" class="section-label">{expertise.title}</h2>
+  <h2 id="expertise-title" class="expertise__title">{expertise.title}</h2>
   <p class="mt-4 max-w-2xl text-body">{capabilitiesSection.intro}</p>
   <ul class="expertise__list mt-8 grid gap-x-10 gap-y-4 sm:grid-cols-2">
     {
@@ -19,11 +19,10 @@ import { expertise } from '@/config/home';
 </section>
 
 <style>
-  .section-label {
-    font-size: 0.8rem;
+  .expertise__title {
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
     font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
+    letter-spacing: -0.03em;
+    color: var(--ink);
   }
 </style>

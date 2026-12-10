@@ -1,48 +1,39 @@
 export const resume = {
   eyebrow: 'Résumé',
   title: 'Muhammad Ahmad Bilal — Shopify developer',
-  highlight: 'Studio Almond · storefront & catalog delivery',
-  text: 'Shopify developer at Studio Almond since 2023. Primary work on storefront PDP systems (Abel) and catalog architecture (Flooring Xtra), plus product experience, custom admin apps, and scoped commerce engineering on shared agency branches.',
+  highlight: 'Studio Almond · Shopify theme development',
+  text: 'Shopify developer at Studio Almond since 2023, with focus on storefront builds (Abel, Flooring Xtra) and product-experience work across selected Almond client themes.',
   snapshot: [
-    { label: 'Location', value: 'Islamabad, Pakistan' },
-    { label: 'Employment', value: 'Studio Almond — Shopify theme developer (2023–present)' },
-    { label: 'Focus', value: 'Shopify Liquid, theme architecture, staging QA' },
-    { label: 'Education', value: 'Computer science & frontend development (self-directed professional practice)' },
+    { label: 'Employment', value: 'Studio Almond — Shopify theme developer (2023–present, verified in portfolio brief)' },
+    {
+      label: 'Location',
+      value: 'Not verified from an original résumé PDF in this repository — confirm before external use',
+    },
+    { label: 'Contact', value: 'ahmedbilal575@gmail.com' },
   ],
   experience: [
     {
       role: 'Shopify Theme Developer',
       company: 'Studio Almond',
       period: '2023 — Present',
-      text: 'Storefront development on Abel (international PDP and shipping modules), substantial catalog and directory work on Flooring Xtra, custom RRP admin tooling for Woodwrights, product-experience delivery for Pointer & Hound, and commerce engineering on Baya/Furtex pricing flows — developed in collaboration with agency leads and designers.',
-    },
-    {
-      role: 'Shopify / Frontend Developer',
-      company: 'Contract & product teams',
-      period: 'Prior — 2023',
-      text: 'Storefront implementation and UI delivery before full-time agency Shopify specialization.',
+      text: 'Storefront and theme delivery on Abel, Flooring Xtra, Pointer & Hound, Woodwrights, and additional client themes. Developed in collaboration with Studio Almond.',
     },
   ],
-  education: [
-    {
-      program: 'Computer science & web development',
-      institution: 'Professional self-study + contract delivery',
-      period: 'Ongoing',
-      text: 'Focused on production Shopify themes, accessibility, and ecommerce UX patterns.',
-    },
-  ],
+  education: [] as { program: string; institution: string; period: string; text: string }[],
+  educationNote:
+    'Education history and roles before 2023 were not verified from a source document in this repo. Add only after Ahmad confirms dates and institutions.',
   capabilities: [
     {
       title: 'Storefront & PDP systems',
-      text: 'International PDP behaviour, shipping messaging, and merchandising settings on Shopify Plus themes.',
+      text: 'Shopify Plus product templates, international storefront behaviour, and merchandising settings.',
     },
     {
       title: 'Catalog & B2B surfaces',
-      text: 'Trade/retail pricing, cart-line consistency, and migration support on shared branches.',
+      text: 'Collection architecture, pricing surfaces, and migration support on shared themes.',
     },
     {
       title: 'Custom admin & apps',
-      text: 'Shopify admin extensions when merchandising workflows need structured data entry.',
+      text: 'Admin extensions when merchandising workflows need structured data entry.',
     },
   ],
   tools: [{ name: 'Shopify', logo: null, dark: false }],

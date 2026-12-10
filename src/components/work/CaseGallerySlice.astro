@@ -1,0 +1,18 @@
+---
+import CaseStudyGallery from '@/components/work/CaseStudyGallery.astro';
+import { gallerySlice } from '@/config/caseGalleries';
+
+interface Props {
+  caseId: string;
+  names: string;
+  layout?: 'strip' | 'pair';
+}
+
+const { caseId, names, layout = 'pair' } = Astro.props;
+const images = gallerySlice(
+  caseId,
+  names.split(',').map((s) => s.trim()),
+);
+---
+
+{images.length > 0 && <CaseStudyGallery images={images} layout={layout} />}

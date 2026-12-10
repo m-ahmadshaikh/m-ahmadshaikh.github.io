@@ -52,20 +52,24 @@ import { siteConfig } from '@/config/site';
     </section>
 
     <section class="mt-12" aria-labelledby="resume-education">
-      <h2 id="resume-education" class="resume__section">Education</h2>
-      <ul class="mt-5 space-y-4">
-        {
-          resume.education.map((edu) => (
-            <li>
-              <p class="font-semibold text-ink">{edu.program}</p>
-              <p class="text-sm text-muted">
-                {edu.institution} · {edu.period}
-              </p>
-              <p class="mt-2 text-sm text-body">{edu.text}</p>
-            </li>
-          ))
-        }
-      </ul>
+      <h2 id="resume-education" class="resume__section">Education &amp; earlier roles</h2>
+      {
+        resume.education.length > 0 ? (
+          <ul class="mt-5 space-y-4">
+            {resume.education.map((edu) => (
+              <li>
+                <p class="font-semibold text-ink">{edu.program}</p>
+                <p class="text-sm text-muted">
+                  {edu.institution} · {edu.period}
+                </p>
+                <p class="mt-2 text-sm text-body">{edu.text}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="mt-5 text-sm text-body leading-relaxed">{resume.educationNote}</p>
+        )
+      }
     </section>
 
     <section class="mt-12" aria-labelledby="resume-capabilities">
