@@ -100,7 +100,34 @@ export const homeVisuals: ApprovedVisual[] = [
   },
 ];
 
+/** Case-only visuals (archive tier — not on homepage grid). */
+const archiveVisuals: ApprovedVisual[] = [
+  {
+    slug: 'blunt-umbrellas',
+    title: 'BLUNT Umbrellas',
+    label: 'Regional storefront updates',
+    href: '/work/blunt-umbrellas/',
+    imageWebp: `${base}/blunt-umbrellas/hero.webp`,
+    imageAvif: `${base}/blunt-umbrellas/hero.avif`,
+    alt: 'BLUNT Umbrellas — Studio Almond case reference',
+    tier: 'selected',
+  },
+];
+
+const allVisuals = [...homeVisuals, ...archiveVisuals];
+
+const idToVisualSlug: Record<string, string> = {
+  'baya-furtex-b2b': 'baya',
+  'abel-fragrance': 'abel-fragrance',
+  'flooring-xtra': 'flooring-xtra',
+  'pointer-hound': 'pointer-hound',
+  'woodwrights': 'woodwrights',
+  'windsor-hardware': 'windsor-hardware',
+  'halcyon': 'halcyon',
+  'blunt-umbrellas': 'blunt-umbrellas',
+};
+
 export function visualForProjectId(id: string): ApprovedVisual | undefined {
-  if (id === 'baya-furtex-b2b') return homeVisuals.find((v) => v.slug === 'baya');
-  return homeVisuals.find((v) => v.slug === id);
+  const slug = idToVisualSlug[id] ?? id;
+  return allVisuals.find((v) => v.slug === slug) ?? allVisuals.find((v) => v.slug === id);
 }

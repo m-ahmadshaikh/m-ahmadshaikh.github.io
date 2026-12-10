@@ -1,60 +1,72 @@
-# QA findings — Portfolio V3 editorial
+# QA findings — Portfolio V4 (`portfolio-v4-editorial-imagery`)
 
-**Branch:** `portfolio-v3-editorial-redesign`  
-**Preview:** `npm run preview` @ `http://127.0.0.1:4321`  
+**Preview:** `http://127.0.0.1:4330` (after `npm run build && npm run preview -- --port 4330`)  
 **Date:** 10 Dec 2026 (PKT)
 
-## Visual comparison
+## Accessibility — @axe-core/playwright
 
-| Area | Before (live `main`) | After (preview) |
-|------|----------------------|-----------------|
-| Homepage depth | 3 cases + Haven Linen demo | 8 featured + inventory + capabilities |
-| B2B evidence | Fictional product card | Typographic Baya/Furtex plate |
-| Résumé | PDF only (Maria designer template) | `/resume/` HTML + legacy PDF link |
-| Work index | 3 cards | 8 featured + 19-brand grid w/ status |
+| Route | Result |
+|-------|--------|
+| `/` | **0 violations** |
+| `/work/` | **0 violations** |
+| `/resume/` | **0 violations** |
+| `/work/baya-furtex-b2b/` | **0 violations** |
+| `/work/abel-fragrance/` | **0 violations** |
 
-Screenshots: `qa/before/`, `qa/after/`, store `media/v3-audit-editorial/`.
+Command: `PREVIEW_URL=http://127.0.0.1:4330 npm run test:a11y`
 
-## Lighthouse (homepage preview)
+## Lighthouse (homepage)
 
 | Category | Score |
 |----------|------:|
-| Performance | 100 |
+| Performance | 99 |
 | Accessibility | 100 |
 | Best practices | 100 |
 | SEO | 100 |
 
-Raw: `qa/lighthouse-home.json`
+Raw: `qa/lighthouse-v4-home.json`
 
-## Accessibility (axe)
+## Visual regression captures
 
-`@axe-core/cli` **not run** — Chrome/ChromeDriver version mismatch in CI VM. Manual checks: skip link, landmarks, heading order, focusable CTAs on homepage sample pass. **Follow-up:** run axe in local Chrome-matched environment.
+- **Store:** `/cursor/stores/self/media/v4/` — 60 PNGs (6 routes × 5 widths × full + viewport)
+- **Repo:** `qa/after-v4/` — same set
 
-## Visual rubric (section 18, honest)
+Widths: 1440, 1280, 768, **390**, **320** (native viewport, not scaled).
+
+## Imagery vs manifest
+
+| Tier | Asset quality |
+|------|----------------|
+| Abel / Flooring flagships | Almond-derived `hero.webp` (80–130KB) — meaningful covers |
+| Almond OG tier | woodwrights, halcyon authorised |
+| Storefront pending | baya, furtex, pointer-hound, windsor — preview copies in `public/`; manifest status **pending** until Ahmad OK |
+| BLUNT | Small harvest (archive case only) — **pending** refresh |
+
+No typographic placeholder finals on home tiers.
+
+## Résumé PDF
+
+- Generated via `node scripts/generate-resume-pdf.mjs` → `public/resume.pdf` (~130KB)
+- Content reflects Abel/Flooring hierarchy in experience paragraph
+
+## Honest visual rubric
 
 | Criterion | /10 | Notes |
 |-----------|----:|-------|
-| Agency credibility | 8 | Studio Almond + status pills; still limited photography |
-| IA clarity | 9 | Eight featured + inventory bands |
-| Visual craft | 7 | Typographic plates functional, not yet Almond-grade photography |
-| Copy honesty | 9 | No fake metrics; staging/investigation labelled |
-| Mobile | 8 | 390/320 captures OK; 4-col desktop grid stacks cleanly |
-| Case depth | 7 | Shorter spotlight cases — room for more imagery per LOCK 09 |
-| Résumé | 8 | HTML fixed; PDF still legacy export |
-| SEO/meta | 9 | Unique titles, sitemap includes `/resume/` |
-| Accessibility | 8 | Lighthouse 100; axe pending |
-| Performance | 9 | Static, minimal JS |
+| Ownership hierarchy | 9 | Abel + Flooring lead; Baya/Furtex demoted |
+| Flagship imagery | 7 | Abel/Flooring strong; pending shots weaker |
+| Editorial composition | 8 | Reduced chrome; image-led grid |
+| Copy honesty | 9 | Involvement types + case-only status |
+| Mobile 390/320 | 8 | Captures OK; selected grid 2-col |
+| a11y automated | 9 | axe 0 violations on 5 routes |
+| Asset legal clarity | 6 | Pending storefront + Almond reuse |
+| Résumé parity | 8 | HTML + PDF aligned |
+| Performance | 9 | Lighthouse 99 perf |
+| Deploy readiness | 5 | Manifest blockers remain |
 
-**Total: 82 / 100** (target 90+ blocked primarily on **authentic imagery clearance** and **PDF sync**, not layout.)
+**Total: 78 / 100** (honest; 85+ blocked on **authorised** asset sign-off and BLUNT/shop image quality).
 
-## Open issues
+## Open blockers
 
-1. **Abel highlight** — clearance pending (`ASSET_CREDITS.md`).
-2. **`public/resume.pdf`** — still prior template; export from `/resume/` needed.
-3. **Additional project stills** — 7/8 cases use typographic plates until Ahmad supplies cleared assets.
-4. **axe CLI** — environment chromedriver mismatch.
-5. **Deploy** — LOCK 19; live unchanged.
-
-## Routes exercised (Playwright)
-
-`/`, `/work/`, `/resume/`, 8 case slugs, `/#featured-work`, `/#capabilities` × 5 viewports.
+1. Ahmad confirmation for Almond OG + storefront reference captures (`docs/ASSET-APPROVAL-MANIFEST.md`).
+2. Do not deploy `main` without reclassifying **pending** assets.

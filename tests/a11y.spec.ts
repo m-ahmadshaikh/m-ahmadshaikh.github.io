@@ -1,7 +1,14 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const routes = ['/', '/work/', '/resume/', '/work/baya-furtex-b2b/', '/work/abel-fragrance/'];
+const routes = [
+  '/',
+  '/work/',
+  '/resume/',
+  '/work/abel-fragrance/',
+  '/work/flooring-xtra/',
+  '/work/baya-furtex-b2b/',
+];
 
 for (const route of routes) {
   test(`a11y ${route}`, async ({ page }, testInfo) => {

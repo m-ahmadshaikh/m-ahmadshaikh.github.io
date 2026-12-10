@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 import path from 'node:path';
 
-const base = process.argv[2] || 'http://127.0.0.1:4321';
+const base = process.argv[2] || 'http://127.0.0.1:4330';
 const out = path.resolve('public/resume.pdf');
 
 const browser = await chromium.launch();

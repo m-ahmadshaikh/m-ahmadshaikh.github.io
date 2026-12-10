@@ -1,30 +1,36 @@
 # Asset approval manifest
 
-**Branch:** `portfolio-v4-editorial-imagery` · **Hierarchy:** Abel (primary) · Flooring Xtra (secondary flagships)
+**Branch:** `portfolio-v4-editorial-imagery` · Updated after V4 QA pass.
 
-## Flagship imagery research
+## Authorised (Almond public case study OG → `public/assets/images/projects/{slug}/hero.{webp,avif}`)
 
-| Project | Almond case | Public storefront | Production asset |
-|---------|-------------|-------------------|------------------|
-| **Abel Fragrance** | [almond.studio/work/abel](https://www.almond.studio/work/abel) — OG thumb + case frames | [labelfragrance.com](https://labelfragrance.com) (verify) | `public/assets/images/projects/abel-fragrance/hero.{webp,avif}` — **authorised** (Almond OG); portfolio reuse **pending Ahmad** |
-| **Flooring Xtra** | [almond.studio/work/flooring-xtra](https://www.almond.studio/work/flooring-xtra) — OG thumb | [flooringxtra.co.nz](https://www.flooringxtra.co.nz) | `public/assets/images/projects/flooring-xtra/hero.{webp,avif}` — **authorised** (Almond OG) |
+| Slug | Almond page | Ahmad portfolio reuse |
+|------|-------------|------------------------|
+| abel-fragrance | [work/abel](https://www.almond.studio/work/abel) | **Pending** written confirmation (LOCK 06) |
+| flooring-xtra | [work/flooring-xtra](https://www.almond.studio/work/flooring-xtra) | **Pending** confirmation |
+| woodwrights | [work/woodwrights](https://www.almond.studio/work/woodwrights) | **Pending** confirmation |
+| halcyon | [work/halcyon](https://www.almond.studio/work/halcyon) | **Pending** confirmation |
 
-## All featured / selected visuals
+These are **implemented in the build** as the only almond-sourced hero tier for flagships Abel + Flooring and featured/selected almond-backed cases.
 
-| Slug | Source | Status | Public path |
-|------|--------|--------|-------------|
-| abel-fragrance | Studio Almond OG | authorised* | `abel-fragrance/` |
-| flooring-xtra | Studio Almond OG | authorised* | `flooring-xtra/` |
-| pointer-hound | `pointerandhound.com` capture | **pending** | `pointer-hound/` (preview only) |
-| woodwrights | Studio Almond OG | authorised* | `woodwrights/` |
-| baya | Furtex collection capture | **pending** | `baya/` |
-| furtex | `furtex.com.au` capture | **pending** | `furtex/` |
-| windsor-hardware | `windsorhardware.co.nz` capture | **pending** | `windsor-hardware/` |
-| halcyon | Studio Almond OG | authorised* | `halcyon/` |
-| blunt-umbrellas | Studio Almond viewport harvest | **pending** | `blunt-umbrellas/` (archive tier — case page only) |
+## Pending (storefront / harvest — preview branch in `public/`; do not ship to `main` until reclassified)
 
-\* Almond-published assets still need **Ahmad confirmation** before `main` deploy (LOCK 06).
+| Slug | Source URL | Notes |
+|------|------------|-------|
+| baya | Furtex collection capture | Commerce engineering tier only |
+| furtex | https://furtex.com.au/ | Shared case with Baya |
+| pointer-hound | https://pointerandhound.com/ | Product experience tier |
+| windsor-hardware | https://windsorhardware.co.nz/ | Selected tier |
+| blunt-umbrellas | Almond viewport harvest (low-res) | Archive case page only — re-harvest needed |
 
-**Pending** assets must not ship to production until reclassified; V4 preview branch may include them for art-direction review.
+Private review copies (when captured): `private-assets/review-captures/` (gitignored).
 
-Regenerate: `node scripts/harvest-v4-assets.mjs` · Review captures: `private-assets/review-captures/` (gitignored).
+## Reject
+
+Entries with failed network capture remain documented in `docs/asset-manifest.json` history.
+
+## Usage rules
+
+- Home **primary/secondary/featured/selected** → must use image files above, never typographic plates.
+- Status / deployment badges → **case studies only**.
+- Regenerate: `node scripts/harvest-v4-assets.mjs`
