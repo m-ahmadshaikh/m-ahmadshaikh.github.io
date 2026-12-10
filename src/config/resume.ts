@@ -30,7 +30,7 @@ export const resume = {
   linkedIn: 'https://www.linkedin.com/in/ahmadshaikhk',
   portfolio: siteConfig.siteUrl,
   summary:
-    'Shopify developer at Studio Almond since 2023 — complete storefronts, bespoke PDPs, linked-product configuration with PDP section prerendering, scoped B2B commerce, and Gadget/admin apps.',
+    'Shopify developer at Studio Almond since 2023 — complete storefronts, bespoke PDPs, linked-product configuration with async section prerendering, scoped B2B commerce, and custom Gadget/admin applications.',
   experience: [
     {
       role: 'Shopify Developer',
@@ -42,19 +42,19 @@ export const resume = {
           href: '/work/abel-fragrance/',
         },
         {
-          text: 'BLUNT Neo/bespoke PDPs; Woodwrights bespoke PDPs, Materials metaobjects, RRP admin; Baya & Furtex scoped B2B pricing — not full storefront builds.',
+          text: 'BLUNT Neo/bespoke PDPs; Woodwrights bespoke PDPs, Materials library, RRP admin; Baya & Furtex scoped B2B pricing — not full storefront builds.',
           href: '/work/blunt-umbrellas/',
         },
         {
-          text: 'Halcyon & HEIREST: custom configuration past Shopify’s three native options — linked products, async PDP section prerendering (alternate component views, section replacement, session state).',
+          text: 'Halcyon & HEIREST: configuration beyond three native Shopify options — linked products, async PDP section prerendering, and browser-backed selection state.',
           href: '/work/halcyon/',
         },
         {
-          text: 'HEIREST Toi et Moi: gemstone line-item properties, Product Group metaobjects, iJewel; Gadget provenance app (Admin GraphQL, Airtable, customer account extensions, staging).',
+          text: 'HEIREST Toi et Moi gemstone pairing, grouped catalogue merchandising, and Gadget provenance app with customer account extensions (partial staging).',
           href: '/work/heirest/',
         },
         {
-          text: 'Halcyon Gadget wishlist — storefront extensions, membership events, and quotation flows on the live theme.',
+          text: 'Halcyon Gadget wishlist with storefront extensions, membership hooks, and quotation-oriented theme integration.',
           href: '/work/halcyon/',
         },
       ],
@@ -76,15 +76,15 @@ export const resume = {
   skills: [
     {
       label: 'Shopify',
-      items: 'Liquid, Shopify Plus, Section Rendering API, linked-product PDPs, Gadget apps, customer account extensions',
+      items: 'Liquid, Shopify Plus, section rendering, linked-product PDPs, Gadget apps, customer account extensions',
     },
     {
       label: 'Integrations',
-      items: 'Admin GraphQL, metaobjects/metafields, async storefront sections, session-backed selection state, Airtable sync',
+      items: 'Shopify admin APIs, structured catalogue data, async storefront sections, session-backed selection state, Airtable sync',
     },
     {
       label: 'Engineering',
-      items: 'PDP prerendering, theme calculators, B2B pricing surfaces, custom apps',
+      items: 'PDP prerendering, theme calculators, B2B pricing surfaces, custom applications',
     },
   ] satisfies ResumeSkillGroup[],
 };

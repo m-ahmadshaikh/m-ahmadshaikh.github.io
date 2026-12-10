@@ -1,6 +1,6 @@
 ---
 title: HEIREST — Jewellery provenance and ownership-transfer application
-summary: Three parallel tracks with Studio Almond — linked-product PDP prerendering, Toi et Moi gemstone configuration (line-item properties, Product Group metaobjects, iJewel), and a Gadget provenance app with customer account extensions.
+summary: Three parallel tracks with Studio Almond — linked-product PDP prerendering, Toi et Moi gemstone pairing on the storefront, and a Gadget provenance app with customer account extensions.
 cardLine: PDP prerendering · Toi et Moi configuration · provenance app.
 involvementType: custom-app
 homeTier: featured
@@ -16,42 +16,40 @@ homepageFeatured: false
 
 ## Context
 
-HEIREST jewellery spans configurable PDPs, bespoke gemstone pairing, and post-purchase provenance. Ahmad’s contributions fall into **three separate areas** below — they are not one interchangeable “custom product” story. No customer names, Airtable row data, or proprietary app source appear in this public repository.
+HEIREST jewellery spans configurable PDPs, bespoke gemstone pairing, and post-purchase provenance. Ahmad’s contributions fall into three separate areas below — they are not one interchangeable custom-product story. No customer names, operations spreadsheet data, or proprietary app source appear in this public repository.
 
 ## 1 — Linked-product PDP prerendering
 
-The original HEIREST configure flow uses the same architectural family as other Studio Almond linked-product PDPs (including Halcyon):
+The original HEIREST configure flow uses the same architectural approach as other Studio Almond linked-product PDPs (including Halcyon):
 
-- Configuration beyond Shopify’s three native options via **linked products** and alternate PDP sections.
-- Async **section replacement** driven by selection widgets, prerender URLs, and component-specific product views — without describing the work as “extra variants.”
-- Client state sync (including session-scoped storage) so selections stay coherent while sections reload.
-
-Exact theme identifiers live in private merchant repos; this case names behaviour only.
+- Configuration beyond Shopify’s three native options through linked products and partial PDP updates.
+- Async section replacement when shoppers move through configuration steps, without treating every combination as a native variant.
+- Browser-side state so selections stay coherent while sections reload.
 
 ## 2 — Toi et Moi gemstone configuration
 
-A separate **Toi et Moi** experience on the HEIREST storefront:
+A separate Toi et Moi experience on the HEIREST storefront:
 
-- **Line-item properties** capture paired gemstone choices through checkout-ready cart lines.
-- **Product Group metaobjects** group related catalogue entries for the pairing UI and merchandising.
-- **iJewel** integration for gemstone presentation and selection flows (integration details remain in merchant systems, not copied here).
+- Cart line attributes carry paired gemstone choices through to checkout.
+- Grouped product relationships in Shopify admin organise the pairing UI and merchandising catalogue.
+- An external gemstone presentation integration powers selection and display (merchant credentials and assets stay private).
 
-This track is distinct from the provenance Gadget app and from the generic linked-product prerender layer above.
+This track is distinct from the provenance application and from the generic linked-product configure layer above.
 
 ## 3 — Provenance and ownership-transfer application
 
-- **Gadget app** for provenance records, ownership history, and transfer requests.
-- **Admin GraphQL** for operations staff inside Shopify admin.
-- **Airtable integration** as an internal operations source of truth — field mappings only; no base IDs, tokens, or row exports in the public repo.
-- **Customer account UI extensions** for buyers to view provenance and start transfers in the new customer accounts experience.
+- Gadget application for provenance records, ownership history, and transfer requests.
+- Shopify admin API workflows for operations staff.
+- Airtable used as an internal operations source of truth — described at the integration level only; no base identifiers, tokens, or row exports in the public repo.
+- Customer account extensions so buyers can view provenance and start transfers in Shopify’s logged-in account experience.
 
 ### Production vs in progress
 
-Core Gadget models and Admin GraphQL paths were tested on staging and operations sandboxes. Some customer-account extension surfaces, transfer automation, or configuration UI may remain **not deployed to production** — undeployed flows are not presented here as live merchant features.
+Core application models and admin workflows were tested on staging and operations sandboxes. Some customer-account surfaces, transfer automation, or configuration UI may remain not deployed to production — undeployed flows are not presented here as live merchant features.
 
 ## My role
 
 Developed in collaboration with Studio Almond.
 
 - Theme work on linked-product PDP prerendering and the Toi et Moi configuration surfaces.
-- Gadget provenance and transfer logic with guarded Airtable access patterns and customer account extension scaffolds.
+- Gadget provenance and transfer logic with guarded Airtable access and customer account extension work.

@@ -1,7 +1,7 @@
 ---
 title: Halcyon — Custom wishlist, project quotation and Shopify storefront functionality
-summary: Custom lighting product configuration beyond Shopify’s three native options — linked products and PDP section prerendering — plus a Gadget wishlist app and quotation-oriented storefront templates. Developed with Studio Almond.
-cardLine: PDP prerendering, linked-product configuration, Gadget wishlist, finish and project flows.
+summary: Custom lighting product configuration beyond Shopify’s three native options — linked products and async PDP section updates — plus a Gadget wishlist app and quotation-oriented storefront templates. Developed with Studio Almond.
+cardLine: Linked-product configuration, async PDP updates, Gadget wishlist, finish and project flows.
 involvementType: custom-app
 homeTier: featured
 verifiedStaging: true
@@ -18,37 +18,35 @@ homepageFeatured: true
 
 ## Context
 
-Halcyon’s lighting catalogue needs buyers to configure finishes, modules, drivers, and install choices that do not fit Shopify’s three native product options. Ahmad contributed custom configuration and PDP prerendering on the storefront theme in collaboration with Studio Almond — alongside a Gadget wishlist app and finish-driven templates. This work is separate from later customer-account migration handled elsewhere on the program.
+Halcyon’s lighting catalogue needs buyers to configure finishes, modules, drivers, and install choices that do not fit Shopify’s three native product options. Ahmad contributed custom configuration and PDP section prerendering on the storefront theme in collaboration with Studio Almond — alongside a Gadget wishlist app and finish-driven templates. This work is separate from later customer-account migration handled elsewhere on the program.
 
 ## Custom configuration (linked products, not “more variants”)
 
-Shoppers choose independent configuration axes that map to **linked products** and alternate PDP sections, not a single exploded variant matrix:
+Shoppers choose independent configuration axes that map to linked products and alternate PDP sections, not a single exploded variant matrix:
 
 - Finish, colour temperature, beam, dimming, install type, module, frame, and driver selections (among others on the catalog).
 - Each axis updates product context through linked SKUs and merchandising metadata rather than stacking every combination into native variant rows.
 
-## PDP prerendering architecture
+## PDP section prerendering
 
-Ahmad-confirmed patterns on the Halcyon theme (architecture described here; proprietary theme source is not in this public repo):
+When a shopper changes one configuration control, the theme loads the matching product-page fragments and swaps only the relevant PDP sections instead of reloading the entire page.
 
-- **`ProductSectionManager.replaceSections`** — fetches and swaps PDP sections when a configuration control changes.
-- **`ComponentSelectionWidget`** — UI for a single configuration axis, wired to prerender targets.
-- **`data-prerender-url`** on section roots — points async fetches at alternate PDP views.
-- **`productSectionsReplaced`** — storefront event after section HTML is applied so dependent widgets resync.
-- Alternate Liquid views at **`/products/{handle}?view=component-{type}`** — component-specific PDP fragments returned for section rendering.
-- **Session storage** — persists in-progress selections across navigations within the configure flow.
+- Selection controls are scoped per configuration axis and stay tied to the correct linked product context.
+- Alternate product-page views supply the HTML for each component type; the storefront fetches and injects those fragments through Shopify’s section rendering flow.
+- After sections update, dependent UI (pricing, media, dependent pickers) resynchronises on the client.
+- In-progress choices are remembered in the browser for the configure journey so back-and-forth navigation does not reset the build.
 
-Section Rendering API calls and client-side caching keep the page responsive while configuration changes; this portfolio does not claim measured latency or “instant” loads.
+This portfolio does not claim measured load times or “instant” updates.
 
 ## Gadget wishlist application
 
-- **`halcyon-wishlist`** Gadget app: wishlist data model, Admin API access, and deployment configuration.
-- **Storefront extensions** under `extensions/wishlists-storefront` for add/remove/list flows on the live theme.
-- **Membership events** and quotation-oriented hooks so wishlist state can feed project follow-up without exposing private customer records on the portfolio site.
+- Custom Gadget application for wishlist records, admin access, and deployment on Studio Almond infrastructure.
+- Storefront-facing wishlist extensions for add, remove, and list flows on the live theme.
+- Membership and quotation-oriented hooks so wishlist state can support project follow-up without exposing private customer records on the portfolio site.
 
 ## My role
 
 Developed in collaboration with Studio Almond.
 
-- Built and maintained the Gadget app and extension bundle on Studio Almond repos (`apps/halcyon-wishlist`).
-- Implemented and extended linked-product PDP prerendering, configuration widgets, and finish-driven templates on the Halcyon storefront theme.
+- Built and maintained the wishlist application and storefront extensions with Studio Almond.
+- Implemented linked-product PDP prerendering, per-axis configuration UI, and finish-driven templates on the Halcyon storefront theme.

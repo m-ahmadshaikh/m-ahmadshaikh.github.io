@@ -141,7 +141,7 @@ export const homeVisuals: ApprovedVisual[] = [
     label: 'Provenance · Ownership transfer',
     href: '/work/heirest/',
     alt: 'HEIREST — text-led custom app case (no public storefront capture)',
-    caption: 'Gadget provenance app — Admin GraphQL, Airtable, customer account extensions.',
+    caption: 'Jewellery provenance app — admin APIs, Airtable operations sync, customer account extensions.',
     tier: 'selected',
     textOnly: true,
   },
