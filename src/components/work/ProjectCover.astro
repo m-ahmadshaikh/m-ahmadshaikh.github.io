@@ -14,6 +14,8 @@ const visual = visualForProjectId(project.id);
 const webp = visual?.imageWebp ?? project.data.coverPhoto;
 const alt = visual?.alt ?? project.data.coverAlt ?? project.data.title;
 const imageFocus = visual?.imageFocus;
+const imageFit = visual?.imageFit;
+const imageAspect = visual?.imageAspect;
 
 if (!webp) {
   // Text-only fallback — no empty image frame
@@ -27,7 +29,9 @@ if (!webp) {
         'project-cover',
         large && 'project-cover--large',
         imageFocus === 'top' && 'project-cover--focus-top',
+        imageFit === 'contain' && 'project-cover--fit-contain',
       ]}
+      style={imageAspect ? `--cover-aspect: ${imageAspect}` : undefined}
     >
       <img
         src={webp}
@@ -69,6 +73,11 @@ if (!webp) {
 
   .project-cover--focus-top .project-cover__img {
     object-position: top center;
+  }
+
+  .project-cover--fit-contain .project-cover__img {
+    object-fit: contain;
+    aspect-ratio: var(--cover-aspect, 16 / 11);
   }
 
   .project-cover--large .project-cover__img {

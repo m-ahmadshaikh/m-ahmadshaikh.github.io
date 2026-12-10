@@ -2,7 +2,7 @@ export const capabilitiesSection = {
   eyebrow: 'Capabilities',
   title: 'What agency teams hire me for',
   intro:
-    'Shopify theme implementation on shared agency branches — scoped contributions, staging verification, and handoff-ready Liquid.',
+    "I'm Muhammad Ahmad Bilal, a Shopify developer at Studio Almond. Since 2023, I've been building premium storefronts, custom ecommerce functionality, and maintainable theme development.",
   items: [
     {
       title: 'B2B & trade pricing',
@@ -26,7 +26,7 @@ export const capabilitiesSection = {
     },
     {
       title: 'Account migrations',
-      text: 'Customer account migration test passes alongside legacy flows before production cutover.',
+      text: 'Customer account flows and legacy checkout paths updated alongside new account experiences.',
     },
   ],
 };

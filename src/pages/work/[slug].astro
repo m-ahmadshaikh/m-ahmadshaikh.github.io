@@ -41,7 +41,7 @@ const flagshipCase = project.id === 'abel-fragrance' || project.id === 'flooring
     style={`--tint: ${project.data.tint}`}
   >
     <header class="case-header shell">
-      <nav aria-label="Breadcrumb">
+      <nav class="case-breadcrumb" aria-label="Breadcrumb">
         <ol class="flex items-center gap-2 text-sm text-muted">
           <li><a class="hover:text-ink" href="/work/">Work</a></li>
           <li aria-hidden="true">/</li>
@@ -50,6 +50,17 @@ const flagshipCase = project.id === 'abel-fragrance' || project.id === 'flooring
       </nav>
       <p class="case-meta">{involvementLabel}</p>
       <h1 class="case-title max-w-[24ch] text-headline">{title}</h1>
+    </header>
+
+    {
+      (project.data.coverPhoto || visualForProjectId(project.id)) && (
+        <div class="case-cover shell">
+          <ProjectCover project={project} large priority />
+        </div>
+      )
+    }
+
+    <div class="case-after-cover shell">
       <p class="case-summary max-w-2xl text-lead text-body">{summary}</p>
 
       <dl class="case-details grid gap-6 border-t border-line sm:grid-cols-2">
@@ -85,17 +96,9 @@ const flagshipCase = project.id === 'abel-fragrance' || project.id === 'flooring
           </ul>
         )
       }
-    </header>
+    </div>
 
-    {
-      (project.data.coverPhoto || visualForProjectId(project.id)) && (
-        <div class="case-cover shell">
-          <ProjectCover project={project} large priority />
-        </div>
-      )
-    }
-
-    <div class="shell mt-14 sm:mt-20">
+    <div class="case-prose-wrap shell mt-14 sm:mt-20">
       <div class="prose case-prose">
         <Content components={mdxComponents} />
       </div>
@@ -106,12 +109,37 @@ const flagshipCase = project.id === 'abel-fragrance' || project.id === 'flooring
 </BaseLayout>
 
 <style>
+  .case-study {
+    display: flex;
+    flex-direction: column;
+  }
+
   .case-header {
-    padding-top: 2rem;
+    order: 1;
+  }
+
+  .case-cover {
+    order: 2;
+  }
+
+  .case-after-cover {
+    order: 3;
+  }
+
+  .case-prose-wrap {
+    order: 4;
+  }
+
+  .case-header {
+    padding-top: 1.25rem;
+  }
+
+  .case-breadcrumb {
+    display: none;
   }
 
   .case-meta {
-    margin-top: 1.5rem;
+    margin-top: 0.75rem;
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -120,29 +148,59 @@ const flagshipCase = project.id === 'abel-fragrance' || project.id === 'flooring
   }
 
   .case-title {
-    margin-top: 0.65rem;
+    margin-top: 0.5rem;
   }
 
-  .case-summary {
-    margin-top: 1rem;
-  }
-
-  .case-details {
-    margin-top: 1.75rem;
-    padding-top: 1.25rem;
+  .case-study--flagship .case-title {
+    font-size: clamp(1.7rem, 1.15rem + 3.5vw, 2.35rem);
+    line-height: 1.05;
   }
 
   .case-cover {
-    margin-top: 1.5rem;
+    margin-top: 0.85rem;
+  }
+
+  .case-after-cover {
+    margin-top: 1.25rem;
+  }
+
+  .case-summary {
+    margin-top: 0;
+  }
+
+  .case-details {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
   }
 
   @media (min-width: 640px) {
+    .case-breadcrumb {
+      display: block;
+    }
+
     .case-header {
-      padding-top: 3rem;
+      padding-top: 2.5rem;
     }
 
     .case-meta {
+      margin-top: 1.5rem;
+    }
+
+    .case-title {
+      margin-top: 0.65rem;
+    }
+
+    .case-study--flagship .case-title {
+      font-size: inherit;
+      line-height: inherit;
+    }
+
+    .case-cover {
       margin-top: 2rem;
+    }
+
+    .case-after-cover {
+      margin-top: 0;
     }
 
     .case-summary {
@@ -150,35 +208,32 @@ const flagshipCase = project.id === 'abel-fragrance' || project.id === 'flooring
     }
 
     .case-details {
-      margin-top: 2.5rem;
-      padding-top: 2rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .case-cover {
+      order: 3;
     }
 
-    .case-cover {
-      margin-top: 2.5rem;
+    .case-after-cover {
+      order: 2;
     }
   }
 
   @media (min-width: 768px) {
     .case-header {
-      padding-top: 4rem;
+      padding-top: 3.5rem;
     }
 
     .case-study--flagship .case-header {
-      padding-top: 2.25rem;
-    }
-
-    .case-study--flagship .case-meta {
-      margin-top: 1.25rem;
-    }
-
-    .case-study--flagship .case-details {
-      margin-top: 1.5rem;
-      padding-top: 1rem;
+      padding-top: 2rem;
     }
 
     .case-study--flagship .case-cover {
-      margin-top: 1.75rem;
+      margin-top: 1.5rem;
     }
   }
 

@@ -13,8 +13,11 @@ export type ApprovedVisual = {
   tier: VisualTier;
   /** No storefront/Almond image — text-led card only */
   textOnly?: boolean;
-  /** `object-position` for cover crops (e.g. keep logo in frame) */
+  /** `object-position` when using cover fit */
   imageFocus?: 'top' | 'center';
+  /** Contain shows full capture (headers/logos) without slicing */
+  imageFit?: 'cover' | 'contain';
+  imageAspect?: string;
 };
 
 const base = '/assets/images/projects';
@@ -41,7 +44,8 @@ export const homeVisuals: ApprovedVisual[] = [
     alt: 'Flooring Xtra — Studio Almond portfolio imagery',
     caption: 'Complex collections and store-directory theme support.',
     tier: 'secondary',
-    imageFocus: 'top',
+    imageFit: 'contain',
+    imageAspect: '16 / 11',
   },
   {
     slug: 'pointer-hound',
@@ -63,6 +67,8 @@ export const homeVisuals: ApprovedVisual[] = [
     alt: 'Woodwrights — Studio Almond portfolio imagery',
     caption: 'Recommended retail price admin tooling.',
     tier: 'featured',
+    imageFit: 'contain',
+    imageAspect: '16 / 11',
   },
   {
     slug: 'baya',
