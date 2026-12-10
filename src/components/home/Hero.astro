@@ -3,14 +3,18 @@ import Icon from '@/components/ui/Icon.astro';
 import { hero } from '@/config/home';
 ---
 
-<section class="shell pt-8 pb-6 sm:pt-10 sm:pb-8" aria-labelledby="hero-title">
-  <h1 id="hero-title" class="max-w-[22ch] text-display">
+<section class="hero shell pt-8 pb-8 sm:pt-12 sm:pb-10" aria-labelledby="hero-title">
+  <p class="hero-kicker">{hero.kicker}</p>
+  <h1 id="hero-title" class="mt-4 max-w-[20ch] text-display">
     {hero.title}
   </h1>
 
-  <div class="mt-5 max-w-xl">
+  <div class="mt-6 max-w-2xl">
     <p class="text-lead text-body">{hero.text}</p>
-    <div class="mt-6 flex flex-wrap gap-3">
+    <p class="mt-4 text-sm font-medium text-body">
+      Day-to-day delivery with <strong>Studio Almond</strong> — Liquid, theme sections, and storefront QA for distributed teams.
+    </p>
+    <div class="mt-7 flex flex-wrap gap-3">
       <a class="btn btn-primary" href={hero.primary.href}>
         {hero.primary.label}
         <Icon name="arrow-right" class="icon-nudge size-4" />
@@ -20,4 +24,48 @@ import { hero } from '@/config/home';
       </a>
     </div>
   </div>
+
+  <dl class="hero-stats mt-10 grid gap-3 sm:grid-cols-3 sm:gap-4">
+    {
+      hero.stats.map((stat) => (
+        <div class="hero-stat">
+          <dt class="hero-stat__label">{stat.label}</dt>
+          <dd class="hero-stat__value">{stat.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
 </section>
+
+<style>
+  .hero-kicker {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-stat {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+    padding: 1rem 1.1rem;
+  }
+
+  .hero-stat__label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-stat__value {
+    margin: 0.35rem 0 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+</style>

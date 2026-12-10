@@ -10,12 +10,12 @@ interface Props {
   alt?: string;
   label?: string;
   large?: boolean;
+  compact?: boolean;
   priority?: boolean;
 }
 
-const { id, photo, caption, alt, label, large = false, priority = false } = Astro.props;
-const Illustration =
-  id === 'b2b-pricing' ? B2BPricingCover : id === 'product-nav' ? ProductNavCover : FragranceShippingCover;
+const { id, photo, caption, alt, label, large = false, compact = false, priority = false } = Astro.props;
+const Illustration = id === 'product-nav' ? ProductNavCover : FragranceShippingCover;
 ---
 
 <div class:list={['cover-wrap', large && 'cover-wrap--large']}>
@@ -32,6 +32,8 @@ const Illustration =
       />
       {caption && <figcaption class="cover-caption">{caption}</figcaption>}
     </figure>
+  ) : id === 'b2b-pricing' ? (
+    <B2BPricingCover compact={compact} />
   ) : (
     <Illustration />
   )}
