@@ -4,6 +4,7 @@ import Hero from '@/components/home/Hero.astro';
 import SectionHead from '@/components/ui/SectionHead.astro';
 import FeaturedB2B from '@/components/work/FeaturedB2B.astro';
 import ProjectCard from '@/components/work/ProjectCard.astro';
+import StudioAlmondTeamNote from '@/components/work/StudioAlmondTeamNote.astro';
 import { work } from '@/config/home';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getProjects } from '@/lib/work';
@@ -18,15 +19,19 @@ const rest = sorted.filter((p) => p.id !== featured?.id);
   <Hero />
 
   <section id="work" class="shell pb-10 sm:pb-14" aria-labelledby="work-title">
+    <StudioAlmondTeamNote />
     {featured && (
-      <div class="mb-10 sm:mb-12">
+      <span class="sr-only" id="work-title">Selected work</span>
+    )}
+    {featured && (
+      <div class="mb-10 mt-6 sm:mb-12">
         <FeaturedB2B project={featured} />
       </div>
     )}
 
     {rest.length > 0 && (
       <>
-        <SectionHead id="work-title" eyebrow={work.eyebrow} title={work.title} text={work.text} />
+        <SectionHead id="more-work-title" eyebrow={work.eyebrow} title={work.title} text={work.text} />
         <div class="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-2">
           {rest.map((project) => (
             <ProjectCard project={project} />

@@ -11,7 +11,7 @@ export type ContributionGroup = {
 export const studioAlmondSection = {
   title: "Shopify stores I've contributed to at Studio Almond",
   intro:
-    'Named contributions from agency delivery. Wording reflects scope—research, testing, or implementation—without implying sole ownership or live deployment unless stated in a case study.',
+    'Named contributions from agency delivery. Lines use scoped verbs (investigated, tested, scoped, review) where that reflects the work.',
   groups: [
     {
       heading: 'Storefront and merchandising',

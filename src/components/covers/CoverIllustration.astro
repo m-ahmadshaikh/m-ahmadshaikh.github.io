@@ -10,9 +10,10 @@ interface Props {
   alt?: string;
   label?: string;
   large?: boolean;
+  priority?: boolean;
 }
 
-const { id, photo, caption, alt, label, large = false } = Astro.props;
+const { id, photo, caption, alt, label, large = false, priority = false } = Astro.props;
 const Illustration =
   id === 'b2b-pricing' ? B2BPricingCover : id === 'product-nav' ? ProductNavCover : FragranceShippingCover;
 ---
@@ -21,7 +22,14 @@ const Illustration =
   {label && <p class="cover-label">{label}</p>}
   {photo ? (
     <figure class="cover-photo">
-      <img src={photo} alt={alt || ''} loading="lazy" decoding="async" />
+      <img
+        src={photo}
+        alt={alt || ''}
+        loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchpriority={priority ? 'high' : 'auto'}
+        class="cover-photo__img"
+      />
       {caption && <figcaption class="cover-caption">{caption}</figcaption>}
     </figure>
   ) : (
@@ -47,17 +55,33 @@ const Illustration =
     margin: 0;
   }
 
-  .cover-photo img {
+  .cover-photo__img {
     display: block;
     width: 100%;
     height: auto;
+    min-height: 10rem;
     border-radius: 8px;
     border: 1px solid var(--line);
+    object-fit: cover;
+    object-position: top center;
+    aspect-ratio: 16 / 9;
   }
 
   .cover-caption {
     margin-top: 0.5rem;
     font-size: 0.75rem;
+    line-height: 1.4;
     color: var(--muted);
+  }
+
+  @media (max-width: 639px) {
+    .cover-photo__img {
+      min-height: 11rem;
+      aspect-ratio: 16 / 10;
+    }
+
+    .cover-caption {
+      font-size: 0.7rem;
+    }
   }
 </style>

@@ -8,7 +8,8 @@ const work = defineCollection({
     z.object({
       title: z.string(),
       summary: z.string(),
-      scope: z.string().optional(),
+      cardLine: z.string(),
+      verifiedStaging: z.boolean().default(false),
       role: z.string(),
       context: z.string(),
       coverId: z.enum(['b2b-pricing', 'product-nav', 'fragrance-shipping']),

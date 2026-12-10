@@ -8,7 +8,7 @@ export const hero = {
 export const work = {
   eyebrow: 'More featured work',
   title: 'Pointer & Hound and Abel Fragrance',
-  text: 'Full case studies for navigation and product-page shipping work.',
+  text: 'Additional case studies with full write-ups.',
   limit: 3,
 };
 

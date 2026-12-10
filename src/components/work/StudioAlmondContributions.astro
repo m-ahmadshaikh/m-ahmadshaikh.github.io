@@ -8,15 +8,15 @@ import { studioAlmondSection } from '@/config/studioAlmond';
   </h2>
   <p class="mt-4 max-w-2xl text-sm text-body">{studioAlmondSection.intro}</p>
 
-  <div class="mt-12 grid gap-12">
+  <div class="mt-12 grid gap-10 sm:gap-12">
     {studioAlmondSection.groups.map((group) => (
       <div>
         <h3 class="text-sm font-semibold uppercase tracking-wide text-muted">{group.heading}</h3>
-        <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul class="contributions-list mt-4 sm:mt-5">
           {group.items.map((item) => (
-            <li class="rounded-lg border border-line bg-surface p-4">
+            <li class="contribution-item">
               <p class="font-medium text-ink">{item.name}</p>
-              <p class="mt-1.5 text-sm leading-snug text-body">{item.line}</p>
+              <p class="mt-1 text-sm leading-snug text-body">{item.line}</p>
             </li>
           ))}
         </ul>
@@ -24,3 +24,42 @@ import { studioAlmondSection } from '@/config/studioAlmond';
     ))}
   </div>
 </section>
+
+<style>
+  .contributions-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .contribution-item {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .contribution-item:last-child {
+    border-bottom: none;
+  }
+
+  @media (min-width: 640px) {
+    .contributions-list {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contribution-item {
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .contributions-list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

@@ -11,8 +11,8 @@ interface Props {
 const { project, headingLevel: Heading = 'h3' } = Astro.props;
 const {
   title,
-  summary,
-  scope,
+  cardLine,
+  verifiedStaging,
   coverId,
   coverPhoto,
   coverCaption,
@@ -22,19 +22,20 @@ const {
 const href = projectHref(project);
 ---
 
-<article class="project-card reveal" style={`--tint: ${tint}`}>
+<article class="project-card" style={`--tint: ${tint}`}>
   <div class="tint-panel overflow-hidden rounded-card p-3 sm:p-4">
     <CoverIllustration
       id={coverId}
       photo={coverPhoto}
-      caption={coverCaption}
+      caption={coverPhoto ? coverCaption : undefined}
       alt={coverAlt}
       label={coverId === 'b2b-pricing' ? 'Illustrative recreation' : undefined}
+      priority={Boolean(coverPhoto)}
     />
   </div>
   <Heading class="mt-5 text-title">{title}</Heading>
-  <p class="mt-2 max-w-prose text-sm text-body">{summary}</p>
-  {scope && <p class="mt-2 max-w-prose text-sm text-muted">{scope}</p>}
+  <p class="mt-2 max-w-prose text-sm text-body">{cardLine}</p>
+  {verifiedStaging && <p class="mt-2 text-xs font-medium text-muted">Verified on staging</p>}
   <a class="btn btn-ghost btn-sm mt-4" href={href}>
     Read case study
     <Icon name="arrow-right" class="icon-nudge size-4" />

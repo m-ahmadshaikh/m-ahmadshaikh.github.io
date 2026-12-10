@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, coverId, coverAlt } = project.data;
+const { title, cardLine, verifiedStaging, coverId, coverAlt } = project.data;
 const href = projectHref(project);
 ---
 
@@ -19,11 +19,8 @@ const href = projectHref(project);
     <CoverIllustration id={coverId} label="Illustrative recreation" large alt={coverAlt} />
   </div>
 
-  <p class="featured-b2b__contrib text-body">
-    <strong>Baya:</strong> trade and retail pricing across product cards, PDPs, and cart lines.
-    <strong> Furtex:</strong> B2B catalog pricing and native Shopify search migration across AU/NZ — both
-    as Studio Almond theme delivery. Illustration is fictional; no client storefront screenshot.
-  </p>
+  <p class="featured-b2b__contrib text-body">{cardLine}</p>
+  {verifiedStaging && <p class="mt-2 text-xs font-medium text-muted">Verified on staging</p>}
 
   <a class="btn btn-primary btn-sm mt-5" href={href}>
     Read the B2B case study
