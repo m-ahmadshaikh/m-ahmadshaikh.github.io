@@ -5,6 +5,7 @@ import Icon from '@/components/ui/Icon.astro';
 import NextProject from '@/components/work/NextProject.astro';
 import ProjectCover from '@/components/work/ProjectCover.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { visualForProjectId } from '@/config/approvedAssets';
 import { getProjects, nextCaseStudy, type Project } from '@/lib/work';
 
 export async function getStaticPaths() {
@@ -82,9 +83,13 @@ const involvementLabel = involvementType.replace(/-/g, ' ');
       }
     </header>
 
-    <div class="shell mt-10 sm:mt-12">
-      <ProjectCover project={project} large priority />
-    </div>
+    {
+      (project.data.coverPhoto || visualForProjectId(project.id)) && (
+        <div class="shell mt-10 sm:mt-12">
+          <ProjectCover project={project} large priority />
+        </div>
+      )
+    }
 
     <div class="shell mt-14 sm:mt-20">
       <div class="prose case-prose">

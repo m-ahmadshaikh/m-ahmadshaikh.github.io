@@ -1,6 +1,7 @@
 ---
 import EditorialImage from '@/components/work/EditorialImage.astro';
-import { homeVisuals } from '@/config/approvedAssets';
+import TextOnlyWorkCard from '@/components/work/TextOnlyWorkCard.astro';
+import { homeVisuals, visualHasImage } from '@/config/approvedAssets';
 import { selectedWork } from '@/config/home';
 
 const primary = homeVisuals.find((v) => v.tier === 'primary')!;
@@ -22,15 +23,27 @@ const selected = homeVisuals.filter((v) => v.tier === 'selected');
   </div>
 
   <div class="featured-pair mt-10 sm:mt-12">
-    {featured.map((visual) => (
-      <EditorialImage visual={visual} eager sizes="(min-width: 768px) 48vw, 100vw" />
-    ))}
+    {
+      featured.map((visual) =>
+        visualHasImage(visual) ? (
+          <EditorialImage visual={visual} eager sizes="(min-width: 768px) 48vw, 100vw" />
+        ) : (
+          <TextOnlyWorkCard visual={visual} />
+        ),
+      )
+    }
   </div>
 
   <div class="selected-grid mt-10 sm:mt-12">
-    {selected.map((visual) => (
-      <EditorialImage visual={visual} eager sizes="(min-width: 1024px) 25vw, 100vw" />
-    ))}
+    {
+      selected.map((visual) =>
+        visualHasImage(visual) ? (
+          <EditorialImage visual={visual} eager sizes="(min-width: 1024px) 25vw, 100vw" />
+        ) : (
+          <TextOnlyWorkCard visual={visual} />
+        ),
+      )
+    }
   </div>
 </section>
 
@@ -46,16 +59,12 @@ const selected = homeVisuals.filter((v) => v.tier === 'selected');
   @media (min-width: 1024px) {
     .flagship-duo {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 1.75rem;
       align-items: start;
     }
 
-    .flagship-duo__primary :global(.editorial-image__img) {
-      aspect-ratio: 4 / 3;
-      min-height: 22rem;
-    }
-
+    .flagship-duo__primary :global(.editorial-image__img),
     .flagship-duo__secondary :global(.editorial-image__img) {
       aspect-ratio: 4 / 3;
       min-height: 18rem;

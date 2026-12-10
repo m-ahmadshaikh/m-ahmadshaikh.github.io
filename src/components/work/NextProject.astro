@@ -2,7 +2,7 @@
 import ProjectCover from '@/components/work/ProjectCover.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { projectHref, type Project } from '@/lib/work';
-import { visualForProjectId } from '@/config/approvedAssets';
+import { visualForProjectId, visualHasImage } from '@/config/approvedAssets';
 
 interface Props {
   project: Project;
@@ -10,7 +10,8 @@ interface Props {
 
 const { project } = Astro.props;
 const { title } = project.data;
-const hasImage = Boolean(visualForProjectId(project.id)?.imageWebp ?? project.data.coverPhoto);
+const visual = visualForProjectId(project.id);
+const hasImage = Boolean(project.data.coverPhoto) || (visual ? visualHasImage(visual) : false);
 ---
 
 <aside class="shell mt-20 sm:mt-24" aria-labelledby="next-project">

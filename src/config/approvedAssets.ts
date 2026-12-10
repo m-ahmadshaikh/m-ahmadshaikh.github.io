@@ -6,11 +6,13 @@ export type ApprovedVisual = {
   title: string;
   label: string;
   href: string;
-  imageWebp: string;
+  imageWebp?: string;
   imageAvif?: string;
   alt: string;
   caption?: string;
   tier: VisualTier;
+  /** No storefront/Almond image — text-led card only */
+  textOnly?: boolean;
 };
 
 const base = '/assets/images/projects';
@@ -19,23 +21,23 @@ export const homeVisuals: ApprovedVisual[] = [
   {
     slug: 'abel-fragrance',
     title: 'Abel Fragrance',
-    label: 'Premium ecommerce · Storefront development · International commerce',
+    label: 'Storefront development · Shopify Plus',
     href: '/work/abel-fragrance/',
     imageWebp: `${base}/abel-fragrance/storefront-desktop.webp`,
     imageAvif: `${base}/abel-fragrance/storefront-desktop.avif`,
     alt: 'Abel Fragrance — Studio Almond portfolio imagery',
-    caption: 'Country-specific shipping and PDP systems on Shopify Plus.',
+    caption: 'Shopify storefront development — international shipping modules are one highlight.',
     tier: 'primary',
   },
   {
     slug: 'flooring-xtra',
     title: 'Flooring Xtra',
-    label: 'Shopify development · Complex product architecture · Store directories',
+    label: 'Catalog architecture · Store directories',
     href: '/work/flooring-xtra/',
     imageWebp: `${base}/flooring-xtra/storefront-desktop.webp`,
     imageAvif: `${base}/flooring-xtra/storefront-desktop.avif`,
     alt: 'Flooring Xtra — Studio Almond portfolio imagery',
-    caption: 'Structured data, recommendations, and store-directory QA.',
+    caption: 'Complex collections and store-directory theme support.',
     tier: 'secondary',
   },
   {
@@ -43,11 +45,10 @@ export const homeVisuals: ApprovedVisual[] = [
     title: 'Pointer & Hound',
     label: 'Product experience',
     href: '/work/pointer-hound/',
-    imageWebp: `${base}/pointer-hound/pdp.webp`,
-    imageAvif: `${base}/pointer-hound/pdp.avif`,
-    alt: 'Pointer & Hound product page — breadcrumbs and related products',
-    caption: 'Product-page experience — breadcrumbs, related products, and browse UX.',
+    alt: 'Pointer & Hound — case study (text-led; no verified product image)',
+    caption: 'Breadcrumbs, related products, and collection browse.',
     tier: 'featured',
+    textOnly: true,
   },
   {
     slug: 'woodwrights',
@@ -56,30 +57,29 @@ export const homeVisuals: ApprovedVisual[] = [
     href: '/work/woodwrights/',
     imageWebp: `${base}/woodwrights/hero.webp`,
     imageAvif: `${base}/woodwrights/hero.avif`,
-    alt: 'Woodwrights — Studio Almond case study imagery',
+    alt: 'Woodwrights — Studio Almond portfolio imagery',
     caption: 'Recommended retail price admin tooling.',
     tier: 'featured',
   },
   {
     slug: 'baya',
     title: 'Baya',
-    label: 'Commerce engineering',
+    label: 'Commerce engineering · B2B pricing',
     href: '/work/baya-furtex-b2b/',
-    imageWebp: `${base}/baya/hero.webp`,
-    alt: 'Baya storefront reference',
-    caption: 'Trade and retail pricing — scoped theme contribution.',
+    alt: 'Baya — text-led (no clean public storefront capture)',
+    caption: 'Trade and retail pricing on cards, PDPs, and cart lines.',
     tier: 'selected',
+    textOnly: true,
   },
   {
     slug: 'furtex',
     title: 'Furtex',
     label: 'Search & catalog migration',
     href: '/work/baya-furtex-b2b/',
-    imageWebp: `${base}/furtex/storefront-desktop.webp`,
-    imageAvif: `${base}/furtex/storefront-desktop.avif`,
-    alt: 'Furtex storefront reference',
+    alt: 'Furtex — text-led (no clean public storefront capture)',
     caption: 'B2B catalog pricing and native search migration support.',
     tier: 'selected',
+    textOnly: true,
   },
   {
     slug: 'windsor-hardware',
@@ -98,12 +98,11 @@ export const homeVisuals: ApprovedVisual[] = [
     href: '/work/halcyon/',
     imageWebp: `${base}/halcyon/hero.webp`,
     imageAvif: `${base}/halcyon/hero.avif`,
-    alt: 'Halcyon — Studio Almond case study imagery',
+    alt: 'Halcyon — Studio Almond portfolio imagery',
     tier: 'selected',
   },
 ];
 
-/** Case-only visuals (archive tier — not on homepage grid). */
 const archiveVisuals: ApprovedVisual[] = [
   {
     slug: 'blunt-umbrellas',
@@ -120,17 +119,21 @@ const archiveVisuals: ApprovedVisual[] = [
 const allVisuals = [...homeVisuals, ...archiveVisuals];
 
 const idToVisualSlug: Record<string, string> = {
-  'baya-furtex-b2b': 'baya',
   'abel-fragrance': 'abel-fragrance',
   'flooring-xtra': 'flooring-xtra',
   'pointer-hound': 'pointer-hound',
-  'woodwrights': 'woodwrights',
+  woodwrights: 'woodwrights',
   'windsor-hardware': 'windsor-hardware',
-  'halcyon': 'halcyon',
+  halcyon: 'halcyon',
   'blunt-umbrellas': 'blunt-umbrellas',
 };
 
+export function visualHasImage(visual: ApprovedVisual): boolean {
+  return Boolean(visual.imageWebp) && !visual.textOnly;
+}
+
 export function visualForProjectId(id: string): ApprovedVisual | undefined {
+  if (id === 'baya-furtex-b2b') return undefined;
   const slug = idToVisualSlug[id] ?? id;
   return allVisuals.find((v) => v.slug === slug) ?? allVisuals.find((v) => v.slug === id);
 }

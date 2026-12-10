@@ -1,0 +1,62 @@
+---
+import type { ApprovedVisual } from '@/config/approvedAssets';
+
+interface Props {
+  visual: ApprovedVisual;
+  showCaption?: boolean;
+}
+
+const { visual, showCaption = true } = Astro.props;
+---
+
+<a class="text-work-card" href={visual.href}>
+  <span class="text-work-card__title">{visual.title}</span>
+  {showCaption && <span class="text-work-card__label">{visual.label}</span>}
+  {visual.caption && showCaption && <span class="text-work-card__caption">{visual.caption}</span>}
+  <span class="text-work-card__cta">Read case study</span>
+</a>
+
+<style>
+  .text-work-card {
+    display: block;
+    padding: 1.25rem 0;
+    color: inherit;
+    text-decoration: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .text-work-card__title {
+    display: block;
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .text-work-card__label {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .text-work-card__caption {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--body);
+    line-height: 1.45;
+  }
+
+  .text-work-card__cta {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

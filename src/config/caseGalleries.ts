@@ -34,10 +34,6 @@ export const caseGalleries: Record<string, CaseImage[]> = {
     ),
     img('flooring-xtra', 'storefront-mobile', 'Flooring Xtra — mobile home', 'Mobile category entry points.'),
   ],
-  'pointer-hound': [
-    img('pointer-hound', 'pdp', 'Pointer & Hound product page', 'Breadcrumbs and product detail layout.'),
-    img('pointer-hound', 'collection', 'Pointer & Hound collection', 'Collection browse with campaign landing paths.'),
-  ],
 };
 
 export function galleryForCase(projectId: string): CaseImage[] {

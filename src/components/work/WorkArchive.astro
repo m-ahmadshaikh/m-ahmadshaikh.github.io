@@ -1,6 +1,7 @@
 ---
 import EditorialImage from '@/components/work/EditorialImage.astro';
-import { homeVisuals, type ApprovedVisual } from '@/config/approvedAssets';
+import TextOnlyWorkCard from '@/components/work/TextOnlyWorkCard.astro';
+import { homeVisuals, visualHasImage, type ApprovedVisual } from '@/config/approvedAssets';
 import { involvementTypeLabel, projectHref, type Project } from '@/lib/work';
 
 interface Props {
@@ -11,56 +12,58 @@ const { projects } = Astro.props;
 
 const visualBySlug = new Map<string, ApprovedVisual>();
 for (const v of homeVisuals) visualBySlug.set(v.slug, v);
-const archiveExtra: Record<string, string> = {
-  'baya-furtex-b2b': 'baya',
-  'blunt-umbrellas': 'blunt-umbrellas',
-};
+for (const v of homeVisuals) visualBySlug.set(v.slug, v);
 
 const ordered = [...projects].sort((a, b) => a.data.order - b.data.order);
+const primary = homeVisuals.find((v) => v.slug === 'abel-fragrance')!;
+const secondary = homeVisuals.find((v) => v.slug === 'flooring-xtra')!;
+const rest = ordered.filter((p) => p.id !== 'abel-fragrance' && p.id !== 'flooring-xtra');
 
 function visualFor(project: Project): ApprovedVisual | undefined {
-  const slug = archiveExtra[project.id] ?? project.id;
-  return (
-    visualBySlug.get(slug) ??
-    homeVisuals.find((v) => v.href === projectHref(project))
-  );
-}
-
-function spanClass(project: Project): string {
-  if (project.data.homeTier === 'primary' || project.data.homeTier === 'secondary') return 'archive-card--flagship';
-  if (project.data.homeTier === 'featured') return 'archive-card--featured';
-  return 'archive-card--standard';
+  if (project.id === 'baya-furtex-b2b') return undefined;
+  const slug = project.id;
+  return visualBySlug.get(slug);
 }
 ---
 
 <section class="work-archive shell pb-14" aria-labelledby="work-archive-title">
   <h2 id="work-archive-title" class="work-archive__label">Case studies</h2>
-  <ul class="work-archive__grid mt-8">
+
+  <div class="work-archive__flagships mt-8">
+    <EditorialImage
+      visual={{ ...primary, label: involvementTypeLabel['storefront-development'], title: 'Abel Fragrance' }}
+      eager
+      sizes="50vw"
+    />
+    <EditorialImage
+      visual={{ ...secondary, label: involvementTypeLabel['substantial-feature'], title: 'Flooring Xtra' }}
+      eager
+      sizes="50vw"
+    />
+  </div>
+
+  <ul class="work-archive__grid mt-10">
     {
-      ordered.map((project) => {
+      rest.map((project) => {
         const visual = visualFor(project);
         const meta = involvementTypeLabel[project.data.involvementType];
-        if (!visual) {
+        if (!visual || !visualHasImage(visual)) {
           return (
-            <li class:list={['archive-card', spanClass(project)]}>
+            <li class="archive-card">
               <a class="archive-card__text" href={projectHref(project)}>
                 <span class="font-semibold">{project.data.title}</span>
                 <span class="archive-card__meta">{meta}</span>
+                <span class="text-sm text-body mt-2 block">{project.data.cardLine}</span>
               </a>
             </li>
           );
         }
         return (
-          <li class:list={['archive-card', spanClass(project)]}>
+          <li class="archive-card">
             <EditorialImage
-              visual={{
-                ...visual,
-                href: projectHref(project),
-                label: meta,
-                title: project.data.title,
-              }}
+              visual={{ ...visual, href: projectHref(project), label: meta, title: project.data.title }}
               eager
-              sizes="(min-width: 1024px) 33vw, 100vw"
+              sizes="(min-width: 768px) 48vw, 100vw"
             />
           </li>
         );
@@ -78,16 +81,27 @@ function spanClass(project: Project): string {
     color: var(--muted);
   }
 
+  .work-archive__flagships {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  @media (min-width: 900px) {
+    .work-archive__flagships {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
   .work-archive__grid {
     display: grid;
     gap: 1.75rem;
     list-style: none;
     padding: 0;
     margin: 0;
-    grid-template-columns: 1fr;
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 768px) {
     .work-archive__grid {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -95,27 +109,7 @@ function spanClass(project: Project): string {
 
   @media (min-width: 1024px) {
     .work-archive__grid {
-      grid-template-columns: repeat(12, 1fr);
-    }
-
-    .archive-card--flagship {
-      grid-column: span 6;
-    }
-
-    .archive-card--featured {
-      grid-column: span 6;
-    }
-
-    .archive-card--standard {
-      grid-column: span 4;
-    }
-
-    .archive-card--flagship:first-of-type {
-      grid-column: span 7;
-    }
-
-    .archive-card--flagship + .archive-card--flagship {
-      grid-column: span 5;
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 
@@ -130,7 +124,7 @@ function spanClass(project: Project): string {
 
   .archive-card__text {
     display: block;
-    padding: 1rem 0;
+    padding: 0.75rem 0;
     color: inherit;
     text-decoration: none;
   }
