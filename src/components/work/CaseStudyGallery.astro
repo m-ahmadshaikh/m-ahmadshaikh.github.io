@@ -15,18 +15,15 @@ if (!images.length) return null;
   {
     images.map((image) => (
       <figure class="case-gallery__item">
-        <picture>
-          {image.avif && <source srcset={image.avif} type="image/avif" />}
-          <img
-            src={image.webp}
-            alt={image.alt}
-            loading="eager"
-            decoding="async"
-            class="case-gallery__img"
-            width="1600"
-            height="1000"
-          />
-        </picture>
+        <img
+          src={image.webp}
+          alt={image.alt}
+          loading="eager"
+          decoding="async"
+          class="case-gallery__img"
+          width="1600"
+          height="1000"
+        />
         {image.caption && <figcaption class="case-gallery__caption">{image.caption}</figcaption>}
       </figure>
     ))

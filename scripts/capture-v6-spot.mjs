@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-import { mkdir, cp } from 'node:fs/promises';
+import { mkdir, cp, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -28,6 +28,8 @@ const viewports = [
   { w: 390, h: 844, label: '390' },
 ];
 
+await rm(storeDir, { recursive: true, force: true });
+await rm(repoDir, { recursive: true, force: true });
 await mkdir(storeDir, { recursive: true });
 await mkdir(repoDir, { recursive: true });
 await mkdir(path.dirname(zipOut), { recursive: true });
@@ -39,9 +41,20 @@ for (const vp of viewports) {
   const page = await context.newPage();
   await page.setViewportSize({ width: vp.w, height: vp.h });
   for (const [slug, route] of routes) {
-    await page.goto(base + route, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await page.waitForTimeout(300);
+    await page.goto(base + route, { waitUntil: 'networkidle', timeout: 60000 });
+    await page.evaluate(async () => {
+      await Promise.all(
+        [...document.images].map(
+          (img) =>
+            img.complete
+              ? img.decode?.().catch(() => undefined)
+              : new Promise((resolve) => {
+                  img.addEventListener('load', () => resolve(), { once: true });
+                  img.addEventListener('error', () => resolve(), { once: true });
+                }),
+        ),
+      );
+    });
     await page.evaluate(() => window.scrollTo(0, 0));
     const file = `${slug}--${vp.label}--viewport.png`;
     const repoPath = path.join(repoDir, file);

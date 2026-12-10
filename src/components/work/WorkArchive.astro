@@ -1,6 +1,5 @@
 ---
 import EditorialImage from '@/components/work/EditorialImage.astro';
-import TextOnlyWorkCard from '@/components/work/TextOnlyWorkCard.astro';
 import { homeVisuals, visualHasImage, type ApprovedVisual } from '@/config/approvedAssets';
 import { involvementTypeLabel, projectHref, type Project } from '@/lib/work';
 
@@ -12,7 +11,6 @@ const { projects } = Astro.props;
 
 const visualBySlug = new Map<string, ApprovedVisual>();
 for (const v of homeVisuals) visualBySlug.set(v.slug, v);
-for (const v of homeVisuals) visualBySlug.set(v.slug, v);
 
 const ordered = [...projects].sort((a, b) => a.data.order - b.data.order);
 const primary = homeVisuals.find((v) => v.slug === 'abel-fragrance')!;
@@ -21,8 +19,7 @@ const rest = ordered.filter((p) => p.id !== 'abel-fragrance' && p.id !== 'floori
 
 function visualFor(project: Project): ApprovedVisual | undefined {
   if (project.id === 'baya-furtex-b2b') return undefined;
-  const slug = project.id;
-  return visualBySlug.get(slug);
+  return visualBySlug.get(project.id);
 }
 ---
 
@@ -30,19 +27,35 @@ function visualFor(project: Project): ApprovedVisual | undefined {
   <h2 id="work-archive-title" class="work-archive__label">Case studies</h2>
 
   <div class="work-archive__flagships mt-8">
-    <EditorialImage
-      visual={{ ...primary, label: involvementTypeLabel['storefront-development'], title: 'Abel Fragrance' }}
-      eager
-      sizes="50vw"
-    />
-    <EditorialImage
-      visual={{ ...secondary, label: involvementTypeLabel['substantial-feature'], title: 'Flooring Xtra' }}
-      eager
-      sizes="50vw"
-    />
+    <div class="work-archive__flagship-cell">
+      <EditorialImage
+        visual={{
+          ...primary,
+          href: '/work/abel-fragrance/',
+          label: involvementTypeLabel['storefront-development'],
+          title: 'Abel Fragrance',
+        }}
+        eager
+        sizes="(min-width: 900px) 50vw, 100vw"
+        showLabel
+      />
+    </div>
+    <div class="work-archive__flagship-cell">
+      <EditorialImage
+        visual={{
+          ...secondary,
+          href: '/work/flooring-xtra/',
+          label: involvementTypeLabel['substantial-feature'],
+          title: 'Flooring Xtra',
+        }}
+        eager
+        sizes="(min-width: 900px) 50vw, 100vw"
+        showLabel
+      />
+    </div>
   </div>
 
-  <ul class="work-archive__grid mt-10">
+  <ul class="work-archive__grid mt-12">
     {
       rest.map((project) => {
         const visual = visualFor(project);
@@ -63,7 +76,7 @@ function visualFor(project: Project): ApprovedVisual | undefined {
             <EditorialImage
               visual={{ ...visual, href: projectHref(project), label: meta, title: project.data.title }}
               eager
-              sizes="(min-width: 768px) 48vw, 100vw"
+              sizes="(min-width: 768px) 33vw, 100vw"
             />
           </li>
         );
@@ -84,21 +97,33 @@ function visualFor(project: Project): ApprovedVisual | undefined {
   .work-archive__flagships {
     display: grid;
     gap: 1.75rem;
+    grid-template-columns: 1fr;
   }
 
   @media (min-width: 900px) {
     .work-archive__flagships {
       grid-template-columns: 1fr 1fr;
+      gap: 2rem;
       align-items: start;
     }
   }
 
+  .work-archive__flagship-cell {
+    min-width: 0;
+  }
+
+  .work-archive__flagship-cell :global(.editorial-image__img) {
+    min-height: 14rem;
+  }
+
   .work-archive__grid {
     display: grid;
-    gap: 1.75rem;
+    gap: 2rem;
     list-style: none;
-    padding: 0;
+    padding: 2rem 0 0;
     margin: 0;
+    border-top: 1px solid var(--line);
+    grid-template-columns: 1fr;
   }
 
   @media (min-width: 768px) {
@@ -107,7 +132,8 @@ function visualFor(project: Project): ApprovedVisual | undefined {
     }
   }
 
-  @media (min-width: 1024px) {
+  /* Stay 2-up through laptop widths so image cards line up under the flagship columns (avoids a “scrap” in the gutter). */
+  @media (min-width: 1500px) {
     .work-archive__grid {
       grid-template-columns: repeat(3, 1fr);
     }

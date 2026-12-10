@@ -20,20 +20,17 @@ const loading = priority || eager ? 'eager' : 'lazy';
 ---
 
 <a class="editorial-image" href={visual.href}>
-  <picture>
-    {visual.imageAvif && <source srcset={visual.imageAvif} type="image/avif" />}
-    <img
-      src={visual.imageWebp}
-      alt={visual.alt}
-      loading={loading}
-      decoding="async"
-      fetchpriority={priority ? 'high' : eager ? 'auto' : 'auto'}
-      sizes={sizes}
-      width="1600"
-      height="1000"
-      class="editorial-image__img"
-    />
-  </picture>
+  <img
+    src={visual.imageWebp}
+    alt={visual.alt}
+    loading={loading}
+    decoding="async"
+    fetchpriority={priority ? 'high' : eager ? 'auto' : 'auto'}
+    sizes={sizes}
+    width="1600"
+    height="1000"
+    class="editorial-image__img"
+  />
   <span class="editorial-image__meta">
     <span class="editorial-image__title">{visual.title}</span>
     {showLabel && <span class="editorial-image__label">{visual.label}</span>}
@@ -51,10 +48,13 @@ const loading = priority || eager ? 'eager' : 'lazy';
   .editorial-image__img {
     display: block;
     width: 100%;
+    max-width: 100%;
     height: auto;
+    min-height: 12rem;
     aspect-ratio: 16 / 10;
     object-fit: cover;
     border-radius: 2px;
+    background: var(--sunken);
   }
 
   .editorial-image--primary .editorial-image__img {

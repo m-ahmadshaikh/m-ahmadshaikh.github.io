@@ -23,19 +23,16 @@ if (!webp) {
 {
   webp ? (
     <figure class:list={['project-cover', large && 'project-cover--large']}>
-      <picture>
-        {avif && <source srcset={avif} type="image/avif" />}
-        <img
-          src={webp}
-          alt={alt}
-          loading={priority ? 'eager' : 'lazy'}
-          decoding="async"
-          fetchpriority={priority ? 'high' : 'auto'}
-          class="project-cover__img"
-          width="1600"
-          height="1000"
-        />
-      </picture>
+      <img
+        src={webp}
+        alt={alt}
+        loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchpriority={priority ? 'high' : 'auto'}
+        class="project-cover__img"
+        width="1600"
+        height="1000"
+      />
       {showCaption && project.data.coverCaption && (
         <figcaption class="project-cover__caption">{project.data.coverCaption}</figcaption>
       )}
