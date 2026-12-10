@@ -1,0 +1,28 @@
+---
+interface Props {
+  src: string;
+  /** Short description for assistive tech and the optional caption. */
+  label: string;
+  caption?: string;
+  /** Drop the tinted frame around the video. */
+  plain?: boolean;
+}
+
+const { src, label, caption, plain = false } = Astro.props;
+const captionText = caption ?? label;
+---
+
+<figure class="not-prose">
+  <div class:list={['overflow-hidden rounded-card', !plain && 'tint-panel p-[4%] sm:p-[6%]']}>
+    <video
+      class:list={['w-full', !plain && 'shot']}
+      controls
+      playsinline
+      preload="metadata"
+      aria-label={label}
+    >
+      <source src={src} type="video/mp4" />
+    </video>
+  </div>
+  <figcaption class="mx-auto mt-4 max-w-[44rem] text-[0.95rem] text-muted">{captionText}</figcaption>
+</figure>
