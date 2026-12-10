@@ -262,6 +262,33 @@ changes.
 Do not report a check as passing unless it was run. If a check cannot be run,
 state which check was skipped and why.
 
+## Portfolio V3 editorial locks (binding)
+
+| ID | Rule |
+|----|------|
+| LOCK 01 | User-facing name: **Muhammad Ahmad Bilal**. |
+| LOCK 02 | **Shopify theme developer @ Studio Almond since 2023** — not junior React generalist. |
+| LOCK 03 | No invented metrics or sole storefront ownership claims. |
+| LOCK 04 | No fictional product/pricing UI as hero evidence. |
+| LOCK 05 | No abstract demo storefront diagrams in featured/case heroes. |
+| LOCK 06 | Production images only under `public/assets/images/projects/` with `ASSET_CREDITS.md`. |
+| LOCK 07 | No hotlinked client/agency imagery. |
+| LOCK 08 | No AI fake storefront screenshots. |
+| LOCK 09 | Image-led cases when cleared; else Studio Almond typographic plates. |
+| LOCK 10 | Progressive disclosure on case pages; concise index cards. |
+| LOCK 11 | Homepage IA: hero → positioning → 8 featured → capabilities → 19-brand inventory → résumé → contact. |
+| LOCK 12 | Work page: featured grid + full client inventory with status pills. |
+| LOCK 13 | All 19 brands in `studioAlmond.ts` with deployed/staging/investigation. |
+| LOCK 14 | Eight featured case routes maintained. |
+| LOCK 15 | Typography/colour tokens in `src/styles/global.css` — do not drift to template Maria UX copy. |
+| LOCK 16 | Responsive grids per `docs/DESIGN-SYSTEM.md`. |
+| LOCK 17 | Résumé source at `/resume/`; keep PDF aligned or label legacy. |
+| LOCK 18 | SEO: unique titles/descriptions; sitemap policy in `astro.config.mjs`. |
+| LOCK 19 | **No push of built `dist/` to `main` without coordinator authorization.** |
+| LOCK 20 | Document QA in `qa/` before claiming release readiness. |
+
+Full design direction: `docs/DESIGN-SYSTEM.md`, `docs/RESEARCH-REFERENCES.md`.
+
 ## Completion report
 
 In the final response:

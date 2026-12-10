@@ -1,11 +1,10 @@
 # Asset credits
 
-Public images downloaded from Studio Almond’s published work pages. Confirm reuse with Ahmad before production deploy.
+| File | Source | Clearance |
+|------|--------|-----------|
+| `public/assets/images/projects/abel-fragrance-highlight.webp` | Studio Almond [Abel case study](https://www.almond.studio/work/abel) — published highlight frame | **Pending Ahmad confirmation** for personal portfolio reuse |
+| Fonts (`public/fonts/*`) | Hanken Grotesk, Instrument Serif — OFL files in tree | Licensed |
+| `public/og-image.png`, `public/favicon.svg` | Project-generated | Author-owned |
+| `public/resume.pdf` | Legacy export — **replace** after résumé page review | Owner content |
 
-| File | Source | Credit / usage |
-|------|--------|----------------|
-| `public/images/work/abel-highlight.webp` | [Abel case study](https://www.almond.studio/work/abel) — highlight image (`Abel–Highlight - 03`, CDN `670c7fa9…`) | **Storefront by Studio Almond.** Used for the fragrance/shipping project cover. Image shows PDP/storefront context; shipping and country-selector work is described in copy only. |
-
-PDP-specific PNG on the same page returned HTTP 403 from this environment; highlight asset used instead.
-
-B2B pricing uses an original illustrative HTML component. Product navigation uses an original labelled SVG diagram.
+No fictional product screenshots. No hotlinked client imagery. Typographic brand plates used when authentic project stills are not cleared.
