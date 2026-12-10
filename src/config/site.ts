@@ -7,12 +7,12 @@ export const siteConfig = {
   name: 'Muhammad Ahmad Bilal',
   title: 'Muhammad Ahmad Bilal — Shopify development for ambitious ecommerce brands',
   description:
-    'Muhammad Ahmad Bilal — Shopify theme developer with Studio Almond since 2023. Selected work across B2B pricing, PDP systems, and premium ecommerce storefronts.',
+    "I'm Muhammad Ahmad Bilal, a Shopify developer at Studio Almond. Since 2023, I've been building premium storefronts, custom ecommerce functionality and maintainable frontend solutions.",
   siteUrl: 'https://m-ahmadshaikh.github.io',
   language: 'en',
   locale: 'en_US',
   dateLocale: 'en-US',
-  socialImage: '/og-image.png',
+  socialImage: '/og-share.png',
 
   author: {
     name: 'Muhammad Ahmad Bilal',
