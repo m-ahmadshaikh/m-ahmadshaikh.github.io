@@ -35,24 +35,28 @@ import { siteConfig } from '@/config/site';
     max-width: 48rem;
   }
 
-  .resume-page :global(.resume-doc__name) {
-    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.25rem);
+  .resume-page :global(.resume-doc__name),
+  .resume-page :global(.resume-doc__name a) {
+    font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2rem);
     color: var(--ink);
+    text-decoration: none;
   }
 
-  .resume-page :global(.resume-doc__title),
-  .resume-page :global(.resume-doc__text),
-  .resume-page :global(.resume-doc__job-role),
-  .resume-page :global(.resume-doc__list) {
+  .resume-page :global(.resume-doc__title-line),
+  .resume-page :global(.resume-doc__summary),
+  .resume-page :global(.resume-doc__bullets),
+  .resume-page :global(.resume-doc__skills) {
     color: var(--body);
   }
 
-  .resume-page :global(.resume-doc__label) {
-    color: var(--muted);
+  .resume-page :global(.resume-doc__section-title) {
+    color: var(--ink);
     border-color: var(--line);
   }
 
-  .resume-page :global(.resume-doc__contact a) {
+  .resume-page :global(.resume-doc__heading-right a),
+  .resume-page :global(.resume-doc__heading-url a),
+  .resume-page :global(.resume-doc__bullets a) {
     color: var(--ink);
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -60,19 +64,21 @@ import { siteConfig } from '@/config/site';
 
   /* Résumé body uses fixed dark text; keep readable in dark site theme. */
   :global(.dark) .resume-page--readable :global(.resume-doc__name),
-  :global(.dark) .resume-page--readable :global(.resume-doc__title),
-  :global(.dark) .resume-page--readable :global(.resume-doc__job-role strong),
-  :global(.dark) .resume-page--readable :global(.resume-doc__text),
-  :global(.dark) .resume-page--readable :global(.resume-doc__list),
+  :global(.dark) .resume-page--readable :global(.resume-doc__name a),
+  :global(.dark) .resume-page--readable :global(.resume-doc__subhead-main),
+  :global(.dark) .resume-page--readable :global(.resume-doc__title-line),
+  :global(.dark) .resume-page--readable :global(.resume-doc__summary),
+  :global(.dark) .resume-page--readable :global(.resume-doc__bullets),
   :global(.dark) .resume-page--readable :global(.resume-doc__skills),
-  :global(.dark) .resume-page--readable :global(.resume-doc__contact),
-  :global(.dark) .resume-page--readable :global(.resume-doc__contact a),
-  :global(.dark) .resume-page--readable :global(.resume-doc__list a) {
+  :global(.dark) .resume-page--readable :global(.resume-doc__heading-right),
+  :global(.dark) .resume-page--readable :global(.resume-doc__heading-right a),
+  :global(.dark) .resume-page--readable :global(.resume-doc__bullets a) {
     color: var(--ink);
   }
 
-  :global(.dark) .resume-page--readable :global(.resume-doc__job-period),
-  :global(.dark) .resume-page--readable :global(.resume-doc__label) {
+  :global(.dark) .resume-page--readable :global(.resume-doc__subhead-side),
+  :global(.dark) .resume-page--readable :global(.resume-doc__subhead-role),
+  :global(.dark) .resume-page--readable :global(.resume-doc__section-title) {
     color: var(--muted);
   }
 </style>
