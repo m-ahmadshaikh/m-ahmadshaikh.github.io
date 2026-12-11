@@ -71,17 +71,18 @@ const selectedImages = selected.filter((v) => visualHasImage(v));
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1.75rem;
-      align-items: start;
+      align-items: stretch;
     }
 
-    .flagship-duo__primary :global(.editorial-image__img) {
+    .flagship-duo__primary :global(.editorial-image__img),
+    .flagship-duo__secondary :global(.editorial-image__img) {
       aspect-ratio: 4 / 3;
       min-height: 18rem;
+      width: 100%;
     }
 
     .flagship-duo__secondary :global(.editorial-image--fit-contain .editorial-image__img) {
-      aspect-ratio: 16 / 11;
-      min-height: 16rem;
+      object-fit: contain;
     }
   }
 
@@ -106,7 +107,15 @@ const selectedImages = selected.filter((v) => visualHasImage(v));
     gap: 2rem;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 1024px) {
+    .featured-images {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      max-width: none;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
     .featured-images {
       grid-template-columns: 1fr;
       max-width: min(48rem, 100%);
@@ -118,7 +127,7 @@ const selectedImages = selected.filter((v) => visualHasImage(v));
     gap: 2rem;
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 640px) and (max-width: 1023px) {
     .selected-grid {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -126,8 +135,16 @@ const selectedImages = selected.filter((v) => visualHasImage(v));
 
   @media (min-width: 1024px) {
     .selected-grid {
-      grid-template-columns: repeat(2, 1fr);
       gap: 1.25rem;
+    }
+
+    .selected-grid:has(> :only-child) {
+      grid-template-columns: 1fr;
+      max-width: calc((100% - 2.5rem) / 3);
+    }
+
+    .selected-grid:not(:has(> :only-child)) {
+      grid-template-columns: repeat(3, 1fr);
     }
 
     .selected-grid :global(.editorial-image__caption) {
