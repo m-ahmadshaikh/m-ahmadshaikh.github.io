@@ -41,7 +41,7 @@ export const brandDirectory: BrandDirectoryEntry[] = [
   {
     name: 'Baya',
     category: 'b2b',
-    storefrontUrl: 'https://www.baya.co.nz/',
+    storefrontUrl: 'https://bayaliving.com/',
     caseStudyPath: '/work/baya-furtex-b2b/',
     verified: true,
   },
@@ -74,7 +74,7 @@ export const brandDirectory: BrandDirectoryEntry[] = [
   {
     name: 'Halcyon',
     category: 'operations',
-    storefrontUrl: 'https://www.halcyonlinen.com/',
+    storefrontUrl: 'https://www.halcyon.co.nz/',
     caseStudyPath: '/work/halcyon/',
     verified: true,
   },
